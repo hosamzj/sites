@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邱震海频道每周精选 | 2026-11-24 ~ 2026-11-30</title>
+    <meta name="description" content="邱震海 YouTube 频道每周精选：黄仁勋复出背后的 AI 人才博弈、特朗普再掀全球贸易风暴、对朝核让步与朝鲜牌上桌（2026-11-24 ~ 2026-11-30）">
+    <meta name="update" content="2026-12-01">
+<style>
+        :root {
+            --bg: #141413;
+            --card: #1e1e1c;
+            --card-hover: #252522;
+            --accent: #c96442;
+            --accent-light: #e07a55;
+            --text: #faf9f5;
+            --text-secondary: #b0aea5;
+            --border: #30302e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 60px 24px 80px; }
+        .header { text-align: center; margin-bottom: 48px; }
+        .channel-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 50px; padding: 8px 18px; font-size: 14px;
+            color: var(--text-secondary); margin-bottom: 24px;
+        }
+        .channel-badge img { width: 28px; height: 28px; border-radius: 50%; }
+        .title { font-size: 36px; font-weight: 700; margin-bottom: 12px; }
+        .subtitle { font-size: 16px; color: var(--text-secondary); max-width: 640px; margin: 0 auto 20px; }
+        .date-range {
+            display: inline-block; background: var(--card); border: 1px solid var(--border);
+            padding: 10px 20px; border-radius: 25px; color: var(--accent-light); font-size: 14px; font-weight: 500;
+        }
+        .summary { background: var(--card); border-left: 4px solid var(--accent); border-radius: 12px; padding: 28px; margin-bottom: 40px; }
+        .summary h2 { font-size: 20px; margin-bottom: 16px; color: var(--text); }
+        .summary ul { list-style: none; }
+        .summary li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--text-secondary); line-height: 1.8; }
+        .summary li:last-child { border-bottom: none; }
+        .summary li strong { color: var(--text); }
+        .video-card {
+            display: grid; grid-template-columns: 320px 1fr; gap: 24px;
+            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            overflow: hidden; margin-bottom: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .video-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .thumbnail-link { position: relative; display: block; height: 100%; min-height: 180px; }
+        .thumbnail-link img { width: 100%; height: 100%; object-fit: cover; }
+        .play-icon {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 56px; height: 56px; background: rgba(201, 100, 66, 0.9); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: white;
+            font-size: 20px; opacity: 0; transition: opacity 0.2s ease;
+        }
+        .video-card:hover .play-icon { opacity: 1; }
+        .video-info { padding: 24px 24px 24px 0; }
+        .video-info h3 { font-size: 18px; margin-bottom: 12px; line-height: 1.4; }
+        .video-info h3 a { color: var(--text); text-decoration: none; }
+        .video-info h3 a:hover { color: var(--accent-light); }
+        .video-meta { display: flex; gap: 16px; margin-bottom: 12px; font-size: 13px; color: var(--text-secondary); }
+        .description { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+        .watch-link { color: var(--accent-light); text-decoration: none; font-size: 14px; font-weight: 500; }
+        .watch-link:hover { text-decoration: underline; }
+        .footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--text-secondary); font-size: 14px; }
+        .footer a { color: var(--accent); text-decoration: none; }
+        .navbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .navbar .nav-container { max-width: 960px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .nav-brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 16px; }
+        .nav-brand-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text); }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; padding: 8px 14px; border-radius: 20px; transition: all 0.2s ease; }
+        .nav-links a:hover { color: var(--text); background: rgba(201, 100, 66, 0.1); }
+        .nav-links a.active { color: var(--accent-light); background: rgba(201, 100, 66, 0.15); }
+        .breadcrumb { max-width: 960px; margin: 0 auto; padding: 20px 24px 0; font-size: 13px; color: var(--text-secondary); }
+        .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--accent-light); }
+        .breadcrumb span { margin: 0 8px; }
+        @media (max-width: 768px) {
+            .title { font-size: 28px; }
+            .video-card { grid-template-columns: 1fr; }
+            .thumbnail-link { height: 200px; }
+            .video-info { padding: 0 20px 20px; }
+            .navbar .nav-container { flex-direction: column; gap: 12px; padding: 16px; }
+            .nav-links a { padding: 6px 10px; font-size: 13px; }
+            .breadcrumb { padding: 16px 16px 0; }
+        }
+
+    </style></head>
+<body>
+<nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <div class="nav-brand-icon">多</div>
+                <span>DuoDuo Research</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#geopolitical">市场与地缘</a>
+                <a href="index.html#ai-tech">AI 与科技</a>
+                <a href="index.html#auto">中国汽车</a>
+                <a href="index.html#research" class="active">专题研究</a>
+            </div>
+        </div>
+    </nav>
+<div class="breadcrumb">
+        <a href="index.html">研究报告中心</a><span>→</span>专题研究<span>→</span>邱震海频道每周精选
+    </div>
+    <div class="container">
+        <header class="header">
+            <div class="channel-badge">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_lIwW6yoXAobONFnDSxq6DJotbsEV4nX3MT0cd6som55Q=s72-c-k-c0x00ffffff-no-rj" alt="邱震海">
+                <span>邱震海 · YouTube 频道</span>
+            </div>
+            <h1 class="title">邱震海频道每周精选</h1>
+            <p class="subtitle">香港全球化中心（CGHK）和震海会创始人、德国图宾根大学博士。用"说真话、说实话、说人话"带您了解国际风云及其背后的发展趋势。</p>
+            <div class="date-range">📅 2026-11-24 ~ 2026-11-30 · 本周更新 8 期</div>
+        </header>
+
+        <section class="summary">
+            <h2>🎯 本周核心脉络</h2>
+            <ul>
+                <li><strong>黄仁勋复出与 AI 人才博弈：</strong>特朗普一句&quot;不能把他推向中国，甚至华为&quot;扭转局面，黄仁勋重回英伟达。但复职只是开始——白宫内部万斯、卢特尼克力主放行，鲁比奥、贝森特坚决反对，一向沉默的鲁比奥罕见暴怒；12月国会听证会成为关键考验，复出首日股价暴涨后大幅波动，美股信心依旧不足。</li>
+                <li><strong>特朗普再掀全球贸易风暴：</strong>以&quot;产能过剩&quot;为由对包括中国在内的14个国家和地区加征关税，发起第二轮全球贸易战。欧盟同遭冲击急忙喊冤，转头却把锅甩给中国——中欧同处关税火线，却因产业提防难以联手反制，贸易牌桌的裂痕正在加深。</li>
+                <li><strong>特朗普押上政治前途的豪赌：</strong>丢掉两院后，特朗普亲自下场力保黄仁勋，却把自己骑虎难下：要求黄仁勋在质询中&quot;说出全部真相&quot;，又在对朝核问题上罕见让步释放三大信号。每一步都押着政治前途，真正目的很多人没看懂。</li>
+                <li><strong>&quot;朝鲜牌&quot;悄然上桌：</strong>中俄美会晤刚落幕，刚拒绝在深圳见特朗普的金正恩随即官宣访华，行程细节只字未提。特朗普急需打响&quot;朝鲜牌&quot;，金正恩却先落子北京——背后暗藏四层博弈，大国交易的新逻辑再次显形。</li>
+            </ul>
+        </section>
+
+        <section class="video-list">
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=NlbAqKLkQec" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/NlbAqKLkQec/hqdefault.jpg" alt="中俄美会晤刚落幕，金正恩就官宣访华，特朗普最想打的牌要动了？" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=NlbAqKLkQec" target="_blank">中俄美会晤刚落幕，金正恩就官宣访华，特朗普最想打的牌要动了？</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.30</span>
+                        <span class="views">👁 28,562 次观看</span>
+                    </div>
+                    <p class="description">刚拒绝在深圳见特朗普，金正恩就官宣回访中国，行程细节却只字未提。丢掉两院后特朗普急需打响“朝鲜牌”，金正恩却先访华，背后暗藏四层博弈</p>
+                    <a href="https://www.youtube.com/watch?v=NlbAqKLkQec" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=478fXeWXrfs" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/478fXeWXrfs/hqdefault.jpg" alt="万斯与特朗普难得同调，黄仁勋听证会临近，鲁比奥后手已备好？" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=478fXeWXrfs" target="_blank">万斯与特朗普难得同调，黄仁勋听证会临近，鲁比奥后手已备好？</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.29</span>
+                        <span class="views">👁 16,580 次观看</span>
+                    </div>
+                    <p class="description">围绕黄仁勋能否重返英伟达，白宫内部激烈争吵，万斯、卢特尼克力主放行，鲁比奥、贝森特坚决反对。这是今年万斯和特朗普难得立场一致，一向高情商的鲁比奥当场暴怒。纷争背后，是二人对共和党下届总统席位的角逐。本周四听证会，将是这场权斗新的主战场，黄仁勋依旧无法高枕无忧。</p>
+                    <a href="https://www.youtube.com/watch?v=478fXeWXrfs" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=bWMfcF6OSjk" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/bWMfcF6OSjk/hqdefault.jpg" alt="美国借“产能过剩”加征关税，欧盟急忙喊冤，转头甩锅中国" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=bWMfcF6OSjk" target="_blank">美国借“产能过剩”加征关税，欧盟急忙喊冤，转头甩锅中国</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.27</span>
+                        <span class="views">👁 8,609 次观看</span>
+                    </div>
+                    <p class="description">特朗普以产能过剩为由发起第二轮全球贸易战，中欧同遭关税冲击。但欧盟对华产业心存提防，二者想要联手反制美国，现实阻碍重重。</p>
+                    <a href="https://www.youtube.com/watch?v=bWMfcF6OSjk" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=Dw-J1PRs_eI" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/Dw-J1PRs_eI/hqdefault.jpg" alt="特朗普对朝核让步，释放三大信号，真正目的很多人没看懂" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=Dw-J1PRs_eI" target="_blank">特朗普对朝核让步，释放三大信号，真正目的很多人没看懂</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.26</span>
+                        <span class="views">👁 2,377 次观看</span>
+                    </div>
+                    <p class="description">详见视频。</p>
+                    <a href="https://www.youtube.com/watch?v=Dw-J1PRs_eI" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=WKViEhXWetA" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/WKViEhXWetA/hqdefault.jpg" alt="黄仁勋复出也救不了美股？特朗普“孤注一掷”，再掀全球贸易风暴" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=WKViEhXWetA" target="_blank">黄仁勋复出也救不了美股？特朗普“孤注一掷”，再掀全球贸易风暴</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.26</span>
+                        <span class="views">👁 8,983 次观看</span>
+                    </div>
+                    <p class="description">黄仁勋复出，英伟达股价暴涨后又大幅波动，美股为何依然缺乏信心？下周国会听证会将成为关键考验。与此同时，特朗普突然出手，对包括中国在内的14个国家和地区加征关税，新一轮贸易战正式打响！这两大变量交织，将如何重塑全球市场格局？我们又该如何应对潜在风险？本期视频为你深度解析。</p>
+                    <a href="https://www.youtube.com/watch?v=WKViEhXWetA" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=Oa83G2leHqk" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/Oa83G2leHqk/hqdefault.jpg" alt="黄仁勋刚回归，川普已经骑虎难下，鲁比奥沉默背后，更大风暴将至" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=Oa83G2leHqk" target="_blank">黄仁勋刚回归，川普已经骑虎难下，鲁比奥沉默背后，更大风暴将至</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.25</span>
+                        <span class="views">👁 13,183 次观看</span>
+                    </div>
+                    <p class="description">黄仁勋回归英伟达，特朗普亲自出手力保，却把自己的政治前途押上赌桌，鲁比奥却反常沉默。12月关键质询倒计时，特朗普要求黄仁勋必须说出全部真相，这场博弈能否过关？这场风暴又将如何影响美国科技格局与全球AI市场？</p>
+                    <a href="https://www.youtube.com/watch?v=Oa83G2leHqk" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=lzazE_0skUU" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/lzazE_0skUU/hqdefault.jpg" alt="反转！黄仁勋重回英伟达，特朗普的一句话成转折点" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=lzazE_0skUU" target="_blank">反转！黄仁勋重回英伟达，特朗普的一句话成转折点</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.24</span>
+                        <span class="views">👁 4,533 次观看</span>
+                    </div>
+                    <p class="description">黄仁勋复职内幕曝光：特朗普的介入成了转折点。他直言：不能把他推向中国，甚至华为。一句话扭转局面。这场风波背后，折射的仍是激烈的中美科技竞争。</p>
+                    <a href="https://www.youtube.com/watch?v=lzazE_0skUU" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=NUa45FkW4DU" target="_blank" class="thumbnail-link">
+                    <img src="https://i.ytimg.com/vi/NUa45FkW4DU/hqdefault.jpg" alt="黄仁勋复职重回英伟达，特朗普一句话扭转局面：不能把他推向中国" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </a>
+                <div class="video-info">
+                    <h3><a href="https://www.youtube.com/watch?v=NUa45FkW4DU" target="_blank">黄仁勋复职重回英伟达，特朗普一句话扭转局面：不能把他推向中国</a></h3>
+                    <div class="video-meta">
+                        <span class="date">📅 2026.11.24</span>
+                        <span class="views">👁 14,528 次观看</span>
+                    </div>
+                    <p class="description">硅谷大佬集体声援、英伟达股价承压，最终是特朗普一句话扭转局面。救下黄仁勋的背后，是一场围绕 AI 顶尖人才的大国博弈。</p>
+                    <a href="https://www.youtube.com/watch?v=NUa45FkW4DU" target="_blank" class="watch-link">在 YouTube 观看 →</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>本报告由 DuoDuo Research 自动生成 · 数据来源：YouTube RSS · 更新于 2026-12-01</p>
+            <p style="margin-top:8px; font-size:12px; opacity:0.7;">注：观看次数为抓取时点数据，可能与当前数值略有出入。</p>
+            <p style="margin-top:12px;"><a href="index.html">← 返回研究报告中心</a></p>
+        </footer>
+    </div>
+<!-- Waline 评论区 -->
+<link rel="stylesheet" href="assets/waline/waline.css" />
+<div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>
+<script src="assets/waline/waline.umd.js"></script>
+<script>
+  Waline.init({
+    el: '#waline-comments',
+    serverURL: 'https://comment.hosamzj.cn',
+    path: location.pathname.replace(/\.html$/, ''),
+    dark: 'body',
+    lang: 'zh-CN',
+    pageview: true
+  });
+</script>
+</body>
+</html>

@@ -52,6 +52,9 @@
     .timeline-item::before { content: ""; position: absolute; left: -31px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
     .timeline-item .t-year { color: var(--accent-light); font-weight: 700; }
     .tag-new { display: inline-block; background: var(--accent); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; vertical-align: middle; margin-left: 8px; }
+    .figure { margin: 20px 0; }
+    .figure img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .figure figcaption { color: var(--text-tertiary); font-size: 0.82rem; margin-top: 8px; text-align: center; }
     @media (max-width: 768px) { .navbar .nav-container { flex-direction: column; gap: 12px; padding: 16px; } .nav-links a { padding: 6px 10px; font-size: 13px; } .breadcrumb { padding: 16px 16px 0; } .container { padding: 20px 16px 60px; } .report-header h1 { font-size: 1.6rem; } .section { padding: 20px; } .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -78,6 +81,11 @@
       <!-- 更新时间: 2026-12-02 -->
       <div class="meta">首发 2026-09-29 · 本次更新至 FSD V15（2026-12-02）| 素材：硅谷101《特斯拉FSD进化史》+ 智猩猩EI/汽车电子与软件《特斯拉FSD V15技术深拆》| 多多研究</div>
     </header>
+
+    <figure class="figure">
+      <img src="assets/tesla-fsd/v15-hero.jpg" alt="FSD V15 生成式驾驶可视化实测画面" loading="lazy">
+      <figcaption>V15 生成式驾驶可视化（Reality View）实测画面——每一帧都是模型推断，而非摄像头实拍 · 图源：智猩猩EI《特斯拉FSD V15技术深拆》</figcaption>
+    </figure>
 
     <div class="section">
       <h2>一、核心观点</h2>
@@ -177,12 +185,20 @@
       <h3>6.1 架构：从驾驶专用网络到「具身基础模型」</h3>
       <p>V15 的架构叙事可以压缩成一句话：<strong>先把「看懂世界」和「学会开车」拆开，前者用整个互联网来教</strong>。具体做法是重做视觉编码器——马斯克称之为 Tesla Universal Vision Encoder（UVE）：先用数百万条互联网视频做预训练（物体长什么样、水怎么流、链条怎么摆动），再上车队驾驶数据学控制。这直接解释了更新说明里新增的长尾检测清单：小动物、路面铁链、道路碎片在真实行车数据中极其罕见、人工标注边际成本极高，但在互联网视频里俯拾皆是。<strong>用互联网预训练弥补行车数据的长尾，是比「再跑十亿英里」便宜得多的路径。</strong></p>
       <p>第二个动作是三端复用：同一个编码器装进乘用车 FSD、Robotaxi 和 Optimus 人形机器人——「用一套软件栈解决所有机器人」。这已经不是汽车行业的架构思维，而是通用具身智能公司的选择：驾驶模型只是基础模型在四轮载体上的一个实例。</p>
+      <figure class="figure">
+        <img src="assets/tesla-fsd/v15-uve.jpg" alt="UVE 视觉编码器架构示意" loading="lazy">
+        <figcaption>UVE 视觉编码器：数百万条互联网视频预训练，FSD / Robotaxi / Optimus 三端复用 · 图源：原文配图</figcaption>
+      </figure>
       <h3>6.2 世界模型：云端像素级，车端轻量化</h3>
       <p>马斯克在 V15 推送前后披露过更底层的结构：特斯拉「从去年起就有一个约像素级完美的世界模型」跑在云端；车内运行的是它的轻量版——一个基于 UVE 序列的<strong>条件均值流模型</strong>（conditional mean-flow model）。这个分层设计有两个落点：</p>
       <ul class="risk-list">
         <li><strong>记忆</strong>：编码器带时序记忆，能对被遮挡物体维持「信念」——行人被货车挡住后，系统仍按其最后观测位置和估计速度持续跟踪，并预判他从车尾另一侧重新出现的时刻。感知从「每帧识别」升级为「持续追踪加合理外推」。边界同样清楚：目前所有可靠证据只支持秒级时序记忆，没有任何证据表明 V15 拥有「认识这条路」的导航级场景记忆——泊车历史、测速摄像头记忆都是产品功能层，不是网络能力。</li>
         <li><strong>训练侧闭环</strong>：特斯拉 AI 负责人 Ashok Elluswamy 在 ICCV 2025 披露了 Neural World Simulator——纯视频训练（视频+地图+运动学数据），能同时生成 8 路摄像头画面，且是动作条件化的：输入自车动作，虚拟世界随之演化。用途包括闭环验证新版本、历史数据反事实回放、生成对抗性极端场景，支撑大规模强化学习，规模约<strong>每周 200 万次仿真</strong>（2020 年约 25 万次）。动机只有一句话：「开环预测上的 loss，未必对应真实世界里的好表现。」</li>
       </ul>
+      <figure class="figure">
+        <img src="assets/tesla-fsd/v15-worldmodel.jpg" alt="世界模型分层与时序记忆示意" loading="lazy">
+        <figcaption>世界模型分层部署：云端像素级 + 车端条件均值流，感知从「每帧识别」升级为「持续追踪加合理外推」 · 图源：原文配图</figcaption>
+      </figure>
       <p>云端像素级世界模型、车端条件均值流、训练侧神经模拟器，三件事同根同源——这也为渲染管线埋好了伏笔。</p>
       <h3>6.3 渲染管线：Reality View 是怎么「无中生有」的</h3>
       <p>先看一条路线变更史，它比任何技术细节都更能说明 V15 的转向：</p>
@@ -207,6 +223,10 @@
         <li><strong>训练算力</strong>：见第四节⑤（Dojo 解散→转向英伟达→Dojo3 重启；集群规模两种口径并存）。</li>
         <li><strong>推理芯片</strong>：策略是「训练上不封顶，车端够用就行」——HW4/AI4（双 SoC 冗余、每颗 3 个 TRIP 核、第三方估算 100–150 TOPS INT8、16GB/颗）是 V15 运行平台；AI4+ 换 32GB 内存 2026 年起装车；AI5（三星 2nm）2026 年流片、优先 Optimus，汽车暂留 AI4。</li>
       </ul>
+      <figure class="figure">
+        <img src="assets/tesla-fsd/v15-compute.png" alt="特斯拉训练算力集群" loading="lazy">
+        <figcaption>训练算力底座：Dojo 解散后全面转向英伟达 GPU，集群规模两种口径并存（超 10 万块 vs 约 6.6 万块 H100 等效） · 图源：原文配图</figcaption>
+      </figure>
     </div>
 
     <div class="section">
@@ -222,6 +242,10 @@
         <tr><td>Momenta</td><td>激光雷达+视觉</td><td>无图</td><td>一段式端到端「飞轮大模型」</td><td>R7 强化学习世界模型（面向 L4）</td><td>英伟达 Thor 等</td></tr>
       </table>
       <p>表格背后是<strong>三个分岔口</strong>：世界模型放在云端还是车端；要不要把语言模型接进驾驶网络；要不要激光雷达。V15 在每一个分岔上都选了最激进的答案——车端、不要语言、不要激光雷达。它不是主流路线的又一个变体，而是对三个行业争议的同时押注。</p>
+      <figure class="figure">
+        <img src="assets/tesla-fsd/v15-compare.jpg" alt="V15 与主流智驾方案对比" loading="lazy">
+        <figcaption>V15 与 Waymo、华为、小鹏、理想、Momenta 的路线分野一图速览 · 图源：原文配图</figcaption>
+      </figure>
       <h3>它确认了三条趋势</h3>
       <table>
         <tr><th>趋势</th><th>V15 的答案</th><th>中国阵营的对应动作</th><th>现状</th></tr>
@@ -236,6 +260,10 @@
         <li><strong>纯视觉在责任层面的天花板没有变</strong>。L3 的核心不是技术而是责任：系统激活期间责任主体从人转移到车，要求感知层有法律和保险都认可的能力边界。中国 2025 年 12 月完成首批 L3 附条件准入（长安深蓝 SL03、极狐阿尔法 S6，激活后由车企担责），2026-01-01 起全国统一管理规则实施，走的都是激光雷达冗余路线——不是视觉 AI 不够好，而是冗余传感器给出了工程上可界定的安全边界。传感器之争的下半场换了题目：不再比谁看得清，而是比谁的责任可界定。</li>
         <li><strong>参数规模化的边际收益未知</strong>。1B→10B 是否继续有效，取决于驾驶任务是否服从大语言模型式的 Scaling Law——目前没有任何公开证据支持或证伪。</li>
       </ul>
+      <figure class="figure">
+        <img src="assets/tesla-fsd/v15-intervention.jpg" alt="关键干预率数据追踪" loading="lazy">
+        <figcaption>干预率爬坡：社区追踪显示 v14.1 将关键干预间隔从 441 英里抬至 9200+ 英里，V15 的「25 倍」仍待独立验证 · 图源：原文配图</figcaption>
+      </figure>
       <p>V15 最强的一条证据线其实在消费级产品之外：Robotaxi（8 城 24/7、311 万英里无监督、零伤亡）。这条线再次说明：<strong>无监督才是真正的分水岭，画面好不好看不是</strong>。</p>
       <h3>三个开放问题（未来 12 个月大概率有答案）</h3>
       <ul class="risk-list">

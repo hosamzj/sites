@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智能体与 M365 Copilot 企业资讯简报 | 2026 年 12 月 2 日</title>
+    <meta name="description" content="AI Agent、M365 Copilot、汽车行业 AI 应用与大模型竞争格局每周追踪（2026-12-02，第 21 期）">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+        :root {
+            --bg: #141413;
+            --bg-elevated: #1c1c1a;
+            --bg-card: #232320;
+            --bg-hover: #2a2a26;
+            --text-primary: #faf9f5;
+            --text-secondary: #b0aea5;
+            --text-tertiary: #87867f;
+            --accent: #c96442;
+            --accent-light: #d97757;
+            --accent-dark: #a65032;
+            --border: #30302e;
+            --border-light: #3d3d3a;
+            --ring: #c96442;
+            --success: #4ade80;
+            --warning: #f59e0b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+        h1 { font-size: 3.2rem; margin-bottom: 1.5rem; }
+        h2 { font-size: 2.2rem; margin: 3rem 0 1.5rem 0; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+        h3 { font-size: 1.5rem; margin: 2.2rem 0 1rem 0; color: var(--accent-light); }
+        h4 { font-size: 1.2rem; margin: 1.8rem 0 0.8rem 0; color: var(--text-primary); }
+        p { margin-bottom: 1.2rem; color: var(--text-secondary); }
+        a { color: var(--accent-light); text-decoration: none; transition: all 0.2s ease; }
+        a:hover { color: var(--accent); text-decoration: underline; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        .hero {
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-elevated) 100%);
+            padding: 80px 0 60px 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 100, 66, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding: 6px 12px;
+            border: 1px solid var(--accent-dark);
+            border-radius: 20px;
+            background: rgba(201, 100, 66, 0.08);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .hero .meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+        .meta-item { display: flex; align-items: center; gap: 8px; }
+        .meta-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+        /* DuoDuo site navbar */
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+        .navbar .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .nav-brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+        }
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background: rgba(201, 100, 66, 0.1);
+        }
+        .nav-links a.active {
+            color: var(--accent-light);
+            background: rgba(201, 100, 66, 0.15);
+        }
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: var(--accent-light);
+        }
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+        .nav {
+            position: relative;
+            top: auto;
+            background: rgba(20, 20, 19, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 16px 0;
+        }
+        @media (max-width: 768px) {
+            .navbar .nav-container {
+                flex-direction: column;
+                gap: 12px;
+                padding: 16px;
+            }
+            .nav-links a {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+            .breadcrumb {
+                padding: 16px 16px 0;
+            }
+        }
+
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo {
+            font-family: Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo-icon {
+            width: 32px; height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1rem;
+        }
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 40px 0;
+        }
+        .toc h2 { margin-top: 0; font-size: 1.4rem; border-bottom: none; color: var(--accent-light); }
+        .toc ul { list-style: none; columns: 2; gap: 40px; }
+        .toc li { margin: 10px 0; break-inside: avoid; }
+        .toc a { color: var(--text-secondary); display: block; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+        .toc a:hover { color: var(--accent-light); border-bottom-style: solid; text-decoration: none; }
+        .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+        .section:last-child { border-bottom: none; }
+        .section-intro {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 32px 0;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .card h3 { margin-top: 0; font-size: 1.25rem; color: var(--text-primary); }
+        .card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0; }
+        .card-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: rgba(201, 100, 66, 0.12);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 16px;
+        }
+        .quote {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent);
+            padding: 28px 32px;
+            margin: 32px 0;
+            border-radius: 0 16px 16px 0;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .highlight {
+            background: rgba(201, 100, 66, 0.08);
+            border: 1px solid var(--accent-dark);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 32px 0;
+        }
+        .highlight p:last-child { margin-bottom: 0; }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 32px 0;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+        th {
+            background: var(--bg-elevated);
+            font-weight: 600;
+            color: var(--accent-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--bg-hover); }
+        td { color: var(--text-secondary); }
+        ul, ol { padding-left: 28px; margin: 20px 0; }
+        li { margin: 12px 0; color: var(--text-secondary); }
+        li::marker { color: var(--accent); }
+        .model-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 32px 0;
+        }
+        .model-box h3 { margin-top: 0; color: var(--accent-light); }
+        .model-item { padding: 16px 0; border-bottom: 1px dashed var(--border); }
+        .model-item:last-child { border-bottom: none; }
+        .model-item strong { color: var(--text-primary); display: block; margin-bottom: 6px; }
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .tag-accent { background: rgba(201, 100, 66, 0.15); color: var(--accent-light); border: 1px solid var(--accent-dark); }
+        .tag-neutral { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border); }
+        .status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 500; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .status-success { color: var(--success); }
+        .status-success .status-dot { background: var(--success); }
+        .status-warning { color: var(--warning); }
+        .status-warning .status-dot { background: var(--warning); }
+        .status-accent { color: var(--accent-light); }
+        .status-accent .status-dot { background: var(--accent-light); }
+        .footer {
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border);
+            padding: 48px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+        .footer p { color: var(--text-tertiary); font-size: 0.9rem; margin-bottom: 8px; }
+        .footer a { color: var(--accent-light); }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 99;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: auto; }
+        .back-to-top:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .source { color: var(--text-tertiary); font-size: 0.85rem; margin-top: 12px; font-style: italic; }
+        .metric { color: var(--accent-light); font-weight: 700; }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .hero h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.7rem; }
+            h3 { font-size: 1.25rem; }
+            .hero { padding: 50px 0 40px 0; }
+            .toc ul { columns: 1; }
+            .card-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .table-wrapper { border-radius: 12px; }
+            th, td { padding: 12px 14px; }
+        }
+        @media print {
+            body { background: white; color: black; }
+            .nav, .back-to-top { display: none; }
+            .hero { background: white; }
+            .card, .toc, .quote, .highlight, .model-box { background: white; border: 1px solid #ddd; break-inside: avoid; }
+        }
+    </style>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <div class="nav-brand-icon">多</div>
+                <span>DuoDuo Research</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#geopolitical">市场与地缘</a>
+                <a href="index.html#ai-tech" class="active">AI 与科技</a>
+                <a href="index.html#auto">中国汽车</a>
+                <a href="index.html#research">专题研究</a>
+            </div>
+        </div>
+    </nav>
+    <div class="breadcrumb">
+        <a href="index.html">研究报告中心</a><span>→</span><a href="index.html#ai-tech">AI 与科技</a><span>→</span>AI 智能体与 M365 Copilot 企业资讯简报 | 2026 年 12 月 2 日
+    </div>
+    <nav class="nav">
+        <div class="container nav-content">
+            <div class="nav-logo"><div class="nav-logo-icon">AI</div><span>企业 AI 简报</span></div>
+            <div class="nav-links">
+                <a href="#sec1">智能体生态</a>
+                <a href="#sec2">M365 Copilot</a>
+                <a href="#sec3">汽车 AI</a>
+                <a href="#sec4">模型格局</a>
+                <a href="#sec5">总结</a>
+            </div>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="eyebrow">AI Weekly Report · Enterprise Intelligence</div>
+            <h1>AI 智能体与 M365 Copilot 企业资讯简报</h1>
+            <p class="subtitle">面向汽车零部件行业 CIO / 数字化负责人：追踪 AI Agent、M365 Copilot、行业落地案例与大模型竞争格局。</p>
+            <div class="meta">
+                <div class="meta-item"><div class="meta-dot"></div><span>2026 年 12 月 2 日</span></div>
+                <div class="meta-item"><div class="meta-dot"></div><span>第 21 期</span></div>
+                <div class="meta-item"><div class="meta-dot"></div><span>覆盖周期：2026-11-26 至 2026-12-01</span></div>
+                <div class="meta-item"><div class="meta-dot"></div><span>数据来源：AWS 官方公告、Microsoft Tech Community / 消息中心、Neowin、科技日报、中国日报、品玩、Comet、felloai 等公开渠道</span></div>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <div class="toc">
+            <h2>目录</h2>
+            <ul>
+                <li><a href="#sec1">一、AI 智能体生态：AWS re:Invent 把 Agent 基础设施打成「云厂商标配」</a></li>
+                <li><a href="#sec2">二、M365 Copilot：11 月更新盘点——IT 治理工具终于补位</a></li>
+                <li><a href="#sec3">三、汽车与零部件：北京数智论坛发布行业级 Agent 公共品</a></li>
+                <li><a href="#sec4">四、大模型格局：12 月退役潮——Gemini 2.5 改路由、GPT-5 停服</a></li>
+                <li><a href="#sec5">五、总结与下周观察重点</a></li>
+            </ul>
+        </div>
+<section class="section" id="sec1">
+    <h2>一、AI 智能体生态：AWS re:Invent 把 Agent 基础设施打成「云厂商标配」</h2>
+    <h3>1. 本周最大事件：AWS 一天发布 Agent 身份、上下文图谱与托管运行时</h3>
+    <p>12 月 1 日 AWS re:Invent 2026 开幕，Agent 相关发布密度罕见，且全部指向同一个判断——<strong>Agent 的身份、上下文与运行管控正在从「平台特色」变成「云基础设施」</strong>：</p>
+    <ul>
+        <li><strong>AWS IAM 支持 Agent 与工作负载身份（预览）</strong>：每个 Agent / 非人类调用方获得独立可验证身份（SPIFFE 合规），可写入 IAM 策略、在 CloudTrail 审计，短寿命 JWT / X.509 凭证自动轮换，可扩展至百万级 Agent；配套 IAM Credential Broker（预览）与面向 AWS MCP Server 的企业托管授权。</li>
+        <li><strong>AWS Context 正式 GA</strong>：连接 Glue、S3、Redshift、SharePoint、Confluence、Salesforce 等数据源，构建「业务上下文图谱」（术语含义、指标口径、适用规则），任何 Agent 通过 <strong>MCP 工具</strong>接入；带人工评审的策展策略与答案溯源。上下文图谱创建存储对一方数据服务免费。</li>
+        <li><strong>Claude Managed Agents for Amazon Bedrock（预览）</strong>：Anthropic 官方调优的全托管 Claude Agent 运行时——长任务规划、写码执行、工具调用，数据留在客户 AWS 账户内，IAM / CloudTrail / CloudWatch 全程管控，14 个区域可用，不收额外服务费（仅付模型与资源）。</li>
+        <li><strong>安全线</strong>：AWS Continuum 扩展（自动查杀恶意软件包、按预授权执行隔离、跨 AWS/Azure/GCP 发现影子 Agent）；AWS Assurance GA（自动收集合规证据映射 15+ 监管框架）；<strong>AWS WAF 新增 AI 端点托管规则组</strong>——拦截畸形 MCP / A2A 消息、筛查提示注入；AWS Greenlight 用自动推理（automated reasoning）数学证明 Agent 不越界。</li>
+    </ul>
+    <p>（来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/">AWS IAM 公告（2026-12-01）</a>、<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS Context GA（2026-12-01）</a>、<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">Claude Managed Agents 预览（2026-12-01）</a>、<a href="https://thecircuit.ca/posts/2026-12-01-aws-reinvent-2026-live/">The Circuit re:Invent 直播（2026-12-01）</a>、<a href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents">Amazon 官方：AWS Greenlight</a>）</p>
+    <h3>2. 第三方安全厂商跟进：Agent 治理成独立品类</h3>
+    <ul>
+        <li><strong>Akamai 12 月 1 日发布 Agent Security</strong>：发现并治理企业「自建 + 员工自带」两类 Agent（覆盖 AWS / Azure / Google / Salesforce 平台及平台外自研），每个 Agent 一份档案一套策略，2027 年 Q1 开售；与 Workforce Protector 共享 Agent 情报。</li>
+        <li><strong>Bricklayer AI 的 A2A 支持 GA</strong>：把外部厂商、合作伙伴与自研的 Agent 编入统一安全「劳动力」，跨 XDR / SIEM / 威胁情报协同调查——A2A 协议在安全运营场景的第一个规模化商用。</li>
+    </ul>
+    <p>（来源：<a href="https://www.akamai.com/newsroom/press-release/akamai-helps-safeguard-enterprise-ai-agents-with-new-agent-security-solution">Akamai 新闻稿（2026-12-01）</a>、<a href="https://www.prnewswire.com/news-releases/bricklayer-ai-launches-agent2agent-a2a-support-bringing-external-agents-into-a-coordinated-ai-security-workforce-302953275.html">PR Newswire（2026-12-01）</a>）</p>
+    <div class="quote"><strong>对 IT 负责人的意义：</strong>微软（Agent 365 + Entra）、谷歌（Agent Gateway + Registry）之后，AWS 本周补齐了第三套大厂答案——Agent 身份、上下文、运行时三件套成为所有主流平台的「标配货架」。选型逻辑因此变化：不再是「哪个平台有 Agent 能力」，而是「哪家平台的 Agent 治理模型与我们的 IAM / 审计体系贴合」。对混合云车企，Akamai 这类跨平台 Agent 治理层值得纳入 2027 年安全预算观察清单。</div>
+</section>
+<section class="section" id="sec2">
+    <h2>二、M365 Copilot：11 月更新盘点——IT 治理工具终于补位</h2>
+    <p class="section-intro">11 月 30 日微软发布 Copilot 月度更新汇总，功能面延续 Ignite 后的铺开节奏，但真正值得 IT 负责人划线的是治理侧：Agent 采用度可以用自然语言查询了，推广培训可以交给 Learning Agent 了。</p>
+    <h3>1. 治理与采用度：两个面向管理员的 Agent</h3>
+    <ul>
+        <li><strong>Microsoft 365 Insights Agent 已随 11 月批次推出</strong>：在 Copilot Chat 中用自然语言查询 Agent 采用度——活跃用户、留存、采用趋势；经管理员开启反馈共享后，Agent 所有者还能看到评分与评论。此前要靠 Viva 仪表盘 + 导出 Excel 拼数据，现在是直接问。</li>
+        <li><strong>Learning Agent 管理员主导式 Copilot 入职培训</strong>：按角色推送提示词基础、岗位场景、AI 安全三类短任务，内容随用户熟练度与许可证自适应。<strong>12 月进 Frontier，2027 年 1 月 GA</strong>——制造企业大规模铺 Copilot 时，培训成本有望从「办班」降为「推送」。</li>
+        <li><strong>Copilot 仪表板 12 月扩容</strong>：提示词分类从 4 类扩到 <strong>13 大类 / 41 子类</strong>（路线图 581736，消息中心 MC1560923，12 月中启动、月底完成），且不展示个人输入内容——汇报「Copilot 在哪些业务环节真正被用」终于有了合规口径。</li>
+    </ul>
+    <h3>2. Cowork 与应用面：Auto 会拆任务了</h3>
+    <ul>
+        <li><strong>Cowork Auto 升级为多模型调度</strong>：自动把工作拆分给多个子 Agent 并匹配推理强度；WorkIQ 基于 Teams 聊天、会议、邮件信号<strong>主动推荐任务</strong>；Brand Kit（含 Logo）进入 Cowork；Cowork 已登陆 GCC，下月到 GCC-High。</li>
+        <li><strong>PowerPoint</strong>：可显式引用邮件、会议、Teams 聊天与人脉作为生成源；销售技能（对照 CRM 的提案生成）进入 PowerPoint 与 Cowork。</li>
+        <li><strong>Teams</strong>：智能来电委托；双语会议中 Interpreter Agent 支持<strong>连续传译</strong>模式（同传仍为个人收听选项，每月 20 小时额度）。对跨国工厂的双语例会，这是可直接试点的场景。</li>
+        <li><strong>SharePoint / OneNote</strong>：AI 输入控件与内容预览、文档库实时自定义视图、自定义 Agent 可访问 60+ SharePoint 数据源（含 Markdown 正文、图片、语义检索，公共预览）；OneNote 跨页面/笔记本综合笔记并执行简单任务（Frontier）。</li>
+        <li><strong>运维注意</strong>：定时提示词（Scheduled Prompts）正迁往原生 Copilot 调度（11/30–12/31 全球 rollout），Power Platform 旧版 <strong>12 月 31 日退役</strong>；Copilot 连接器数据进入 Work IQ API（11/30 起 GA）；会议 AI 设置拆分为「MeetingAI」与「会议转录」两个开关；未购付费 Copilot 的免费 Chat 用户更多功能开始限额；Copilot Business 用量计费默认额度（4000 Credits/人/月）推迟至 2027 年 1–3 月。</li>
+    </ul>
+    <p>（来源：<a href="https://neowin.net/news/here-are-all-the-new-features-microsoft-added-to-copilot-in-november-2026/">Neowin（2026-11-30）</a>、<a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395">Microsoft Tech Community：What's New in Copilot, November 2026</a>、<a href="https://windowsforum.com/news/microsoft-copilot-dashboard-expands-chat-reporting-to-13-prompt-categories-in-december-2026.454728/latest">WindowsForum 引 MC1560923（2026-11-30）</a>、<a href="https://d365hub.com/Posts/Details/b55b7a61-2a0e-4e70-ad77-09d44742f335/scheduled-prompts-in-microsoft-365-copilot-are-moving-to-native-copilot-scheduling-and-the-tasks-vie">D365 Hub：Scheduled Prompts 迁移</a>、<a href="https://tminus365.com/whats-new-in-microsoft-365-november-2026-updates">TMinus365：M365 11 月更新</a>）</p>
+    <div class="quote"><strong>行动清单（本周可启动）：</strong>① 用 Insights Agent 跑一次全公司 Agent 采用度基线，作为 2027 年推广 KPI 的起点；② 12 月 Frontier 开放后把 Learning Agent 入职培训接入新员工流程，先在一个工厂/部门灰度；③ 检查是否有人用 Power Platform 版定时提示词，12 月 31 日前完成迁移验证；④ 双语例会用连续传译模式试点一场，评估替代人工翻译的成本。</div>
+</section>
+<section class="section" id="sec3">
+    <h2>三、汽车与零部件：北京数智论坛发布行业级 Agent 公共品</h2>
+    <h3>1. 本周行业主舞台：2026 汽车行业数智创新与发展论坛（11 月 26–27 日，北京）</h3>
+    <p>由中央汽车企业数字化转型协同创新平台与智能制造系统解决方案供应商联盟汽车行业分盟联合主办，主题「AI 赋能·标准筑基·生态共创」，1 场主论坛 + 高端闭门峰会 + 7 场平行论坛。谭建荣院士、国家智能制造专家委员会主任苏波、清华赵福全分别围绕<strong>具身智能与智能制造、新一代智能制造路径、AI 重塑汽车产业</strong>作主旨报告。主论坛集中发布了一批「行业公共品」：</p>
+    <ul>
+        <li><strong>汽车制造全链条 AI 应用高质量数据集平台</strong>正式推出，覆盖数据采集、治理、管理与应用全流程；同期 40 余位政企研代表闭门研讨数据标准共建与安全合规。</li>
+        <li><strong>面向汽车行业的工业智能体解决方案</strong>亮相，官方定位是破解「AI 应用碎片化、场景适配难」——零部件企业自研 Agent 成本高，行业级方案意味着可以「拼车」。</li>
+        <li><strong>汽车智造「元工厂」</strong>启动，以数字孪生打造可复制、可推广的数智化工厂标杆；<strong>汽车智能制造联合实验室</strong>完成签约；智能制造标准共创活动启动常态化机制。</li>
+        <li>首届<strong>汽车行业智能制造标准化论坛</strong>同期举行，推动建立汽车智能制造「通用语言」；其余 6 场平行论坛覆盖智能工厂梯度培育、<strong>汽车工业智能体</strong>、具身智能与汽车行业融合、能源场景、数智人才、产品策划数智化。</li>
+    </ul>
+    <p>（来源：<a href="https://www.stdaily.com/web/gdxw/2026-11/29/content_621320.html">科技日报（2026-11-29）</a>、<a href="https://cn.chinadaily.com.cn/a/202611/27/WS6b093a2be4b0e14252fcdf32.html">中国日报（2026-11-27）</a>）</p>
+    <h3>2. 企业侧：小米 600 亿押注 AI，机器人跑完 8 小时整班</h3>
+    <ul>
+        <li><strong>小米拟投入 600 亿元研发 AI</strong>，其机器人在汽车工厂完成 <strong>8 小时整班作业</strong>——从「上岗演示」进入「排班」阶段，是具身智能进厂迄今最实的公开数据点之一。</li>
+        <li><strong>小鹏科技日</strong>：公司自我定义为「物理 AI 公司」，人形机器人 IRON 无预设路线自主行走成为话题焦点，汽车被定位为进入机器人、Robotaxi、飞行汽车的技术起点。</li>
+        <li><strong>蔚来李斌</strong>在公开活动中判断「汽车产业将是体量最大的 AI 应用产业」；<strong>比亚迪</strong>确认与英力士独家谈判，拟收购其法国汉巴赫工厂（须经工会协商）。</li>
+        <li><strong>12 月 1 日车企 11 月交付量陆续揭晓</strong>，智能化配置渗透率继续作为核心叙事。</li>
+    </ul>
+    <p>（来源：<a href="https://af.net/zh/realtime/xiaomi-commits-60b-yuan-to-ai-as-robot-runs-8-hour-shift/">AIFOD 实时（2026-12-01）</a>、<a href="https://tidenews.com.cn/news.html?id=3627745">潮新闻：造车新势力开始向 AI 要回报</a>、<a href="https://news.ifeng.com/c/8yMFuTyhxDH">凤凰网汽车早参</a>、<a href="https://www.tmtpost.com/8224734.html">钛媒体晨报（2026-12-01）</a>）</p>
+    <h3>3. 供应链纵深：质检大模型与边缘 Agent 的「下沉路径」</h3>
+    <ul>
+        <li><strong>江汽尊界超级工厂</strong>（国资委网站披露）：汽车行业首个 CV 质检大模型「迈思特」——单工位仅需 <strong>50–100 张样本</strong>即可微调，整车缺陷拦截率 <span class="metric">99.99%</span>，已在全车 1500 余项检测场景规模化落地，「一模型多场景通用」；工厂每秒采集 50 万条数据、26000+ 质量控制点原子级监控。</li>
+        <li><strong>理想的「理链」模式</strong>：不自己用 AI 检查供应商，而是把 AI 做成产品交给供应商用——PPAP 审核智能体装进联想 ThinkStation PGX 边缘盒子（1 PetaFLOP 算力、本地跑 27B 模型），常州继峰座椅等供应商工厂已落地；理想预计 2026 年底完成质量策划 Agent（自动产出流程图、FMEA、控制计划）开发。</li>
+        <li><strong>采埃孚 × 猛士汽车</strong>：跨企业数据互联首条双向链路打通（7 月启动、3 个月落地），供应商生产质量数据直连整车质量体系，含异常自动预警与 AI 适配——Tier1 竞争从硬件标准转向「数据即服务」。</li>
+    </ul>
+    <p>（来源：<a href="http://wap.sasac.gov.cn/n2588025/n2588129/c35996896/content.html">国务院国资委网站</a>、<a href="https://pingwest.com/a/312826">品玩：用 AI 武装「理链」</a>、<a href="https://auto.news18a.com/news/storys_315754.html">网通社</a>）</p>
+    <div class="quote"><strong>给汽车零部件企业的启示：</strong>本周的信号是「行业级公共品」开始供给：数据集平台、行业工业智能体方案、元工厂标杆、标准化组织——自研与「拼车」的账可以重新算了。建议：① 关注汽车行业分盟的工业智能体方案与数据集平台接入条件，评估以成员身份参与标准共创（标准话语权 = 未来的客户审计口径）；② 参考迈思特「50–100 张样本微调」与理想边缘盒子的成本结构，重估自家质检 AI 的 TCO；③ 若客户是理想/采埃孚体系，主动询问其供应链 AI 工具的下发计划——「被赋能」比「被审核」体验好得多。</div>
+</section>
+<section class="section" id="sec4">
+    <h2>四、大模型格局：12 月退役潮——Gemini 2.5 改路由、GPT-5 停服</h2>
+    <h3>1. 本周最实际的变量：模型退役进入「自动改路由 + 直接报错」阶段</h3>
+    <ul>
+        <li><strong>12 月 1 日起</strong>：Gemini API 将 <code>gemini-2.5-pro</code> 请求自动改路由到 <code>gemini-3.8-flash</code>，<code>gemini-2.5-flash</code> 改路由到 <code>gemini-3.5-flash-lite</code>——不报错，但行为会变。</li>
+        <li><strong>12 月 11 日起</strong>：OpenAI 退役 GPT-5 / o3 / GPT-5 Pro / GPT-5 mini / nano 全家——API 请求<strong>直接失败</strong>，替换路径为 gpt-6.1-sol（Pro 档用 reasoning.mode: pro）、gpt-6.1-terra / gpt-6-luna。</li>
+    </ul>
+    <p>对依赖旧模型端点的内部应用（质检报告生成、8D 报告助手、知识库问答），这是一次硬性的回归测试窗口：改路由的要做输出质量对比，停服的要在 12 月 11 日前完成切换。（来源：<a href="https://www.comet.com/site/blog/llm-model-deprecation-what-to-test/">Comet：模型退役测试清单（2026-11 末更新）</a>）</p>
+    <h3>2. 价格窗口与新入局者</h3>
+    <ul>
+        <li><strong>Gemini 4 Carbon 限时价 11 月 30 日截止</strong>：$2/$10 恢复为 $4/$20——上期提示的评测窗口已关闭，未锁定用量的按新价重算成本。</li>
+        <li><strong>Z.ai 发布 GLM 5.4（11/23）</strong>：首个 Loop Transformer 架构（GLM-5 基座 28 层每 token 跑两遍，自称 750B 规模），首发 GLM Coding Plan，暂无 API / 权重 / 独立评分。</li>
+        <li><strong>Thinking Machines 发布 Inkling 2 Mini（11/20，Apache 2.0）</strong>：26.4B 总参 / 3.4B 激活的循环 MoE——开放权重小模型继续压低私有化部署门槛。</li>
+        <li><strong>英伟达 Vera Rubin 系统细节流出</strong>：NVLink 连接 72 颗 Rubin GPU + 36 颗 Vera CPU 组成统一加速系统，官方话术直接锚定「智能体性能」——下一代算力采购的谈判参照系更新。</li>
+        <li><strong>中国开源大模型全球累计下载超 100 亿次</strong>，魔搭社区服务 3300 万开发者（世界互联网大会乌镇峰会数据）——国产开源生态的采用度仍在加速。</li>
+    </ul>
+    <p>（来源：<a href="https://felloai.com/best-ai-models/">felloai 模型榜（更新至 2026-12）</a>、<a href="https://www.tmtpost.com/8224734.html">钛媒体晨报（2026-12-01）</a>、<a href="https://af.net/zh/realtime/chinese-open-source-ai-exceeds-10b-global-downloads-as-modelscope-serves-33m-developers/">CGTN / AIFOD（2026-11-30）</a>）</p>
+    <h3>3. 格局快照</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>模型</th><th>厂商 / 发布</th><th>关键动态（本周）</th><th>定位</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Claude Fable 5.2</strong></td><td>Anthropic · 11/9</td><td>智能指数 64.8 居首；Factual Accuracy 79% 领先；已通过 Bedrock 托管 Agent 进入 AWS</td><td>推理 / 长程 Agent</td></tr>
+                <tr><td><strong>GPT-6.2 Astra / Sol</strong></td><td>OpenAI · 11/17</td><td>ChatGPT 付费默认档（11/23 起）；GPT-5 系 12/11 停服后为其让路</td><td>旗舰 + 默认档</td></tr>
+                <tr><td><strong>Gemini 4 Carbon / Neon</strong></td><td>Google · 11/10 / 11/18</td><td>Carbon 限时价结束恢复 $4/$20；2.5 系 12/1 起自动改路由</td><td>编码 / 深度分析</td></tr>
+                <tr><td><strong>GLM 5.4</strong></td><td>Z.ai · 11/23</td><td>首个 Loop Transformer，Coding Plan 首发，暂无 API/权重</td><td>国产新架构观察对象</td></tr>
+                <tr><td><strong>Inkling 2 Mini</strong></td><td>Thinking Machines · 11/20</td><td>Apache 2.0 开放权重，26.4B/3.4B 激活</td><td>私有化小模型新选项</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="section" id="sec5">
+    <h2>五、总结与下周观察重点</h2>
+    <h3>核心结论</h3>
+    <ul>
+        <li><strong>Agent 基础设施完成「云厂商三强标配」。</strong>AWS re:Invent 一天补齐 Agent 身份（IAM/SPIFFE）、上下文图谱（Context GA）、托管运行时（Claude Managed Agents），与微软、谷歌形成对位；Akamai 等第三方治理层同期入场——2027 年 Agent 平台选型的评估框架应按「身份 / 上下文 / 运行时 / 治理」四层展开。</li>
+        <li><strong>M365 Copilot 的治理账可以开始算了。</strong>Insights Agent（自然语言查采用度）+ Learning Agent（自动化培训，1 月 GA）+ 仪表板 13 类提示词报告，IT 部门终于有了向管理层汇报 Copilot ROI 的合规工具链；定时提示词 12/31 退役是本月必须处理的迁移项。</li>
+        <li><strong>汽车行业开始供给「Agent 公共品」。</strong>北京论坛发布全链条数据集平台、行业工业智能体方案、元工厂与标准化机制——零部件企业自研与接入行业方案的账本要重算；小米 600 亿 + 机器人整班、迈思特 99.99% 拦截率、理想边缘盒子下沉供应商，三条路径各自验证了规模化条件。</li>
+        <li><strong>模型退役潮是 12 月的隐形项目。</strong>Gemini 2.5 自动改路由（行为漂移不报错）与 GPT-5 系 12/11 直接停服，叠加 Carbon 恢复原价——依赖旧端点的内部 AI 应用需要在两周内完成盘点、切换与回归测试。</li>
+    </ul>
+    <h3>下周观察重点</h3>
+    <ul>
+        <li><strong>AWS re:Invent 后续场次</strong>：Agent 身份 / Context 的定价细节与区域扩展，以及与 Bedrock AgentCore 的组合报价。</li>
+        <li><strong>12 月 9 日欧盟 Claude 默认开通</strong>：在欧实体的开关决策最后窗口。</li>
+        <li><strong>Learning Agent 进入 Frontier（12 月）</strong>：申请条件与内容可定制程度。</li>
+        <li><strong>12 月 11 日 GPT-5 系停服</strong>：切换后 gpt-6.1-sol 的实际成本与质量变化。</li>
+        <li><strong>汽车行业工业智能体方案与数据集平台的接入细则</strong>：参与门槛、数据权属与标准共创机制。</li>
+        <li><strong>比亚迪收购汉巴赫工厂进展</strong>：工会协商结果与欧洲产能布局信号。</li>
+    </ul>
+    <h3>数据来源与免责声明</h3>
+    <div class="quote">
+        <strong>数据来源：</strong>本简报信息来自 AWS 官方公告（2026-12-01，IAM Agent Identity / AWS Context / Claude Managed Agents / Greenlight）、The Circuit re:Invent 直播（2026-12-01）、Akamai 新闻稿（2026-12-01）、PR Newswire（2026-12-01）、Neowin（2026-11-30）、Microsoft Tech Community Copilot 11 月汇总、Microsoft 消息中心 MC1560923 / 路线图 581736、D365 Hub、TMinus365、科技日报（2026-11-29）、中国日报（2026-11-27）、国务院国资委网站、品玩、网通社、AIFOD 实时 / CGTN（2026-11-30）、潮新闻、凤凰网、钛媒体晨报（2026-12-01）、Comet 模型退役博客、felloai 模型榜（2026-12）等公开渠道。内容基于公开信息的解读与归纳，仅供参考，不构成投资建议。
+    </div>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>由企业 AI 资讯系统整理生成 · 2026 年 12 月 2 日</p>
+            <p>GitHub 仓库：<a href="https://github.com/hosamzj/sites">github.com/hosamzj/sites</a></p>
+        </div>
+    </footer>
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+    <script>
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) { backToTop.classList.add('visible'); } else { backToTop.classList.remove('visible'); }
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+    </script>
+<p style="text-align:center;color:#7a7872;font-size:14px;margin:32px auto 8px;">💬 有不同看法或补充？欢迎在下方留言区交流。</p>
+<!-- Waline 评论区 -->
+<link rel="stylesheet" href="assets/waline/waline.css" />
+<div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>
+<script src="assets/waline/waline.umd.js"></script>
+<script>
+  Waline.init({
+    el: '#waline-comments',
+    serverURL: 'https://comment.hosamzj.cn',
+    path: location.pathname.replace(/\.html$/, ''),
+    dark: 'body',
+    lang: 'zh-CN',
+    pageview: true
+  });
+</script>
+</body>
+</html>

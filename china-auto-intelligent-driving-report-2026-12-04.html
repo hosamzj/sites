@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国汽车智能驾驶趋势观察（2026-12-04）</title>
+    <style>
+        :root {
+            --bg: #141413;
+            --bg-card: #232320;
+            --bg-secondary: #1a1a18;
+            --text: #faf9f5;
+            --text-secondary: #b0aea5;
+            --text-muted: #7a7872;
+            --accent: #c96442;
+            --accent-light: #d97757;
+            --accent-hover: #b55a3c;
+            --border: #30302e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
+        header {
+            background: var(--bg-card);
+            padding: 48px 40px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+        h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+        .subtitle { color: var(--text-secondary); font-size: 1.1rem; }
+        .meta { color: var(--text-muted); font-size: 0.9rem; margin-top: 16px; }
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        h2 { color: var(--accent); font-size: 1.5rem; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--accent); display: inline-block; }
+        h3 { color: var(--text); font-size: 1.2rem; margin: 24px 0 12px; }
+        p { color: var(--text-secondary); margin-bottom: 12px; }
+        ul { margin-left: 20px; color: var(--text-secondary); }
+        li { margin-bottom: 8px; }
+        a { color: var(--accent-light); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            background: rgba(201, 100, 66, 0.15);
+            color: var(--accent-light);
+            border: 1px solid rgba(201, 100, 66, 0.3);
+        }
+        .tag.green { background: rgba(74, 174, 120, 0.15); color: #4aae78; border-color: rgba(74, 174, 120, 0.3); }
+        .tag.blue { background: rgba(88, 166, 255, 0.15); color: #58a6ff; border-color: rgba(88, 166, 255, 0.3); }
+        .tag.yellow { background: rgba(217, 171, 69, 0.15); color: #d9ab45; border-color: rgba(217, 171, 69, 0.3); }
+        .tag.red { background: rgba(226, 95, 95, 0.15); color: #e25f5f; border-color: rgba(226, 95, 95, 0.3); }
+        .tag.purple { background: rgba(177, 102, 255, 0.15); color: #b166ff; border-color: rgba(177, 102, 255, 0.3); }
+        .highlight-box {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 16px 0;
+        }
+        .source {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: var(--bg-secondary);
+            color: var(--text);
+            font-weight: 600;
+        }
+        td { color: var(--text-secondary); }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(20, 20, 19, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+        .nav-brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+        }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a.active { color: var(--accent); }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .breadcrumb {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+        .breadcrumb-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .breadcrumb-container a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .breadcrumb-container a:hover { color: var(--accent); }
+        .breadcrumb-container span:last-child { color: var(--text); }
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 20px 16px; }
+            h1 { font-size: 1.8rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <span class="nav-brand-icon">多</span>
+                <span>DuoDuo Research</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#geopolitical">市场与地缘</a>
+                <a href="index.html#ai-tech">AI 与科技</a>
+                <a href="index.html#auto" class="active">中国汽车</a>
+                <a href="index.html#research">专题研究</a>
+            </div>
+        </div>
+    </nav>
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="index.html">研究报告中心</a>
+            <span>/</span>
+            <a href="index.html#auto">中国汽车</a>
+            <span>/</span>
+            <span>中国汽车智能驾驶趋势观察（2026-12-04）</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <!-- 更新时间: 2026-12-04 -->
+            <h1>中国汽车智能驾驶趋势观察</h1>
+            <p class="subtitle">覆盖中文平台（微博、百度、B站、知乎）与全球英文社区（Reddit、YouTube、Hacker News）近30天舆情；聚焦政策法规、重点企业/车型进展与零部件产业链启示</p>
+            <p class="meta">报告日期：2026-12-04 · 数据窗口：2026-11-04 至 2026-12-04 · 来源：last30days + last30days-cn + 公开网络资料</p>
+        </header>
+
+        <div class="section">
+            <h2>核心摘要</h2>
+            <ul>
+                <li><strong>华为乾崑拆分双品牌，智驾供给进入「分层时代」：</strong>11/26 华为乾崑生态大会（广州车展开幕前夜）发布辅助驾驶新品牌「星驰」——乾崑智驾 ADS 向上主攻 L3/L4，星驰向下承接主流价位 L2 市场，两者技术同源（WEWA 架构）、共享云端算力与数据。乾崑智驾搭载量突破 200 万台、累计辅助驾驶里程 183 亿公里、辅助驾驶状态下严重碰撞间隔里程达中国人驾均值的 6.02 倍；2027 年预计超 10 款星驰车型上市，首批合作车企为东风奕派、深蓝、上汽通用五菱、广汽传祺、北汽极狐。</li>
+                <li><strong>广州车展（11/27–12/6）智能化竞争转向「技术底座 + 价格下沉」：</strong>新势力普遍不拼新车拼底座——小米发布 HAD 新版（引入「因果链」20 秒历史记忆与车端世界模型 6 秒前瞻预测）并当日全量推送；比亚迪在独占馆内开辟天神之眼、自研 4nm 璇玑 A3 芯片、闪充三大技术展区；小鹏展台变身「物理 AI 科技馆」，Robotaxi 品牌「小鹏悠游」已获广州 L4 示范运营资格。10 万级车型开始标配快充与高阶辅助驾驶。</li>
+                <li><strong>政策端进入立法审议密集期：</strong>道路交通安全法修订草案「自动驾驶汽车特别规定」专章提请全国人大常委会审议并引发分组热议（责任分级、专项强制保险成焦点）；第二批准入试点推进中；上海 10/30 施行新版测试与示范办法（远程安全员人车比 1:1 起步）；广东 11/3 发文支持整车企业争取 L3 准入与上路试点。</li>
+                <li><strong>英文社区三大信号：</strong>HN 热帖「激光雷达穹顶成身份象征，1 美元假盖子热销」（11/28）以戏谑方式折射智驾配置通胀；中国 EV 渗透率突破 70%（SCMP，12/2）确认电动化基本盘；海外车评人实测华为乾崑 ADS 给出「中国最好的驾驶辅助系统」评价（41 万播放）。Reddit 本轮抓取失败，无数据不代表无讨论。</li>
+                <li><strong>产业链判断：</strong>星驰下沉意味着智驾 BOM 进入 10–20 万主流价格带，走量品牌（五菱、传祺、深蓝）首批搭载将显著放大传感器、连接器、域控的出货基数；「假激光雷达盖子」现象提示需区分真实前装需求与配置营销泡沫；英伟达芯片涉华流向争议再起，车载算力国产替代的确定性进一步增强。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>中文平台舆情</h2>
+            <p class="source">数据源：last30days-cn（微博 4 条 / B站 3 条 / 百度 2 条原始采集，2026-11-04 至 12-04）+ 公开网页检索交叉验证。本周采集条目偏少，部分主题以媒体报道补充，已在各主题下标注。</p>
+
+            <h3>主题一：华为「星驰」品牌发布，双品牌拆分刷屏</h3>
+            <ul>
+                <li>B站「华为乾坤发布全新智能驾驶品牌：星驰辅助驾驶」（UP 主「说的对8」，11/26，6,173 播放）——乾崑生态大会内容在 B站科技区快速扩散；微博、百度平台同步大量转载「乾崑智驾搭载破 200 万、183 亿公里、26 品牌 62 款车型」的官方数据。</li>
+                <li>舆论关注焦点有二：一是「L2 与 L3 在品牌层面切开」被解读为规避责任认定争议的合规动作（2027-07-01 L3 强标实施在即）；二是首批搭载名单（东风奕派、深蓝、五菱、传祺、极狐）清一色走量品牌，「华为智驾下探 10–20 万市场」成为最热议的产业链信号。</li>
+                <li>官方口径中的安全数据被广泛引用：辅助驾驶状态下平均严重碰撞间隔里程从年初的人驾 3.58 倍升至 6.02 倍，「预计达到人驾 10 倍」——安全叙事取代功能叙事成为传播主线，与四部门禁用「高阶智驾」话术的口径一致。</li>
+            </ul>
+            <p class="source">来源：B站 BV1f417z2EXP（last30days-cn 采集，11-26）、华为官网新闻（11-26）、腾讯新闻/电动星球News（11-27 至 11-29）</p>
+
+            <h3>主题二：广州车展「技术底座比拼」，智能化下沉至 10 万级</h3>
+            <ul>
+                <li>央广网、观察者网等定调：本届车展「评价坐标位移」——新势力无重磅新车首发，转而比拼技术底座；比亚迪把自研 4nm 智驾芯片璇玑 A3 与天神之眼摆上展台中央，「把底层算法与感知硬件的迭代能力直接开放给观众」。</li>
+                <li>小米 HAD 新版本发布并在车展当日向澎程全系推送：「因果链」支持 20 秒历史记忆理解场景，车端世界模型可向后预测未来 6 秒——「让车辆像人一样思考，记忆过去、预判未来」的表述在中文平台被广泛转引。</li>
+                <li>中证金牛座实探报道「10 万级车型也能拥有快充、高阶辅助驾驶」：激光雷达、高阶辅助驾驶从高端专属快速下沉家用价格带；小鹏计划 2027 年二季度向新购车用户开放软件付费订阅，软件商业模式从标配/买断向订阅制拓展。</li>
+            </ul>
+            <p class="source">来源：央广网（11-28）、中证金牛座（11-28）、观察者网（11-30）、新浪科技（11-28）</p>
+
+            <h3>主题三：智驾「整活测评」与主动安全实证并存，公众信任建设双线推进</h3>
+            <ul>
+                <li>B站「沙奔的汽车笔录」《国外抢车位游戏撞的一塌糊涂，我们决定让智能驾驶也来试试！》获 223.7 万播放、7.6 万赞、2,035 弹幕（11/19）——用游戏场景「整蛊」智驾系统的娱乐化测评成为本周中文平台热度最高的智驾相关内容，反映公众对智驾能力边界的好奇与审视并存。</li>
+                <li>全国交通安全日（12/2）节点，央视新闻探访吉利全球全域安全中心，「央视见证领克 10 硬核防护」话题登上微博：2000MPa 热成型钢车身 + 冰雪湿滑路面连续超纲 AES、AEB 主动安全避险实测——「央视背书 + 极限工况实测」成为车企建立智驾信任的标准动作。</li>
+                <li>长安启源 Q06「天枢领航」试驾内容引发「车企为什么要自研智能驾驶辅助」的讨论：在华为、Momenta 方案高度成熟的背景下，自研叙事更多服务于差异化与数据主权，而非成本考量。</li>
+            </ul>
+            <p class="source">来源：B站 BV14gsQ69EP3（last30days-cn 采集，11-19）、微博 @面包1222--（12-04）、B站 DearAuto（12-03）</p>
+
+            <h3>主题四：「中国智驾方案反向输出」叙事升温</h3>
+            <ul>
+                <li>百度资讯《美媒称中国汽车技术领先，大众开始考虑将中国方案带向全球》被广泛转载——「反向合资」「技术反哺」从个案（大众×小鹏、Stellantis×零跑）演变为系统性叙事。</li>
+                <li>广州车展提供具象注脚：宝马新世代 i3（24.99 万起）搭载与 Momenta 合作的新一代智驾系统（R7 强化学习与世界模型架构，超 200 亿公里中国道路数据训练）；广汽丰田汉兰达 9X 引入华为智电科技；广汽本田联合 Momenta 打造本土化高阶辅助驾驶。「合资+中国智驾供应链」成为外资品牌在华的标准解法。</li>
+            </ul>
+            <p class="source">来源：百度资讯（last30days-cn 采集，日期低置信）、北京商报/新浪科技（11-28）</p>
+        </div>
+
+        <div class="section">
+            <h2>全球英文社区舆情</h2>
+            <p class="source">数据源：last30days（YouTube 12 条 / HN 12 条 / GitHub 12 条，2026-11-04 至 12-04）+ 公开网页检索。Reddit 本轮抓取返回 404 失败，视为「无数据」而非「无讨论」；YouTube 字幕接口部分限流，5/6 视频成功获取字幕。</p>
+
+            <h3>主题一：海外车评人实测华为乾崑 ADS：「中国最好的驾驶辅助系统」</h3>
+            <ul>
+                <li>YouTube 频道 Out of Spec Reviews《The Best FSD System In China! 1 Hour Drive Using Huawei Qiankun ADS 3.2 Installed In Avatr 11》获 41.4 万播放、9,234 赞、3,000 条评论——美国车评人一小时实测后给出「this has the best driver assistance system you can buy in China」的评价，并对比中美驾驶习惯差异（「限速 +10 是多数人的常态」）。</li>
+                <li>该视频是英文社区少见的「非 Tesla 中心」智驾叙事：评论区讨论焦点从「中国车能不能买」转向「中国智驾系统的工程完成度」，华为 ADS 的泊车、窄路博弈能力获得具体场景层面的认可。</li>
+            </ul>
+            <p class="source">来源：YouTube @Out of Spec Reviews（last30days 采集）</p>
+
+            <h3>主题二：HN 热议「激光雷达穹顶成身份象征，1 美元假盖子热销」</h3>
+            <ul>
+                <li>Hacker News 11/28 热帖（CarNewsChina 信源）：「Self driving」Lidar domes now a status symbol in China, fakes for sale——车顶激光雷达穹顶在中国成为身份符号，电商平台出现 1 美元塑料假盖子供低配车型「装饰」。</li>
+                <li>这条看似戏谑的新闻被英文社区读出两层含义：一是中国消费者对智驾配置的感知价值已高到催生「伪需求」，二是警示海外观察者区分「配置符号」与「真实能力」——与中文平台「禁提高阶智驾」的监管逻辑形成跨语种呼应。</li>
+            </ul>
+            <p class="source">来源：Hacker News / CarNewsChina（2026-11-28，last30days 采集）</p>
+
+            <h3>主题三：中国 EV 渗透率破 70%，电动化基本盘为智能化铺路</h3>
+            <ul>
+                <li>SCMP 报道《China's EV adoption rate tops 70% as petrol cars take brunt of drop in sales》登上 HN（12/2）：中国新能源渗透率突破 70%，燃油车承受销量下滑的主要冲击。英文社区普遍将高电动化渗透率视为高阶智驾快速普及的前提条件——「电动化→智能化」的产业接力获得数据确认。</li>
+                <li>叠加 Rich Rebuilds 中国行系列视频持续高热（《America Is Blocking Chinese EVs... I Flew to China to Find Out Why》224 万播放、6.4 万赞），英文社区对中国 EV 的整体情绪从「便宜替代品」转向「技术领先者」，高赞评论「China looks badass」颇具代表性。</li>
+            </ul>
+            <p class="source">来源：Hacker News / SCMP（2026-12-02）、YouTube @Rich Rebuilds（last30days 采集）</p>
+
+            <h3>主题四：中美科技博弈底色下的算力供应链焦虑</h3>
+            <ul>
+                <li>Bloomberg 报道《Huang Says Nvidia Chips Were Diverted to China, Reversing Denials》登 HN（12/2，12 pts）：黄仁勋承认英伟达 AI 芯片曾被转道进入中国，推翻此前否认口径——出口管制的执行漏洞与执法走向成为英文科技社区焦点。</li>
+                <li>对汽车行业的映射：Orin/Thor 等车载算力平台在华供应的政策不确定性上升，英文社区开始讨论「中国车企加速去英伟达化」的可能性，与中文侧地平线、黑芝麻、华为昇腾份额提升的数据形成互证。</li>
+            </ul>
+            <p class="source">来源：Hacker News / Bloomberg（2026-12-02，last30days 采集）</p>
+        </div>
+
+        <div class="section">
+            <h2>政策法规与标准动态</h2>
+            <h3>立法审议：道交法修订草案「自动驾驶专章」进入人大审议</h3>
+            <ul>
+                <li><span class="tag red">立法</span>道路交通安全法修订草案已提请十四届全国人大常委会初次审议，新增「自动驾驶汽车的特别规定」专章——首次在国家法律层面明确自动驾驶汽车的定义、准入、责任划分、强制保险与信息安全制度框架。</li>
+                <li>常委会分组审议焦点：多位委员建议按自动化等级分级细化责任（高度/完全自动驾驶场景由系统开发方与车企承担主要责任，辅助驾驶场景严格界定驾驶人接管义务）；建议建立自动驾驶专项强制保险，明确车企、车主、系统服务商的保费分摊机制。官方口径确认：2026 年以来搭载组合驾驶辅助功能的乘用车新车渗透率达 70%，部分车型已开展 L3 级及以上准入试点。</li>
+            </ul>
+            <h3>准入试点与地方细则</h3>
+            <ul>
+                <li><span class="tag blue">准入</span>第二批 L3 准入试点推进中（工信部装备工业一司郭守刚，世界智能网联汽车大会）：首批长安、北汽两款车型附条件许可已满 10 个月，限定封闭路段、单车道使用，消费者可小程序预约体验；试点重点转向「车辆运行监测与安全保障」。</li>
+                <li><span class="tag green">地方</span>上海《智能网联汽车测试与示范实施办法》10/30 起施行（有效期至 2031 年）：覆盖组合驾驶辅助高快速路测试与 L3/L4 测试示范；车内无安全员的高度自动驾驶测试，远程安全员人车比原则上 1:1、经批准最低不得低于 1:3；测试数据强制接入市级自动驾驶公共服务平台。</li>
+                <li><span class="tag green">地方</span>广东《扩大消费实施方案》（11/3 印发）：加力支持智能网联汽车发展，推动整车企业依规争取 L3 级自动驾驶车型准入和上路通行试点，有序开展大湾区智能驾驶测试和商业化运营。</li>
+            </ul>
+            <h3>强标倒计时</h3>
+            <table>
+                <tr><th>标准</th><th>对象</th><th>状态</th><th>实施时间</th><th>核心要求</th></tr>
+                <tr><td>GB 47955-2026《智能网联汽车 组合驾驶辅助系统安全要求》</td><td>L2 组合驾驶辅助</td><td>已发布</td><td>2027-01-01</td><td>手/眼脱离检测双冗余；脱手 5 秒提示、30 分钟累计 3 次升级警告即禁用至少 30 分钟；防篡改数据记录；华为乾崑已官宣全系满足并额外支持 16 项主动安全功能</td></tr>
+                <tr><td>GB 44721-2026《智能网联汽车 自动驾驶系统安全要求》</td><td>L3/L4 自动驾驶系统</td><td>已发布</td><td>2027-07-01</td><td>我国首部 L3/L4 强制性国标；华为乾崑明确以此划分品牌边界——乾崑 ADS 面向自动驾驶、星驰专注辅助驾驶，「L2/L3 品牌分层」即对该标准的直接回应</td></tr>
+            </table>
+            <h3>产业基本面数据（官方口径）</h3>
+            <ul>
+                <li>累计发放测试牌照突破 2 万张、开放测试道路 5.7 万公里、测试总里程突破 2.2 亿公里；17 个国家级测试示范区 + 20 个「车路云一体化」试点城市。</li>
+                <li>乘用车 L2 级组合驾驶辅助搭载率约 70.5%；业内关注的商业化两大指标——「用户付费意愿」与「可量化的第三方安全反馈」——被官方与专家共同列为下一阶段核心验证点。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>重点企业/车型智能驾驶进展</h2>
+            <h3>华为系（乾崑/星驰/鸿蒙智行）</h3>
+            <ul>
+                <li>11/26 乾崑生态大会（广州南沙）：发布辅助驾驶新品牌「星驰」，与乾崑智驾形成双品牌——乾崑主攻 L3/L4 自动驾驶（ADS 5 定位「为自动驾驶而来」，面向 L3 架构的量产车已累计完成超 100 万公里高速 L3 测试），星驰专注 L2 辅助驾驶，技术同源（WEWA 世界引擎+世界行为模型架构）、共享云端算力与数据、同一套车规级研发流程。2027 年超 10 款星驰车型上市，首批：东风奕派、深蓝、上汽通用五菱、广汽传祺、北汽极狐。</li>
+                <li>关键数据：乾崑智驾 ADS 与鸿蒙座舱搭载量双双突破 200 万（第二个 100 万仅用 12 个月）；智能化部件发货量超 1 亿件；26 个品牌、62 款合作车型；前三季度 ADS 新车销量超 50 万台，城区领航辅助市场份额第一；辅助驾驶状态下严重碰撞间隔里程达中国人驾均值 6.02 倍（人驾状态 3.21 倍）。</li>
+                <li>车展联动：全新红旗 H9（ADS 5 + 鸿蒙座舱全套）、奕境 X9 纯电版、阿维塔 T09（华为技术集成度最高的旗舰 SUV，融合 XMC 3.0 太行智控底盘）等五家车企新车同台；车位到车位 3.0 支持超 150 万园区首次到达即用。</li>
+            </ul>
+            <h3>特斯拉</h3>
+            <ul>
+                <li>FSD V15「Reality View 实时渲染」（第三人称视角 3D 道路渲染）热度延续：何小鹏在小鹏科技日媒体沟通会上公开评价「技术门槛不高，得看值不值用算力实现」——国内头部玩家对特斯拉视觉渲染路线的态度从「追赶」转向「选择性借鉴」。</li>
+                <li>FSD 视觉编码器与 Robotaxi、Optimus 共享，有人监督量产车与无人运营车队的模型差距持续缩小；在华落地口径维持「根据国家法规要求积极推进准备工作」，本周无新的审批节点披露。</li>
+            </ul>
+            <h3>小鹏</h3>
+            <ul>
+                <li>11/25 科技日：物理 AI 主线——人形机器人 IRON 将于 2027 年 1 月硬件量产、一季度进驻门店实习、二季度对商业客户发布；Robotaxi 品牌「小鹏悠游」已在广州获批 L4 级示范运营资格，开启主驾无人载客体验，首款定制车型 YOYO-01 计划 2027 年发布。</li>
+                <li>商业化：计划 2027 年二季度面向新购车用户开放软件付费订阅（老用户权益保留）；小鹏 NGP 开启法国巴黎门店试乘，成为首家在欧洲向公众开放辅助驾驶体验的中国品牌；与理想「马赫 VLA」形成对 FSD 的公开对标（理想宣布 Q4 能力对齐 FSD V14）。</li>
+            </ul>
+            <h3>小米</h3>
+            <ul>
+                <li>广州车展发布 Xiaomi HAD 最新版本：引入「因果链」（20 秒历史记忆理解场景）与「车端世界模型」（实时推理、向后预测未来 6 秒），车展当日向澎程全系车型全量推送——世界模型路线从云端训练向车端推理下沉的标志性动作。</li>
+            </ul>
+            <h3>比亚迪</h3>
+            <ul>
+                <li>独占 2.1 馆开辟天神之眼、自研芯片、闪充三大技术体验区：4nm 自研智驾芯片璇玑 A3 现场演示实时感知运算，全场景智驾仿真回放开放体验；仰望 U8 2026 款应急浮水（智能涉水探测 5 秒自动激活）成车展排队项目。</li>
+            </ul>
+            <h3>蔚来/理想/长安及其他</h3>
+            <ul>
+                <li>蔚来：11/25 NIO IN 2026 与蔚来自研技术体系同步展示；已建成近 4,300 座换电站，全新 ES8 交付突破 17 万台；李斌判断「汽车产业将是体量最大的 AI 应用产业，车企需要转型为 AI 原生组织」。</li>
+                <li>理想：「马赫 VLA」宣布 Q3 推送全新版本、Q4 能力对齐特斯拉 FSD V14，与何小鹏的 VLA 对标言论构成「蔚小理」集体叫板 FSD 的舆论态势。</li>
+                <li>长安：启源 Q06「天枢领航」自研智驾系统试驾传播，「车企为什么自研智驾」成行业议题；长安获第 21 届全国质量奖（乘用车唯一）。</li>
+                <li>智己：全新一代智能座舱亮相；全新 LS9 搭载 Momenta 联合开发智驾系统。尚界 Z7T 星野套装、岚图泰山、领克 900L 车展预售，12 月投放市场。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>对汽车零部件行业的启示</h2>
+            <h3>星驰下沉：智驾 BOM 进入主流价格带的放量拐点</h3>
+            <ul>
+                <li>星驰首批搭载名单（五菱、传祺、深蓝、奕派、极狐）全部为 10–20 万走量品牌——这是头部智驾方案首次系统性进入国内销量占比超 40% 的价格带。对零部件行业意味着：L2 辅助驾驶的传感器套件（摄像头、毫米波雷达）、域控制器、高速连接器与线束的单车配套从「中高端选配」变为「主流标配」，出货基数逻辑发生改变。共享乾崑云端算力与数据、简化车端硬件的方案设计，预计采用「中算力域控 + 视觉为主 + 可选激光雷达」的弹性 BOM，供应商需针对该价格带重新校准时成本。</li>
+            </ul>
+            <h3>「假激光雷达盖子」警示：区分真实需求与配置泡沫</h3>
+            <ul>
+                <li>HN 热帖揭示的「1 美元假激光雷达盖子」现象，说明激光雷达已成为消费者可感知的身份符号。对供应商的双面含义：短期看，符号化有利于激光雷达向更低价位渗透（禾赛、华为 CR2 约 67% 的格局下量增逻辑不变）；但需警惕「配置先行、能力注水」引发的监管反噬——强标落地后，感知硬件的实际性能将与宣传绑定审计，「装而不用」的伪配置空间被压缩，真实性能达标能力（探测距离、点云质量、车规可靠性）才是定点护城河。</li>
+            </ul>
+            <h3>算力供应链：去英伟达化的确定性增强</h3>
+            <ul>
+                <li>黄仁勋承认芯片涉华转道（12/2）意味着出口管制执法将收紧，Orin/Thor 在华供应的政策风险溢价上升。比亚迪璇玑 A3（4nm 自研）、小鹏图灵、华为昇腾 610、地平线征程 6 的国产算力矩阵正在成形——域控总成厂商（德赛西威、经纬恒润等）的多平台适配能力与国产 SoC 的配套份额是 2027 年订单结构的关键变量。</li>
+            </ul>
+            <h3>法规驱动的确定性增量</h3>
+            <ul>
+                <li><strong>DMS 与数据记录系统：</strong>GB 47955-2026（2027-01-01）强制的双检测 DMS、防篡改数据记录单元进入定点招标密集期；道交法专章审议中「事件数据记录系统强制配置、第三方存证平台」的建议若落地，将再造一个合规硬件品类。</li>
+                <li><strong>远程运营链路：</strong>上海办法确立远程安全员 1:1 起步的人车比与数据强制接入平台要求，L4 示范运营（小鹏悠游等）放量将拉动车载通信模组、冗余链路、远程驾控接口的需求——这是传统零部件企业切入「运营层」的入口。</li>
+                <li><strong>自研潮下的外采边界：</strong>长安天枢、比亚迪璇玑、小鹏图灵表明头部车企自研集中在算法与 SoC 层，域控总成、连接器、传感器、线束仍依赖外采——自研潮不挤压零部件蛋糕，反而通过放量扩大蛋糕。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>总结与下周关注重点</h2>
+            <div class="highlight-box">
+                <p><strong>本周判断：</strong>智能驾驶产业正式进入「双品牌分层 + 法规倒计时」阶段。华为用「星驰」把 L2 与 L3 在品牌层面切开，既是对 2027 年两大强标的合规卡位，也是对 10–20 万主流市场的规模冲锋；广州车展确认智能化竞争的主战场从「配置表参数」转向「技术底座 + 价格下沉 + 软件商业模式」。英文社区的「假激光雷达盖子」热帖与中文侧的禁用话术监管形成跨语种共振：配置符号化已到顶点，接下来是真实能力与合规性的挤泡沫阶段。对零部件行业，确定性来自三处：星驰下沉带来的主流价格带放量、强标合规硬件（DMS、数据记录、远程运营链路）的强制渗透、算力国产替代的份额兑现。</p>
+            </div>
+            <h3>下周关注</h3>
+            <ul>
+                <li><strong>广州车展闭幕（12/6）：</strong>星驰首批车型的硬件方案与成本披露；鸿蒙智行「五界」订单转化数据；10 万级高阶辅助驾驶车型的实际成交表现。</li>
+                <li><strong>道交法修订草案审议进展：</strong>自动驾驶专章的责任分级与专项强制保险条款是否细化；二审时间表。</li>
+                <li><strong>第二批准入试点名单：</strong>工信部是否在车展会期后公布新一批 L3 准入试点联合体及运行区域。</li>
+                <li><strong>FSD 12 月推送与在华审批：</strong>马斯克承诺的 FSD V15 广泛推送节奏；国家汽车质检中心测试认证是否有新节点。</li>
+                <li><strong>小鹏订阅制与「小鹏悠游」：</strong>L4 示范运营的实际载客数据与软件订阅定价策略，检验「软件付费」模式的真实付费意愿。</li>
+                <li><strong>GB 47955 检测认证产业链：</strong>DMS、防篡改数据记录单元的定点与招标动态，新增检测市场分配进一步明朗。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>参考来源</h2>
+            <ul>
+                <li><a href="https://auto.huawei.com/cn/news/2026/2026-11-26" target="_blank">华为官网：引望发布辅助驾驶新品牌「星驰」，明年预计超 10 款新车搭载上市（11-26）</a>、<a href="https://auto.huawei.com/cn/news/2026/2026-11-26-shengtai" target="_blank">华为官网：华为乾崑生态大会 2026 举行（11-26）</a>、<a href="http://www.zqrb.cn/gscy/qiyexinxi/2026-11-27/A1795751668437.html" target="_blank">证券日报网：引望发布辅助驾驶新品牌，双品牌布局拓宽智能出行产业生态（11-27）</a>、<a href="https://news.qq.com/rain/a/20261129A0EG6500" target="_blank">腾讯新闻：乾崑智驾实现 200 万搭载，华为再推出新品牌星驰（11-29）</a>、<a href="https://c.m.163.com/news/a/LCN2H2NK0527LM6A.html" target="_blank">电动星球News：华为乾崑出牌 2027——冲刺 L3、打磨 L2、贯通场景、开放生态（11-27）</a></li>
+                <li><a href="http://www.npc.gov.cn/npc/c2/c30834/202611/t20261110_458738.html" target="_blank">中国人大网：为自动驾驶把好「方向盘」——道交法修订草案自动驾驶专章审议（11-10）</a>、<a href="https://finance.sina.com.cn/roll/2026-11-04/doc-inixqhku6174679.shtml" target="_blank">法治日报/新浪财经：第二批 L3 级自动驾驶汽车准入试点工作正在进行（11-04）</a>、<a href="http://jjckb.xinhuanet.com/20261023/3ec16d0d323140fba8ad68678a9e7692/c.html" target="_blank">经济参考报：L3 准入试点扩容，多要素推动自动驾驶商业化落地（10-23）</a>、<a href="https://www.sheitc.sh.gov.cn/sjxwxgwj/20261103/84da82312a14455d8cc15c9b5888a6ac.html" target="_blank">上海市经信委等：《上海市智能网联汽车测试与示范实施办法》（11-03 印发，10-30 施行）</a>、<a href="https://auto.cnr.cn/2015xc/20261105/t20261105_527862902.shtml" target="_blank">央广网/财联社：广东加力支持智能网联汽车发展（11-05）</a></li>
+                <li><a href="https://auto.cnr.cn/djfb/20261128/t20261128_527886048.shtml" target="_blank">央广网：2026 广州车展——科技力量开始走进台前（11-28）</a>、<a href="https://k.sina.com.cn/article_1893892941_70e2834d020025c6b.html" target="_blank">北京商报/新浪：广州车展车企赛道切换——BBA 重回新品竞速，新势力转向技术比拼（11-28）</a>、<a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/73ced29753308546125889b584d527ff.html" target="_blank">中证金牛座：实探广州车展——10 万级车型也能拥有快充、高阶辅助驾驶（11-28）</a>、<a href="https://m.guancha.cn/qiche/2026_11_30_910457.shtml" target="_blank">观察者网：2026 广州车展——竞争格局改写，汽车业正在重算「回报账」（11-30）</a>、<a href="https://finance.eastmoney.com/a/202612033945812269.html" target="_blank">东方财富：科技为锚、出海为帆——广州车展透视车企布局新动向（12-03）</a></li>
+                <li><a href="https://www.cls.cn/detail/2401342" target="_blank">财联社：「赶超」特斯拉 FSD？理想、小鹏立下「赌约」</a>、<a href="https://m.sohu.com/a/1106678257_104421" target="_blank">搜狐：何小鹏谈特斯拉 FSD 新功能——技术门槛不高，得看值不值用算力实现（11-25）</a>、<a href="https://chejiahao.m.autohome.com.cn/info/26967250" target="_blank">汽车之家车家号：特斯拉 FSD V15，把「智驾够用论」打回了原形</a></li>
+                <li><a href="https://www.youtube.com/watch?v=VuDSz06BT2g" target="_blank">YouTube @Out of Spec Reviews：The Best FSD System In China! Huawei Qiankun ADS 3.2 on Avatr 11（41.4 万播放）</a>、<a href="https://www.youtube.com/watch?v=a46Xp8FtWOg" target="_blank">YouTube @Rich Rebuilds：America Is Blocking Chinese EVs... I Flew to China to Find Out Why（224 万播放）</a>、<a href="https://carnewschina.com/2026/11/27/self-driving-lidar-domes-now-a-status-symbol-in-china-as-1-usd-fake-plastic-covers-spark-confusion/" target="_blank">HN/CarNewsChina：「Self driving」Lidar domes now a status symbol in China, fakes for sale（11-28）</a>、<a href="https://www.scmp.com/business/china-business/article/3375236/chinas-ev-adoption-rate-top-70-petrol-cars-take-brunt-drop-overall-sales" target="_blank">HN/SCMP：China's EV adoption rate tops 70%（12-02）</a>、<a href="https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china" target="_blank">HN/Bloomberg：Huang Says Nvidia Chips Were Diverted to China（12-02）</a></li>
+                <li>B站/微博采集（last30days-cn，2026-12-04）：<a href="https://www.bilibili.com/video/BV1f417z2EXP" target="_blank">B站「华为乾坤发布全新智能驾驶品牌：星驰辅助驾驶」（11-26）</a>、<a href="https://www.bilibili.com/video/BV14gsQ69EP3" target="_blank">B站「让智能驾驶挑战抢车位游戏」（223.7 万播放，11-19）</a>、<a href="https://www.bilibili.com/video/BV1LLkrzaEjX" target="_blank">B站「长安启源 Q06 天枢领航试驾：为什么车企要自研智能驾驶辅助」（12-03）</a>、微博 @面包1222--「央视见证领克 10 硬核防护」（12-04）、百度资讯《美媒称中国汽车技术领先，大众开始考虑将中国方案带向全球》</li>
+            </ul>
+            <p class="source">说明：Reddit（404）本轮抓取失败，相关内容以 HN/YouTube 与媒体交叉验证补充；last30days-cn 本周采集条目偏少（9 条），已用公开报道交叉补全。本报告基于公开信息整理，仅供企业内部研究参考，不构成投资建议。</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>生成日期：2026-12-04 · DuoDuo Research · <a href="https://github.com/hosamzj/sites" target="_blank">GitHub 仓库</a></p>
+    </footer>
+<p style="text-align:center;color:#7a7872;font-size:14px;margin:32px auto 8px;">💬 有不同看法或补充？欢迎在下方留言区交流。</p>
+<!-- Waline 评论区 -->
+<link rel="stylesheet" href="assets/waline/waline.css" />
+<div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>
+<script src="assets/waline/waline.umd.js"></script>
+<script>
+  Waline.init({
+    el: '#waline-comments',
+    serverURL: 'https://comment.hosamzj.cn',
+    path: location.pathname.replace(/\.html$/, ''),
+    dark: 'body',
+    lang: 'zh-CN',
+    pageview: true
+  });
+</script>
+</body>
+</html>

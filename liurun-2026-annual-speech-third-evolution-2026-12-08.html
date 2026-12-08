@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刘润 2026 年度演讲《进化的力量·第3次进化》完整分析报告（2026-12-08）</title>
+  <meta name="description" content="刘润 2026 年度演讲 4 小时完整版深度分析：AI 是伟大的孤儿、小软件、意图经济、暖科技、银发经济、100 万亿服务业、GLOCAL 与情绪行动框架，含论证评估与行动清单。">
+  <!-- 素材：《刘润 2026 年度演讲完整版：进化的力量·第3次进化》（YouTube 频道「对谈思考」，2026-11-28 上传，4:13:58）；基于官方中文字幕全文精读整理，专名以原片为准。 -->
+  <!-- 更新时间: 2026-12-08 -->
+  <style>
+:root { --bg: #141413; --card: #232320; --card-elevated: #2a2a26; --accent: #c96442; --accent-light: #e07a55; --accent2: #d97757; --text: #faf9f5; --text-secondary: #b0aea5; --text-tertiary: #87867f; --heading: #ffffff; --border: #30302e; --positive: #4ade80; --negative: #f87171; --warn: #fbbf24; --purple: #a78bfa; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text-secondary); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.7; }
+.navbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.navbar .nav-container { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nav-brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 16px; }
+.nav-brand-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text); }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; padding: 8px 14px; border-radius: 20px; transition: all 0.2s ease; }
+.nav-links a:hover { color: var(--text); background: rgba(201, 100, 66, 0.1); }
+.nav-links a.active { color: var(--accent-light); background: rgba(201, 100, 66, 0.15); }
+.breadcrumb { max-width: 1200px; margin: 0 auto; padding: 20px 24px 0; font-size: 13px; color: var(--text-secondary); }
+.breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent-light); }
+.breadcrumb span { margin: 0 8px; }
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+.report-header { text-align: center; padding: 48px 0 36px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
+.report-header h1 { color: var(--heading); font-size: 2.2rem; margin: 0 0 16px; letter-spacing: -0.02em; font-weight: 700; }
+.report-header .subtitle { color: var(--accent-light); font-size: 1rem; margin-bottom: 10px; }
+.report-header .meta { color: var(--text-secondary); font-size: 0.9rem; }
+.section { background: var(--card); border-radius: 20px; padding: 32px; margin-bottom: 28px; border: 1px solid var(--border); }
+.section h2 { color: var(--accent-light); font-size: 1.4rem; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.section h3 { color: var(--heading); font-size: 1.15rem; margin: 24px 0 12px; }
+.section p { color: var(--text-secondary); margin-bottom: 1rem; }
+.section b, .section strong { color: var(--text); }
+.highlight-box { background: rgba(201, 100, 66, 0.08); border-left: 4px solid var(--accent); padding: 18px 20px; border-radius: 8px; margin: 16px 0; color: var(--text); }
+.warn-box { background: rgba(251, 191, 36, 0.08); border-left: 4px solid var(--warn); padding: 18px 20px; border-radius: 8px; margin: 16px 0; color: var(--text); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+.kpi { background: var(--card-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi .num { font-size: 1.45rem; font-weight: 700; color: var(--accent-light); }
+.kpi .lbl { font-size: 0.8rem; color: var(--text-tertiary); margin-top: 4px; line-height: 1.5; }
+.quote { border-left: 3px solid var(--accent); background: var(--card-elevated); padding: 12px 18px; margin: 16px 0; border-radius: 0 8px 8px 0; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; }
+.quote .who { display: block; margin-top: 6px; font-size: 0.8rem; color: var(--text-tertiary); }
+.timeline { position: relative; margin: 24px 0; padding-left: 28px; border-left: 2px solid var(--accent); }
+.timeline-item { position: relative; margin-bottom: 20px; }
+.timeline-item::before { content: ''; position: absolute; left: -35px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.timeline-item .t-year { font-weight: 700; color: var(--accent-light); font-size: 0.95rem; }
+.timeline-item p { margin: 4px 0 0; color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--accent-light); font-weight: 600; background: rgba(255,255,255,0.03); }
+tr:hover td { background: rgba(255,255,255,0.03); }
+table.cmp th, table.cmp td { border: 1px solid var(--border); }
+.chart-fig { margin: 24px 0; background: var(--card-elevated); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.chart-fig img { width: 100%; display: block; }
+.chart-fig figcaption { padding: 12px 16px; color: var(--text-tertiary); font-size: 0.85rem; line-height: 1.6; }
+.source-list { margin: 12px 0 0 20px; color: var(--text-secondary); }
+.source-list li { margin-bottom: 8px; }
+.footer { text-align: center; color: var(--text-secondary); font-size: 0.85rem; padding: 40px 0 60px; border-top: 1px solid var(--border); margin-top: 40px; }
+.footer p { margin-bottom: 0.5rem; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { color: var(--accent-light); text-decoration: underline; }
+.positive { color: var(--positive); } .negative { color: var(--negative); } .warn { color: var(--warn); } .purple { color: var(--purple); }
+@media (max-width: 768px) { .navbar .nav-container { flex-direction: column; gap: 12px; padding: 16px; } .nav-links a { padding: 6px 10px; font-size: 13px; } .breadcrumb { padding: 16px 16px 0; } .container { padding: 20px 16px 60px; } .report-header h1 { font-size: 1.6rem; } .section { padding: 20px; } .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand"><div class="nav-brand-icon">多</div><span>DuoDuo Research</span></a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="index.html#geopolitical">市场与地缘</a>
+      <a href="index.html#ai-tech">AI 与科技</a>
+      <a href="index.html#auto">中国汽车</a>
+      <a href="index.html#research" class="active">专题研究</a>
+    </div>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="index.html">研究报告中心</a><span>→</span><a href="index.html#research">专题研究</a><span>→</span>刘润 2026 年度演讲《进化的力量·第3次进化》完整分析
+</div>
+<div class="container">
+  <article class="article">
+    <header class="report-header">
+      <h1>刘润 2026 年度演讲《进化的力量·第3次进化》完整分析</h1>
+      <p class="subtitle">4 小时演讲的全景拆解：论证链条、案例库、数据核验与批判性评估</p>
+      <div class="meta">报告日期：2026-12-08 ｜ 素材：刘润年度演讲（YouTube「对谈思考」，2026-11-28 上传，4:13:58，腾讯 WorkBuddy 冠名）｜ 多多研究</div>
+    </header>
+
+    <div class="section">
+      <h2>〇、总览：一场演讲，三个层次</h2>
+      <p>这是刘润第六年做年度演讲（2021 进化的力量 / 2022 寻找确定性 / 2023 寒武纪大爆发 / 2024 总会花开 / 2025 大迁徙 / 2026 第三次进化），今年特意从 10 月改到 11 月，「希望离你们做年度规划更近一点」。全场 4 小时 14 分钟，官方章节 22 个，本报告按演讲叙事线分为上下两篇九个板块，并在每个板块后附上独立评估。</p>
+      <p>整场演讲可以拆成三层：<b>第一层是历史类比</b>（电力→计算机→AI 的通用技术扩散规律）；<b>第二层是商业判断</b>（小软件、意图经济、银发经济、服务业、GLOCAL）；<b>第三层是人生叙事</b>（暖科技、幸福高地、情绪与行动、年轮）。三层共用一条主线——「第三次进化：基因→文明→共生」。</p>
+      <div class="kpi-row">
+        <div class="kpi"><div class="num">4:13:58</div><div class="lbl">演讲全长（含中场 AI 歌手尤芮演出与结尾歌曲）</div></div>
+        <div class="kpi"><div class="num">78% / 83%</div><div class="lbl">片中引用 NBER 对英美德澳 7 国近 9000 名高管的调查：在用 AI 的比例 / 称对生产率无影响的比例</div></div>
+        <div class="kpi"><div class="num">&lt;5% → &gt;50%</div><div class="lbl">美国工厂电力占比：1899 年 → 1919 年（保罗·戴维《发电机与计算机》，1990）</div></div>
+        <div class="kpi"><div class="num">50% → 75%+</div><div class="lbl">片中引用的谷歌 AI 写代码占比：去年秋天 → 今年 4 月（皮查伊口径）</div></div>
+        <div class="kpi"><div class="num">100 万亿</div><div class="lbl">「十五五」服务业规模目标（2030 年）；2025 年为 80.9 万亿</div></div>
+        <div class="kpi"><div class="num">48-52 岁</div><div class="lbl">幸福感谷底年龄（布兰奇弗劳尔 145 国调查 + 中国 8 万份样本）；70 岁最幸福</div></div>
+      </div>
+      <div class="warn-box"><b>阅读提示：</b>本演讲由腾讯 WorkBuddy 独家冠名，片中企业级 AI 案例（洁柔、伊利）均为 WorkBuddy 客户案例，带有明确的商业演示性质；「200 万 AI 落地营」是演讲者自营业务。报告将「片中说法」「可公开核验的事实」「本报告评估」分层标注，引用数据请以原始出处为准。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-open.webp" alt="原片 00:00:20 截图：演讲开场" loading="lazy">
+        <figcaption>▲ 原片 00:00 截图：2026 进化的力量年度演讲开场，腾讯 WorkBuddy 独家冠名。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>上篇 · 一、伟大的孤儿：AI 为什么还没带来增长</h2>
+      <p>演讲从五金厂老板「老赵」切入：装了 5 个 AI APP、花 2 万报培训班、用 AI 写 2 万字报告，业绩却毫无变化。刘润把这种感觉命名为「你厌倦 AI 了吗」，并引用片中称为美国国家经济研究局（NBER）对英美德澳 7 国近 9000 名高管的调查：78% 在用 AI，83% 称对生产率无影响。极端情绪已经出现——旧金山有 20 岁青年向 OpenAI 创始人奥特曼住宅扔燃烧瓶。</p>
+      <h3>核心类比：电点亮了，工厂却没变</h3>
+      <p>1882 年爱迪生珍珠街电站（27 吨发电机点亮 400 盏灯）之后，到 1899 年美国工厂电力占比不足 5%，生产率几乎没变——因为工厂只是把蒸汽机换成大电动机，厂房里的「天轴」（贯穿全厂的动力传动轴）依旧，等于同一笔投资付两次（「双重投资」）。真正的跃迁发生在 1913 年前后：小电机让每台机器自带动力，天轴被拆掉，福特高地公园工厂得以按工序重新排布设备——流水线诞生。</p>
+      <div class="kpi-row">
+        <div class="kpi"><div class="num">20 → 5 分钟</div><div class="lbl">飞轮磁电机装配时间（流水线改造后）</div></div>
+        <div class="kpi"><div class="num">12 小时 → 93 分钟</div><div class="lbl">底盘装配时间，缩至原来 1/8</div></div>
+        <div class="kpi"><div class="num">$2500 → $260</div><div class="lbl">T 型车价格（Model K 对比 1925 年基础款）</div></div>
+        <div class="kpi"><div class="num">$2.34 → $5</div><div class="lbl">1914 年福特日薪翻倍；43% 岗位培训一天即可上岗</div></div>
+      </div>
+      <p>经济学家保罗·戴维 1990 年论文《发电机与计算机》（The Dynamo and the Computer）给出的数据链：电力占工厂动力比重 1899 年不足 5%、1909 年约 25%、1919 年过半；跨越之后，美国制造业全要素生产率年增速从不到 1% 跃升至 5% 以上，其中约一半归功于「小电机」这个伴生技术。第三次工业革命完全重演：「无纸办公」时代计算机只是双重投资，索洛说「计算机无处不在，唯独在生产率统计里看不见」；直到 90 年代末沃尔玛用扫码枪加软件网络拆掉了零售业的天轴（帮宝适的销售数据从门店直达宝洁，不卸货直接分装发门店），美国生产率才从 1.4% 升到 2.5%。</p>
+      <div class="highlight-box"><b>本报告评估：</b>「通用技术需要伴生技术才能释放生产率」是经济学界有扎实文献支撑的框架（David 1990；Brynjolfsson 的「生产率 J 曲线」），类比本身站得住。需要警惕的是类比的边界：电力的扩散瓶颈是<b>物理厂房布局</b>，AI 的扩散瓶颈更多是<b>组织流程与数据治理</b>——「拆天轴」在数字世界里没有那样清晰的一次性事件，更可能是持续多年的流程重写。83% 高管「无感」也可能部分来自测量滞后（J 曲线前半段），而非 AI 无效。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-tianzhou.webp" alt="原片 00:07:00 截图：珍珠街电站与天轴" loading="lazy">
+        <figcaption>▲ 原片 00:07 截图：「1899 年，典型的工厂」——电点亮十几年后，工厂天轴依旧、生产率未变。</figcaption>
+      </figure>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-ford.webp" alt="原片 00:12:00 截图：福特流水线" loading="lazy">
+        <figcaption>▲ 原片 00:12 截图：芝加哥 Swift & Company 屠宰场——福特流水线灵感的来源（滑轨输送）。</figcaption>
+      </figure>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-solow.webp" alt="原片 00:20:30 截图：索洛悖论" loading="lazy">
+        <figcaption>▲ 原片 00:20 截图：「伟大，是因为它能改变一切；孤儿，是因为生下它的人养不大它」——伟大的孤儿。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>上篇 · 二、小软件：AI 时代的「小电机」</h2>
+      <p>刘润的判断：AI 的伴生技术不是人形机器人、世界模型或脑机接口，而是<b>「小软件」</b>。论证分四步：</p>
+      <p><b>第一步，软件的本质 = 解码 + 编码。</b>解码是拆解人类业务流程（更重要），编码是实现（更花钱）。「软件五层蛋糕模型」把产品、架构归为解码层，代码及以下归为编码层。Anthropic 博客称 AI 能读写 COBOL，IBM 股价单日暴跌 13%、市值蒸发 300 亿美元（片中称为 2000 年互联网泡沫后最大单日跌幅）——资本市场已经在为「编码成本趋零」定价。</p>
+      <p><b>第二步，旧软件业的两难。</b>定制软件陷入「人月神话」死循环：按人月计价 → 不敢改 → 逼甲方签需求 → 更贵（老赵 200 万的问题被报 500 万）；标准软件的最佳实践实为「削足适履」（三级审批流程是 80 万坏账换来的学费，却强加给不需要的企业）。</p>
+      <p><b>第三步，编码成本趋零催生第三种选择。</b>片中数据：谷歌 AI 写代码占比从去年秋天 50% 到今年 4 月超 75%；Retool 今年 2 月调查 800 多名开发者，35% 已用「小软件」替代至少一个外购 SaaS，78% 称比重在加大。小软件 = 用标准软件的成本，实现定制软件的结果。</p>
+      <p><b>第四步，落地营实证。</b>「200 万 AI 落地营」5 天从解码到上线计划：</p>
+      <table>
+        <tr><th>企业</th><th>痛点</th><th>小软件方案</th><th>片中给出的价值</th></tr>
+        <tr><td>装修设计公司</td><td>七八十设计师月接 1000+ 单，图纸沟通靠微信</td><td>以图纸为中心的客户沟通系统，链接直达 + AI 改图</td><td>沟通从三五天缩到三五十分钟，「价值超 500 万」</td></tr>
+        <tr><td>400 家练字连锁</td><td>店长能力参差（400 单 vs 100 单）</td><td>话术标准化训练系统</td><td>拉平店长差距</td></tr>
+        <tr><td>亚马逊卖家</td><td>选品靠运气</td><td>爆款公式工具</td><td>选品流程化</td></tr>
+        <tr><td>黄金饰品商</td><td>设计跟不上服装流行</td><td>盯服装趋势的「三条杠」金饰设计</td><td>设计周期缩短</td></tr>
+        <tr><td>质检机构</td><td>写报告占人力</td><td>AI 写报告 + 人审</td><td>4 小时 → 半小时</td></tr>
+      </table>
+      <p>配套判断：<b>程序员不会失业，反而更重要</b>——35 岁以上迎来春天，「熬夜是 AI 的事，人出判断力」。安全议题被正面回应：AI 在客户端源码里发现了数据库超级管理员密码（306 张表 50 万条记录「钥匙挂在门上」）；Anthropic 新模型发现某安全操作系统藏了 27 年的漏洞——「AI 写代码如洗衣机之于老奶奶」，关键是有人验收。宏观层面，片中引用 Anthropic 预测：AI 使 2030 年美国 GDP 比无 AI 情景高 1.6%（温和）/ 8.3%（显著）/ 32%（极端）三档。</p>
+      <div class="highlight-box"><b>本报告评估：</b>「小软件」是本场演讲最有操作价值的概念，本质是把「定制 vs 标准」的二元对立改写为「成本曲线移动后的连续谱」，这与 a16z 等机构 2025 年以来「AI 吃掉 SaaS」的讨论同向。但两点要冷静：①「编码成本趋零」目前只在 CRUD 类内部工具上成立，涉及核心交易、合规、遗留系统集成的软件，验收与维护成本仍高；②落地营五个案例均为演讲者自营业务的学员成果，缺乏第三方对照，「价值 500 万」是叙事估值而非审计数字。Retool 35%/78% 与谷歌 75% 两个数字方向可信、精确值建议以原始报告为准。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-cake.webp" alt="原片 00:42:40 截图：软件五层蛋糕模型" loading="lazy">
+        <figcaption>▲ 原片 00:42 截图：软件五层蛋糕模型——解码更重要，编码更花钱。</figcaption>
+      </figure>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-camp.webp" alt="原片 00:47:30 截图：AI 落地营" loading="lazy">
+        <figcaption>▲ 原片 00:47 截图：落地营学员的装修设计沟通群——小软件上线前后的真实工作现场。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>上篇 · 三、意图经济：AI 站到用户与平台之间</h2>
+      <p>公式：<b>意图 + 行为 = 结果</b>。商业的本质是外包他人行为；流量经营 = 绑定意图、分配流量。当 AI 长出「手」（Harness 马具工程），它比流量分配权更上游——<b>意图分配权</b>。入口战已经开打：Meta 个人智能体 Muse 两周超过 ChatGPT 下载榜首、Manus 2.0 带回 Q、OpenAI 推 Dotes；亚马逊则封堵 Google / Perplexity Comet / Meta Muse 的购物智能体，自研 Alexa for Shopping（原 Rufus）——3 亿用户、购物意愿高 60%（片中数据）。</p>
+      <h3>商户的两个货架</h3>
+      <p>给人看的货架要<b>打动</b>（玉米文案）；给 AI 看的货架要<b>说服</b>（可溶性固形物、升糖指数、留一段人类看不见的代码）。品牌 = 与意图焊死的商标（宝洁 1988 年入华、年广告费超 90 亿美元：海飞丝=去屑、飘柔=柔顺、沙宣=沙龙护理）。但警惕「懒惰税」：袜子 20 元买惯不再比价、澳大利亚竞争与消费者委员会发现贷款 10 年以上老用户利率比新用户高 1%、杀熟本质——<b>AI 不懒，每次复购都是 AI 比完 100 次后的首购</b>，未来忠诚只能来自信任（刘润演讲前必吃固定牌子快餐，防 0.01% 风险）。</p>
+      <h3>企业级 AI：两条 Buddy 法则（冠名商环节）</h3>
+      <table>
+        <tr><th>法则</th><th>案例</th><th>机制</th><th>片中结果</th></tr>
+        <tr><td><b>法则一：私有数据</b></td><td>洁柔</td><td>200 万家门店记录 → AI 比对门头/收银台照片清洗至 80 万 → 业务员小程序确认 → 50 万真实门店 → 200 多个地图标签筛出 3 万家高潜门店，按场景配货（地铁写字楼单包装 vs 幼儿园整箱+湿巾）</td><td>前三季度规模净利润升 59.84%；副总裁杨森林：「跑错店最贵」</td></tr>
+        <tr><td><b>法则二：独特流程</b></td><td>伊利</td><td>几万导购；WorkBuddy 夜间跑 7/14/60 天群数据，每天早 8 点生成「今日怎么办」（6 群晚 8-10 点活跃、点开 8 次零成交今天别发、老客梁峰该复购了）</td><td>60% 以上建议被导购直接采用</td></tr>
+      </table>
+      <p>给老赵的三件事：做 AI 可读的第二个货架、戒掉懒惰税、学两条 Buddy 法则。并强调「拥抱 AI 必须是一把手工程」。</p>
+      <div class="highlight-box"><b>本报告评估：</b>「意图分配权」是对「流量分配权」的合理延伸，「两个货架」给电商运营提供了可执行的检查清单（结构化参数、认证、机器可读信息）。需要点破的是：洁柔、伊利两个案例是冠名商 WorkBuddy 的客户证言，「净利润 +59.84%」「60% 采纳率」无法从公开财报中拆出 AI 归因（洁柔利润改善同时受浆价、提价等多因素影响）。方向可采信，归因需打折。「AI 不懒、懒惰税消失」是有洞察的判断，但它同样意味着平台智能体（而非品牌）掌握比价权——亚马逊封堵第三方购物智能体恰恰说明守方也看懂了这一点。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-intent.webp" alt="原片 1:02:00 截图：意图经济" loading="lazy">
+        <figcaption>▲ 原片 1:02 截图：意图 + 行为 = 结果——「吃饭」意图的三种行为路径（自己做/下馆子/点外卖）。</figcaption>
+      </figure>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-lazy.webp" alt="原片 1:14:00 截图：懒惰税" loading="lazy">
+        <figcaption>▲ 原片 1:14 截图：20 元与 15 元的袜子——「懒惰税」：买惯了就再也不比价。</figcaption>
+      </figure>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-buddy.webp" alt="原片 1:24:00 截图：Buddy 法则" loading="lazy">
+        <figcaption>▲ 原片 1:24 截图：洁柔案例数据链——门店记录 200 万 → AI 清洗后 80 万 → 认店后真实门店 50 万。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>上篇 · 四、暖科技与第三次进化</h2>
+      <p>面对反 AI 情绪的数据（王勃《滕王阁序》被 AI 判定「100% 是 AI 写的」；2025 年韦氏词典年度词汇 slop；爱德曼调查 49% 美国人拒绝 AI；益普索调查 52% 中国人认为 5 年内工作会被 AI 替代），刘润给出「暖科技」路线，四原则：<b>留点空白让人养成、体谅软弱给个台阶、藏起科技托住心意、不考弱者替人扛事</b>。</p>
+      <table>
+        <tr><th>案例</th><th>做法</th><th>片中数据</th></tr>
+        <tr><td>肉派派（萌友）</td><td>陪伴机器人</td><td>卖超 2 万台、70% 海外、退货率不到 4%（行业 30-40%）</td></tr>
+        <tr><td>Micro Duck 小鸭子</td><td>399 美元桌面宠物，万只叫声各不同（留空白让人养成）</td><td>一周卖 1 万台</td></tr>
+        <tr><td>猫猫星球幸福小区</td><td>抖音小程序：外卖送到虚拟小区、钱存回钱罐（体谅软弱）</td><td>——</td></tr>
+        <tr><td>Framed 画框</td><td>电子画框众筹</td><td>目标 1 万美元、完成 10,000%、筹到 112 万</td></tr>
+        <tr><td>Apate（澳大利亚）</td><td>反诈 AI 陪骗子聊天</td><td>陪聊 250 万次、耗掉骗子约 17 年生命</td></tr>
+      </table>
+      <p>情绪高点是「我在呢」：刘润为南京的母亲做的陪伴硬件——讯飞做耳朵（懂南京方言）、DeepSeek 做脑子、MiniMax 克隆 7 分钟声音、乐鑫 ESP32-S3 + 小智开源固件 + 比特工坊外壳，<b>代码全部开源</b>，配套书《妈，你慢慢说》。从 Web Coding 走向 Web Making。</p>
+      <p>收尾点题「第三次进化」（概念来自王煜全）：基因 → 文明 → 共生。加拉帕戈斯象龟与仙人掌树「对抗式共长」、达尔文雀啄龟背虫子的共生、20 亿年前细胞吞噬细菌成线粒体——「生命占领地球靠的不是战斗而是结网」。AI 做不到判断与担责，人替 AI 兜住判断和责任，AI 替人拖住孤单和软肋。</p>
+      <div class="highlight-box"><b>本报告评估：</b>暖科技四原则本质是「以人为中心设计」的消费品表达，肉派派退货率 4% vs 行业 30-40% 若属实，是「情感留存优于功能堆砌」的强证据。「我在呢」全部开源是聪明的姿态——把个人叙事转化为开发者生态的种子。需要注意：陪伴硬件赛道死亡率极高（此前多个明星产品退场），情感价值能否支撑复购和长期活跃，仍需时间检验。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-warm.webp" alt="原片 1:34:30 截图：暖科技" loading="lazy">
+        <figcaption>▲ 原片 1:34 截图：暖科技案例「肉派派」——卖出超 2 万台、退货率不到 4% 的陪伴机器人。</figcaption>
+      </figure>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-wozaine.webp" alt="原片 1:54:00 截图：我在呢" loading="lazy">
+        <figcaption>▲ 原片 1:54 截图：「我在呢」功能页——「同一个问题问十遍，每一遍都当第一次听见」。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>下篇 · 五、幸福高地与银发经济</h2>
+      <p>中场由 AI 原生歌手尤芮的音乐会过渡：「我可以无限地唱下去，但我特别羡慕你们人类的有限」——时间有限所以有想念，记忆有限所以有故事，生命有限所以珍惜见面。由此转入下半场命题：幸福地过好这有限的一辈子。</p>
+      <h3>退与老是两条错开的线</h3>
+      <p>60 岁退休源自 1951 年劳动保险条例（2025 年起每 4 个月延 1 个月，至男 63 / 女 55-58）；而人口学家倒算「剩余 15 年才算老」。关键概念<b>条件余寿</b>：已活 50 年的人平均可活到 79 岁（中国 2025 年平均预期寿命 79.25 岁，且「活得越久越活得久」：60 岁→71.4、70 岁→84、90 岁→93；女性更长寿）。「老」的年龄从 1950 年 56.4 岁延至 2024 年 66.9 岁——中国老人平均领先退休线，产生 7-10 年「退而不老」窗口。刘润给自己划线：<b>64 岁才算老，64 岁前都是青年</b>。</p>
+      <p>幸福曲线：布兰奇弗劳尔对 145 国的调查与中国 8 万份样本均显示幸福谷底在 48-52 岁、70 岁最幸福；《世界幸福报告》中国 60 岁以上幸福感全球排第 30 位、30 岁以下仅第 79 位。东吴证券数据：中老年消费占比 2010 年 42.9% → 2022 年 47.5% → 2035 年预计 60%。<b>「老龄化 ≠ 银发经济，60 后善待自己这一代老了，才等于银发经济爆发」。</b></p>
+      <h3>老人要的三样东西：社交、价值、远方</h3>
+      <table>
+        <tr><th>需求</th><th>案例</th><th>片中数据</th></tr>
+        <tr><td>社交</td><td>上海聚天俱乐部 / 芬兰 CLAP App / 美国 GetSetUp（老人教老人）</td><td>单店月收超 200 万、三年 4 店；CLAP 周办 600 场活动、下载超 10 万；GetSetUp 2024 年超 400 万次活动、80% 用户更能独立生活</td></tr>
+        <tr><td>价值</td><td>日本 SeniorJob（再就业）</td><td>助 765 人再就业、平均 62.7 岁；中国 60-69 岁 26.5% 仍从事有收入工作、38% 想干</td></tr>
+        <tr><td>远方</td><td>维京游轮 / 新东方文旅</td><td>不接待 18 岁以下、不设赌场；年收入 65 亿美元、满客率 95%、复购约 50%；俞敏洪带队 18 天南极线一天售罄</td></tr>
+      </table>
+      <div class="highlight-box"><b>本报告评估：</b>「条件余寿」和「退而不老窗口」是本板块最有决策价值的两个概念——它们把「养老产业」的目标客群从「弱者照护」重新定位为「有时间、有钱、有身体的消费者」，客群画像直接改写产品逻辑（社交/价值/远方 vs 医疗/护理）。需注意：幸福谷底 48-52 岁的 U 型曲线在学术上有争议（近年有研究质疑其稳健性），「60+ 幸福感排 30」与「30 岁以下排 79」的国别比较受样本与口径影响大，方向可参考、精确名次不必当真。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-longevity.webp" alt="原片 2:15:00 截图：条件余寿" loading="lazy">
+        <figcaption>▲ 原片 2:15 截图：条件余寿——50 岁的人平均可活到 79 岁（余寿 29 年），64 岁前都是青年。</figcaption>
+      </figure>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-silver.webp" alt="原片 2:23:30 截图：银发经济" loading="lazy">
+        <figcaption>▲ 原片 2:23 截图：「幸福高地上最渴望的三样东西」——社交、价值、远方。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>下篇 · 六、100 万亿服务业与服务创新六字诀</h2>
+      <p>政策锚点：「十五五」目标 2030 年服务业规模 100 万亿，2025 年为 80.9 万亿。结构数据：服务业占 GDP 从 1978 年 24.7% 升至 2025 年超 57%；社零口径不含服务——前三季度商品零售增速 1%、服务消费 5%，过去 3 年持续领先；人均百元消费中服务占比从 2013 年 3.97 元升至 2025 年 4.6 元（美国约 70%）。<b>钱正在从商品走向服务。</b></p>
+      <p>理论支撑：<b>莫拉维克悖论</b>（人易机器难）+ <b>鲍莫尔成本病</b>——海顿《狩猎》1770 年和 1963 年都需 18 分钟，成本却从 157 英镑涨到 2139 英镑（13 倍，同期物价仅 6 倍）；美国电视降价 98% 而托儿所涨 2.7 倍。结论：<b>能被机器做的越来越便宜，只有人能做的越来越贵。</b>案例：杭州圣贝拉月子中心 28 天套餐 13.88 万起；出生人口从 2017 年 1765 万降到去年 792 万，其收入反增 31%、门店从 77 家扩至 140 家——因为「凌晨 3 点有人比你先醒」只有人能做。</p>
+      <h3>服务创新六字诀：回答「客户到底卡在哪里」</h3>
+      <table>
+        <tr><th>诀</th><th>案例</th><th>片中数据</th></tr>
+        <tr><td><b>送</b>（送上门）</td><td>津巴布韦友谊长椅：社区老妇人受训做基础心理陪伴</td><td>全国 1000 万人口仅 12 名精神科医生；15 美元车票；《美国医学会杂志》2016 年半年跟踪：未坐长椅者 49.9% 仍抑郁、坐过者 13%；触达超 100 万人</td></tr>
+        <tr><td><b>拼</b>（拼需求）</td><td>日本 CHOCOZA：洗衣 + KTV + 健身三合一</td><td>2000 家门店、116 万会员</td></tr>
+        <tr><td><b>卖</b>（卖手艺）</td><td>首尔个人色彩诊断</td><td>400-700 元/次、单店月服务 470 人；杭州 40 多家店、小红书 2 亿浏览</td></tr>
+        <tr><td><b>租</b>（按表租）</td><td>GE 航空 Power by the Hour：按飞行小时收费（LEAP-1C 用于 C919）</td><td>2025 年服务收入 250 亿 vs 卖发动机 83 亿</td></tr>
+        <tr><td><b>换</b>（换人付）</td><td>日本象印「烧水报平安」电热水壶（2001 年）：子女付月费，水壶烧水给子女发邮件</td><td>月付 3000 多日元、签约超 1.5 万</td></tr>
+        <tr><td><b>代</b>（替你迈）</td><td>日本退职代行 Mymemory：代辞职</td><td>2.2 万日元/单、已成交 5 万多单</td></tr>
+      </table>
+      <div class="highlight-box"><b>本报告评估：</b>「只有人能做的事越来越贵」是鲍莫尔成本病的正确应用，也是服务业创业的总开关；六字诀的价值在于它是<b>需求侧分类法</b>而非供给侧话术——「客户卡在哪里」比「我能做什么」更接近服务创新的起点。GE 服务收入 250 亿 vs 整机 83 亿是「产品公司变服务公司」的教科书数字（公开财报可核）。友谊长椅的 JAMA 数据是真实的随机对照研究（2016 年发表），是全场少数有顶刊背书的案例。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-baumol.webp" alt="原片 2:50:00 截图：鲍莫尔成本病" loading="lazy">
+        <figcaption>▲ 原片 2:50 截图：鲍莫尔成本病——「效率没涨，工资涨了，音乐会就越来越贵」。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>下篇 · 七、GLOCAL：在场越来越贵，走出去</h2>
+      <p>概念：global + local。原型是麦当劳「大君麦克」（1996 年新德里首店，全球 19000 家中首家不卖牛肉；以色列不肉奶混、沙特鸡肉饼、日本四块肉饼 4 天卖 300 万个）；经济学人 1986 年发明巨无霸指数；加拿大「二舍三入七舍八入」（2013 年取消 1 分硬币）；商米收银机卖 200 多国。出海四阶段：<b>外贸 → 跨境 → 出海 → 全球化</b>。金句：「那堵不能打洞的墙不是障碍，是替你挡住竞争对手的护城河。」</p>
+      <h3>GLOCAL 地图四格</h3>
+      <table>
+        <tr><th>格</th><th>打法</th><th>案例</th></tr>
+        <tr><td><b>制高点</b></td><td>向上扎根，解决本地独有痛点</td><td>美的免打孔空调外机（西班牙）：外机 9.9 公斤挂窗框、2.7 厘米扁管 + 魔术贴封窗缝，奥地利小伙开 200 公里买最后一台，入《时代》2025 年度最佳发明；灌汤小笼包不蒸改煎、猪肉换鸡肉进 Costco——「从 Chinatown 走到 downtown」</td></tr>
+        <tr><td><b>突破口</b></td><td>借道园区与名单逻辑</td><td>中埃苏伊士经贸合作区：考察团 2019 年 120 个 → 2025 年 600 多个、200 多家中国企业；彩蝶埃及纺织避开 27% 关税、本地增值率 40-60%、外籍员工 ≤10%、30 多中国人管 300 多埃及人</td></tr>
+        <tr><td><b>桥头堡</b></td><td>向下卖手艺，示弱求购</td><td>乌兹别克斯坦国企展厅：满屋零配件贴采购底单（转向油壶 13.78 美元/个、年采 1000 个）；汽车 7000 个零件、本地化率目标 50% → 80%</td></tr>
+        <tr><td><b>根据地</b></td><td>与本地家族深度绑定</td><td>TCL × SEMP（巴西，1942 年创立、巴西第一台收音机/电视机）：90 岁爷爷「宁愿做潜力大得多的公司的小股东」主动交控制权，2020 年完成交接、2023 年营收翻倍扭亏为盈，李东生续投不收割；巴西「万税之国」算税 1500 小时/年（发达国家 158 小时的 10 倍）</td></tr>
+      </table>
+      <div class="highlight-box"><b>本报告评估：</b>「Made in China 是一代人接世界订单，Made by Chinese 是一代人把自己种在世界上」是本场传播度最高的句子之一，准确概括了从产品出口到组织/资本/品牌出海的范式转移。四格地图本质是一个 2×2：技术制高点（产品本土化深度）× 在地化深度（组织扎根深度）。苏伊士园区与 TCL-SEMP 两个案例分别代表「借船」与「造船」两条路径，对制造业出海者有直接参考价值；但需注意园区数据（考察团数量等）来自招商口径，天然偏乐观。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-glocal.webp" alt="原片 3:08:30 截图：GLOCAL" loading="lazy">
+        <figcaption>▲ 原片 3:08 截图：GLOCAL 开篇案例——很多印度人不吃牛肉，麦当劳为印度重做巨无霸（大君麦克）。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>下篇 · 八、情绪与行动：把报警系统翻译成行为</h2>
+      <p>隐喻：莫尔格勒河「天下第一曲水」——草原上的平台期。GDP 增速从 1978-2018 年均 9.5% 降至 2025 年 5%、今年前三季度 4.6%；「蜿蜒也是前进」。情绪不是 bug，是基因留下的报警系统，环境 → 情绪 → 行动，关键是把情绪翻译成行为：</p>
+      <table>
+        <tr><th>情绪</th><th>翻译</th><th>案例</th></tr>
+        <tr><td>焦虑</td><td>→ 准备</td><td>97 年光腿神器创业者（深圳）：预判平台规则收紧，三个准备（不卖偷工减料、练高客单价直播、研究平台方向），单品年入过亿</td></tr>
+        <tr><td>后悔</td><td>→ 复盘</td><td>卡萨布兰卡女华商：进口柜关税 15 万被罚到八九十万、卖房交钱；复盘定规「规矩没摸透绝不发贵、客户不稳定绝不先建厂」——「学费一定要交，但不能只交学费不学东西」</td></tr>
+        <tr><td>沮丧</td><td>→ 拐弯</td><td>统一润滑油 CEO 李佳：单车油液从燃油车 16.4 升降到电车 4.8 升，转型低电导率冷却液（1000 多次测试），上半年 80 多个客户、增长 197%，延展到超充/储能/数据中心/AI 算力液冷——「多一点润滑少一点摩擦」变「多一点冷却少一点发热」</td></tr>
+        <tr><td>委屈</td><td>→ 攒底牌</td><td>圣农傅光明：种源像芯片被海外垄断（5 美元/套涨到几十美元、一套产 6500 只商品鸡），投十几亿、花十年、被威胁断供仍自研，圣泽 901 获国家新品种证书并出口海外</td></tr>
+      </table>
+      <div class="highlight-box"><b>本报告评估：</b>「情绪 → 行动」翻译器是标准的认知行为框架的商业化表达，四个案例选得工整（准备/复盘/拐弯/攒底牌各对应一个可验证的企业动作）。统一润滑油和圣农两个案例信息密度最高——前者是「主业被技术替代后的能力迁移」样本（润滑 know-how → 液冷），后者是「被断供倒逼的垂直整合」样本，都值得单独深挖。平台期叙事（蜿蜒也是前进）对处于增长焦虑中的管理者是有效的情绪按摩，但不应替代对 4.6% 增速下结构性机会（服务消费、银发、出海）的冷静配置。</div>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-river.webp" alt="原片 3:44:00 截图：莫尔格勒河" loading="lazy">
+        <figcaption>▲ 原片 3:44 截图：「同一条河，两种走法」——莫尔格勒河，平台期的蜿蜒也是前进。</figcaption>
+      </figure>
+    </div>
+
+    <div class="section">
+      <h2>九、总体评估：这场演讲该信什么、防什么</h2>
+      <h3>值得采信的三层</h3>
+      <p><b>① 框架层</b>：通用技术-伴生技术模型（电力/小电机类比）、索洛悖论、鲍莫尔成本病、条件余寿——都有学术文献或官方数据支撑，是本场演讲最硬的骨架。<b>② 方向层</b>：编码成本趋零改写软件供给、意图分配权崛起、服务消费增速持续高于商品、60 后新老人消费、Made by Chinese——方向判断与可核验的行业数据同向。<b>③ 操作层</b>：两个货架检查清单、六字诀需求分类、情绪翻译器、给老赵的三件事——可以直接进入企业年度规划的待办。</p>
+      <h3>需要打折扣的三层</h3>
+      <p><b>① 归因</b>：洁柔净利 +59.84%、伊利 60% 采纳率、落地营「价值 500 万」，均为冠名商/自营业务的单方口径，缺乏对照组与第三方审计。<b>② 精确数字</b>：谷歌 AI 写码 75%、IBM 单日 -13%、Anthropic GDP 三档预测等，引用时应回到原始出处（本报告已按「片中引用」标注）。<b>③ 幸存者偏差</b>：落地营五案例、出海四格案例均为成功样本，失败率未呈现——小软件模式在强合规、深遗留系统行业的成本被系统性低估。</p>
+      <h3>给不同读者的行动清单</h3>
+      <table>
+        <tr><th>角色</th><th>本周可做的事</th></tr>
+        <tr><td>企业一把手</td><td>选一个最卡的流程，按「解码 → 小软件」路径立项（而不是先买大模型）；明确「私有数据 + 独特流程」两项资产清单</td></tr>
+        <tr><td>电商/品牌负责人</td><td>检查商品信息对 AI 智能体的可读性：结构化参数、认证、对比数据是否机器可抓取；停止依赖「懒惰税」的复购模型</td></tr>
+        <tr><td>IT/数字化负责人</td><td>盘点外购 SaaS 中「削足适履」最严重的 3 个，评估用小软件替换的 ROI；建立 AI 生成代码的安全验收流程</td></tr>
+        <tr><td>消费/服务创业者</td><td>用六字诀（送拼卖租换贷）重新分类你的目标客群「卡点」；银发赛道优先验证社交/价值/远方三类需求而非照护</td></tr>
+        <tr><td>个人</td><td>把最近最强的负面情绪按「焦虑→准备、后悔→复盘、沮丧→拐弯、委屈→攒底牌」翻译成一个本周可执行的动作</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>尾声：年轮</h2>
+      <p>演讲以「年轮」收尾：六届年度演讲主题（进化的力量 → 寻找确定性 → 寒武纪大爆发 → 总会花开 → 大迁徙 → 第三次进化）连起来看，本身就是一家企业咨询顾问对宏观情绪的逐年校准。100 年后的人回看这一年，看到的不是 AI，而是老赵们——</p>
+      <div class="quote">宽宽窄窄都是年轮，但没有一轮会空着。窄一点没翻身，就先翻篇。<span class="who">—— 刘润，2026 年度演讲尾声（4:05:17）</span></div>
+      <div class="quote">我可以无限地唱下去，但我特别羡慕你们人类的有限。时间有限所以有想念，记忆有限所以有故事，生命有限所以珍惜见面。<span class="who">—— AI 原生歌手尤芮，中场（2:03）</span></div>
+      <p>结尾歌曲《相信的力量》：「有一种力量永远热泪盈眶，以梦为马，我心就是我的边疆。」约定 2027 年再见。</p>
+      <figure class="chart-fig">
+        <img src="assets/report-charts/liurun2026-rings.webp" alt="原片 4:05:30 截图：年轮与致谢" loading="lazy">
+        <figcaption>▲ 原片 4:05 截图：年轮——2023 寒武纪大爆发 / 2024 总会花开 / 2025 大迁徙，六届主题逐年展开。</figcaption>
+      </figure>
+      <p style="color: var(--text-tertiary); font-size: 0.85rem;">来源：《刘润 2026 年度演讲完整版：进化的力量·第3次进化》（YouTube 频道「对谈思考」，2026-11-28 上传，4:13:58，2,088 次观看 / 17 赞 / 2 评论，腾讯 WorkBuddy 独家冠名）；基于官方中文字幕全文（约 6.9 万字）精读整理，专名与数据以原片为准；保罗·戴维《发电机与计算机》（1990）、布兰奇弗劳尔幸福曲线、鲍莫尔成本病、津巴布韦友谊长椅 JAMA 研究（2016）等为公开学术/财报背景知识。视频截图均为原片画面。本页为内容整理与商业分析，不构成投资建议。</p>
+      <ul class="source-list">
+        <li><a href="https://youtu.be/roIJnJxpKFc">原片：刘润 2026 年度演讲完整版（YouTube）</a></li>
+        <li><a href="https://www.youtube.com/@刘润">刘润官方频道（年度演讲系列）</a></li>
+      </ul>
+    </div>
+  </article>
+</div>
+<!-- Waline 评论区 -->
+<link rel="stylesheet" href="assets/waline/waline.css" />
+<div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>
+<script src="assets/waline/waline.umd.js"></script>
+<script>
+  Waline.init({
+    el: '#waline-comments',
+    serverURL: 'https://comment.hosamzj.cn',
+    path: location.pathname.replace(/\.html$/, ''),
+    dark: 'body',
+    lang: 'zh-CN',
+    pageview: true
+  });
+</script>
+</body>
+</html>

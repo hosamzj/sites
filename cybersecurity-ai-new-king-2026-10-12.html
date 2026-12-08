@@ -221,7 +221,7 @@ table.cmp td{color:var(--text-secondary);}
   Waline.init({
     el: '#waline-comments',
     serverURL: 'https://comment.hosamzj.cn',
-    path: location.pathname.replace(/\.html$/, ''),
+    path: location.pathname.replace(/^\/sites/, '').replace(/\.html$/, ''),
     dark: 'body',
     lang: 'zh-CN',
     pageview: true

@@ -786,7 +786,7 @@ a {{ color:var(--accent-light); text-decoration:none; }}
   Waline.init({{
     el: '#waline-comments',
     serverURL: 'https://comment.hosamzj.cn',
-    path: location.pathname.replace(/\.html$/, ''),
+    path: location.pathname.replace(/^\/sites/, '').replace(/\.html$/, ''),
     dark: 'body',
     lang: 'zh-CN',
     pageview: true

@@ -43,7 +43,7 @@ def build_snippet(prefix: str) -> str:
         f"  Waline.init({{\n"
         f'    el: "#waline-comments",\n'
         f'    serverURL: "https://comment.hosamzj.cn",\n'
-        f"    path: location.pathname.replace(/\\.html$/, ''),\n"
+        f"    path: location.pathname.replace(/^\\/sites/, '').replace(/\\.html$/, ''),\n"
         f"    dark: 'body',\n"
         f"    lang: 'zh-CN',\n"
         f"    pageview: true,\n"

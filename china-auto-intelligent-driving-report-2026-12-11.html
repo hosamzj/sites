@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国汽车智能驾驶趋势观察（2026-12-11）</title>
+    <style>
+        :root {
+            --bg: #141413;
+            --bg-card: #232320;
+            --bg-secondary: #1a1a18;
+            --text: #faf9f5;
+            --text-secondary: #b0aea5;
+            --text-muted: #7a7872;
+            --accent: #c96442;
+            --accent-light: #d97757;
+            --accent-hover: #b55a3c;
+            --border: #30302e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
+        header {
+            background: var(--bg-card);
+            padding: 48px 40px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+        h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+        .subtitle { color: var(--text-secondary); font-size: 1.1rem; }
+        .meta { color: var(--text-muted); font-size: 0.9rem; margin-top: 16px; }
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        h2 { color: var(--accent); font-size: 1.5rem; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--accent); display: inline-block; }
+        h3 { color: var(--text); font-size: 1.2rem; margin: 24px 0 12px; }
+        p { color: var(--text-secondary); margin-bottom: 12px; }
+        ul { margin-left: 20px; color: var(--text-secondary); }
+        li { margin-bottom: 8px; }
+        strong { color: var(--text); }
+        a { color: var(--accent-light); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            background: rgba(201, 100, 66, 0.15);
+            color: var(--accent-light);
+            border: 1px solid rgba(201, 100, 66, 0.3);
+        }
+        .tag.green { background: rgba(74, 174, 120, 0.15); color: #4aae78; border-color: rgba(74, 174, 120, 0.3); }
+        .tag.blue { background: rgba(88, 166, 255, 0.15); color: #58a6ff; border-color: rgba(88, 166, 255, 0.3); }
+        .tag.yellow { background: rgba(217, 171, 69, 0.15); color: #d9ab45; border-color: rgba(217, 171, 69, 0.3); }
+        .tag.red { background: rgba(226, 95, 95, 0.15); color: #e25f5f; border-color: rgba(226, 95, 95, 0.3); }
+        .tag.purple { background: rgba(177, 102, 255, 0.15); color: #b166ff; border-color: rgba(177, 102, 255, 0.3); }
+        .highlight-box {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 16px 0;
+        }
+        .source {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--bg-secondary);
+            color: var(--text);
+            font-weight: 600;
+        }
+        td { color: var(--text-secondary); }
+        figure {
+            margin: 20px 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        figure img { width: 100%; height: auto; display: block; max-height: 480px; object-fit: cover; }
+        figcaption { padding: 12px 16px; color: var(--text-muted); font-size: 0.85rem; }
+        .chart-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 0.9rem; }
+        .chart-label { width: 190px; flex-shrink: 0; color: var(--text-secondary); }
+        .chart-track { flex: 1; background: var(--bg-secondary); border-radius: 6px; height: 24px; overflow: hidden; border: 1px solid var(--border); }
+        .chart-fill { height: 100%; background: var(--accent); border-radius: 6px; display: flex; align-items: center; padding-left: 10px; color: #fff; font-size: 0.8rem; white-space: nowrap; }
+        .chart-fill.blue { background: #4a7ebb; }
+        .chart-fill.green { background: #3d8b62; }
+        .chart-fill.purple { background: #8056b3; }
+        .chart-value { width: 150px; flex-shrink: 0; color: var(--text); font-weight: 600; font-size: 0.85rem; }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(20, 20, 19, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+        .nav-brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+        }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a.active { color: var(--accent); }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .breadcrumb {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+        .breadcrumb-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .breadcrumb-container a { color: var(--text-secondary); text-decoration: none; }
+        .breadcrumb-container a:hover { color: var(--accent); }
+        .breadcrumb-container span:last-child { color: var(--text); }
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 20px 16px; }
+            .section { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            .nav-links { display: none; }
+            .chart-label { width: 110px; font-size: 0.8rem; }
+            .chart-value { width: 100px; font-size: 0.75rem; }
+            th, td { padding: 8px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <span class="nav-brand-icon">多</span>
+                <span>DuoDuo Research</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#geopolitical">市场与地缘</a>
+                <a href="index.html#ai-tech">AI 与科技</a>
+                <a href="index.html#auto" class="active">中国汽车</a>
+                <a href="index.html#research">专题研究</a>
+            </div>
+        </div>
+    </nav>
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="index.html">研究报告中心</a>
+            <span>→</span>
+            <a href="index.html#auto">中国汽车</a>
+            <span>→</span>
+            <span>中国汽车智能驾驶趋势观察（2026-12-11）</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <!-- 更新时间: 2026-12-11 -->
+            <h1>中国汽车智能驾驶趋势观察</h1>
+            <p class="subtitle">覆盖中文平台（微博、百度、B站、知乎）与全球英文社区（Reddit、YouTube、Hacker News）近30天舆情；聚焦政策法规、重点企业/车型进展与零部件产业链启示</p>
+            <p class="meta">报告日期：2026-12-11 · 数据窗口：2026-11-11 至 2026-12-11 · 来源：last30days + last30days-cn + 公开网络资料交叉核验</p>
+        </header>
+
+        <div class="section">
+            <h2>核心摘要</h2>
+            <ul>
+                <li><strong>特斯拉 FSD 入华落地但定价与本土化遇冷：</strong>12/4 晚特斯拉向国内 HW4（AI4）车型分批推送 V14.3.8，官网统一更名为「特斯拉辅助驾驶」，仅保留 6.4 万元一次性买断（较北美晚一代、无订阅），并下架 3.2 万元 EAP。首周实测中车控与博弈能力获认可，但公交车道、实线、红绿灯等交规失误集中曝光，被车评人陈震评价为「像一位刚来中国、还没摸清本地交规的外国老司机」。</li>
+                <li><strong>「多家车企智驾要收费了」登微博热搜，商业模式彻底分化：</strong>12/8 微博科技热搜前十中智驾收费相关词条占七席，「一辆车相当于卖两遍」成高赞质疑。市场裂变为收费派（特斯拉 6.4 万买断、华为 ADS Max 3.6 万/499 元月、蔚来 NOP+ 380 元月、小鹏 2027Q2 跟进订阅）与免费派（理想、小米、零跑、广汽、智己）。行业一季度整车销售利润率仅 3.2%，高阶智驾付费渗透率不足 10%，「敢兜底」成为拉升使用率的关键变量。</li>
+                <li><strong>L3 高速验证提速，地方立法进入密集听证期：</strong>比亚迪 12/2 官宣获 120km/h L3 公开道路测试牌照（腾势 N9 批量实测），与广汽昊铂 A800、北汽享界 G9 组成 120km/h 阵营；广东《智能网联汽车发展促进条例（征求意见稿）》12/8 召开听证会，山东、浙江、重庆新政同步推进。GB 47955-2026（L2 强标，2027/1/1 实施）与 GB 44721-2026（L3/L4 强标，2027/7/1 实施）倒计时逼近。</li>
+                <li><strong>世界模型与自研芯片进入「效率优先、合规代工」阶段：</strong>蔚来 NWM 3.0 于 12 月起分平台备案推送，端侧算力消耗降低 36 倍、整车控制时延降低 54%，并下放乐道、萤火虫；理想 CTO 谢炎 12/9 披露马赫 M100 芯片装车超 25 万颗、年底预计破 30 万颗，M200 已获美国 BIS 体系 CCATS 分类认证。P3 中国智驾测评中，享界 S9T（华为 ADS V4.1，4.46 分）、小鹏 P7（VLA 2.0，4.33 分）、理想 i8（AD Max V13.4，4.06 分）位列前三。</li>
+                <li><strong>英文社区聚焦「中国 EV 基本盘 + 智驾性价比」：</strong>11 月中国新能源零售渗透率终值达 72.6%（12 月首周 74.6%），1-11 月汽车出口首破千万辆（1,030.3 万辆，+62.4%）。Reddit r/SelfDrivingCars 热议比亚迪 120km/h L3 测试与 1.2 万元带责任兜底的天神之眼 B，对比 9,600 美元的特斯拉中国版 FSD；YouTube 上中国 EV 技术实测视频（289 万播放）持续收获「特斯拉用嘴说强，比亚迪用实力让你服气」的高赞评价。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>中文平台舆情</h2>
+            <p class="source">数据源：last30days-cn（微博 8 条原始采集、B站 10 条、百度 6 条，经相关性筛选后保留有效样本）+ 微博热搜与公开媒体报道交叉验证（2026-11-11 至 12-11）。知乎与百度原始接口有效结果较少，相关讨论以全网转载与热搜话题补全。</p>
+
+            <h3>主题一：特斯拉 FSD 入华首周实测刷屏，「车控一流、交规挂科」引爆争议</h3>
+            <ul>
+                <li><span class="tag red">热搜</span>12/4 晚推送后，B站、微博迅速被首批车主直播与短视频占领：陈震（B站/微博）测试车轻微蹭到护栏，并指出系统不识别公交车道、遇红灯右转时寻找美式「No Turn on Red」标志干等；玩车豆豆（深圳）视频记录车辆压实线变道、掉头撞锥桶、直撞矮石墩；42号车库（上海）Model 3 直播中闯红灯光速下播。Electrek 12/7 汇总称「入华三天集齐护栏剐蹭、石墩碰撞与闯红灯」。</li>
+                <li>舆论呈现鲜明的「理性回归」：一方面肯定 FSD 的转向细腻度与窄路三点掉头能力，另一方面质疑 6.4 万元买断价缺乏订阅试错通道，且将 HW3 老车主与 6 座 Model Y L 排除在外。律师与媒体同步科普「L2 辅助驾驶事故责任仍在驾驶员」，部分博主为拍片刻意不接管的行为也遭到法律界批评。</li>
+            </ul>
+            <figure>
+                <img src="assets/china-auto-intelligent-driving/fsd-china-pillar.jpg" alt="特斯拉中国 FSD 首周实测中碰撞矮石墩的视频画面">
+                <figcaption>图 1：特斯拉中国 FSD 首周实测中，测试车辆夜间撞上道路矮石墩的前保险杠受损画面（来源：Electrek 12/7 报道引用的车主实测视频帧）。</figcaption>
+            </figure>
+            <p class="source">来源：Electrek（12-07）、虎嗅《迟到的FSD，还能搅动中国汽车市场吗？》（12-07）、OFweek 智能汽车网 20 家实测汇总（12-09）、B站/微博实测视频。</p>
+
+            <h3>主题二：「多家车企智驾要收费了」登微博热搜，车主质疑「一辆车卖两遍」</h3>
+            <ul>
+                <li>12/8 上午「多家车企智驾要收费了」冲上微博热搜，科技热搜榜前十中相关词条多达七个。评论区最高频的质疑是「硬件已计入车价，软件再订阅相当于一辆车卖两遍」，以及「收费后出事故车企肯赔钱吗」。杭州一位 50 万元级车主吐槽「一年软件套餐七千多，50 万就买了个车壳」被广泛转发。</li>
+                <li>B站科技区同步出现《多家车企调整智驾收费策略，高额研发投入逼迫行业转型》（12/10）、《新能源车主，请注意：智能驾驶要收费了！》（12/10）等讨论视频。媒体实测客服口径显示：问界 M9 高阶 ADS 标准买断 3.6 万元（部分补贴后 1.5 万元），蔚来 NOP+ 仅 380 元/月订阅，比亚迪天神之眼 B 激光版因存储成本上涨从 9,900 元上调至 1.2 万元，理想则明确「L2 阶段不对高阶软件额外收费」。</li>
+                <li>行业数据放大了争议：2024 年调研中 73.95% 用户反对高阶智驾收费；长安披露城市 NOA 装车渗透率 20.9%，但可用路段主动开启率不足 6.3%。与之相对，比亚迪对智能泊车与城市领航提供事故损失兜底后，泊车使用率从 21% 跃升至 93%、城市领航日活提升 50%——「敢不敢兜底」成为中文舆论判断智驾成熟度的硬指标。</li>
+            </ul>
+            <p class="source">来源：last30days-cn B站采集（BV1mjCEzxEGz、BV1u8C7zZEW2，12-10）、第一财经/新浪财经（12-08）、中新经纬车企客服调查（12-08）、中国青年网《IT圈的玩法搬到汽车圈》（12-10）。</p>
+
+            <h3>主题三：L3 高速测试与「安全冗余」叙事升温，官民共同挤掉「高阶智驾」水分</h3>
+            <ul>
+                <li>比亚迪 12/2 官宣获 120km/h L3 路测牌照后，「腾势 N9 蓝色涂装批量上路」图片在微博、百度资讯快速扩散。舆论关注点从「能不能放手」转向「120km/h 高速场景下的感知、算力、控制十重冗余」；同时媒体反复提醒「测试牌照不等于消费者可解锁 L3」，呼应四部门禁用「高阶智驾」话术的监管要求。</li>
+                <li>海外车评人试驾中国车的内容持续破圈：微博 @楚团长聊聊天（12/11，20 赞、11 评论）转述德国百万粉车评人驾驶理想 L8 路过科隆福特工厂时落泪，称其是「开过最好的车，不只是智能化，更是底盘、操控和驾乘质感」，引发关于「中国车从智能化单点领先走向整车质感领先」的讨论。</li>
+            </ul>
+            <figure>
+                <img src="assets/china-auto-intelligent-driving/byd-l3-test-1.png" alt="比亚迪官方宣布 120km/h L3 自动驾驶批量上路测试">
+                <figcaption>图 2：比亚迪汽车官方微博宣布获时速 120 公里 L3 自动驾驶测试牌照，多辆 L3 车型投入实测（来源：第一电动 12/2 报道）。</figcaption>
+            </figure>
+            <p class="source">来源：last30days-cn 微博采集 @楚团长聊聊天（12-11）、比亚迪官方微博（12-02）、中国质量新闻网（12-04）、微博话题（12-10）。</p>
+
+            <h3>主题四：世界模型下沉与「中国方案出口」成为技术传播新主线</h3>
+            <ul>
+                <li>蔚来 NWM 3.0 被博主称为「汽车界 DeepSeek 路线」——靠算法与时空编码降低算力消耗，12 月起向乐道、萤火虫等 Coconut+ 平台车型推送，打破「高阶智驾只属于旗舰车」的认知。小鹏 VLA 2.0、小米 HAD「因果链 + 车端世界模型」在车展上完成发布后，本周进入车主 OTA 体验反馈期。</li>
+                <li>微博 @股大户牛哥（12/10）发布 1-11 月中国汽车出口首破千万辆（1,030.3 万辆，+62.4%）、新能源出口占比首过半（50.2%）的数据帖，B站「全球出行要闻 12/10」亦将「出口破千万 + 耐世特进入自动驾驶出行市场」并列头条——「整车出海 + 智驾底座输出」成为中文财经与科技圈共同的兴奋点。</li>
+            </ul>
+            <p class="source">来源：last30days-cn 微博 @股大户牛哥（12-10）、B站 @行联社（12-10，BV1zGC7zgEV1）、太平洋汽车（12-09）、北京商报（12-02）。</p>
+        </div>
+
+        <div class="section">
+            <h2>全球英文社区舆情</h2>
+            <p class="source">数据源：last30days（YouTube、Hacker News、GitHub，2026-11-11 至 12-11，经两次关键词与自定义规划检索）+ Reddit 公开帖子与网页检索交叉验证。脚本直连 Reddit RSS/API 本轮遭遇 404/429 限流、部分 YouTube 字幕接口返回 429，已通过网页快照补全真实英文帖子与视频证据。</p>
+
+            <h3>主题一：Tesla FSD China at $9,600——「部分批准 + 仅 HW4 + 无订阅」成海外视频焦点</h3>
+            <ul>
+                <li>YouTube 频道 AutoMYK（12/5）发布《Tesla Just Rolled Out FSD in China for $9,600—Here's Why It's Nothing Like the US Version》，指出中国版运行 V14 旧代码（北美已推 V15）、不能通过高速收费站、首批仅 10 个 HW4 配置可用，并关联 2027/1/1 即将生效的中国 L2 强标解释为何必须「hands on wheel」。评论区核心争论是：在本土品牌低价甚至免费标配城市领航的背景下，中国消费者是否愿意为 9,600 美元的 L2 买单。</li>
+                <li>Reddit r/teslamotors 讨论「特斯拉全国门店开放中国版 FSD（Tesla Assisted Driving）试驾」：有用户直言「早就该叫 TAD（Tesla Assisted Driving）而不是 FSD」，另一方则认为改名是监管要求、不应低估其实际能力，双方就「门店试驾车是否与车主推送同版本」展开追问。</li>
+            </ul>
+            <p class="source">来源：YouTube @AutoMYK（12-05）、YouTube @Octane Insider（12-08）、Reddit r/teslamotors（12 月上旬）、CleanTechnica（12-06）。</p>
+
+            <h3>主题二：BYD 120km/h L3 公测与「责任兜底」性价比引发 r/SelfDrivingCars 热议</h3>
+            <ul>
+                <li>Reddit r/SelfDrivingCars 热帖《BYD begins L3 autonomous 120 km/h public tests in China, one step closer to "self-driving"》中，高赞观点认为中国明年夏天生效的明确法规为车企提供了清晰预期，将加速自动驾驶落地；也有用户提醒「L3 的关键不在等级标签，而在运行设计域（ODD）有多宽」，担忧初期仍限定于特定高速与拥堵低速场景。</li>
+                <li>另一帖《BYD offers smart driving with full liability coverage at one-fifth the cost of Tesla's FSD》对比比亚迪天神之眼 B（1.2 万元买断、含激光雷达与 Orin-X、提供智驾事故兜底）与特斯拉中国版 6.4 万元买断，海外评论将「中国强标要求系统在驾驶员失能时安全靠边停车、且自动模式下车企担责」视为中国方案的制度优势。</li>
+            </ul>
+            <p class="source">来源：Reddit r/SelfDrivingCars（2026-12 上旬，BYD L3 120 km/h public tests；BYD liability coverage vs FSD）。</p>
+
+            <h3>主题三：VLA 大模型 vs 确定性冗余——小鹏、华为与特斯拉路线之争</h3>
+            <ul>
+                <li>Reddit r/Xpeng 帖子《FSD in China and VLA discussion》承认特斯拉中国首发表现不及预期，认为小鹏的大算力车端 VLA 硬件设计更具优势，但也提及小鹏 VLA 2.0 在海外博主试驾中出现撞上巴士的小事故，呼吁「大模型需要结合确定性模型与毫米波雷达进行纠错兜底，纯视觉路线难以走到 L4」。评论区补充指出该事故主责在驾驶员，但大模型长尾问题确实需要冗余感知。</li>
+                <li>华为乾崑 ADS 在海外实测口碑持续发酵：Reddit 用户分享方程豹豹 8 使用华为乾崑 ADS 4.1 实现跨城车位到车位（5,000 元/年或 3.4 万元终身订阅），并注意到华为是国内少数对高阶智驾收费、而蔚来/理想/小米/极氪免费的品牌。技术路线的分歧正从「谁的演示更炫」转向「谁的冗余与责任机制更可信」。</li>
+            </ul>
+            <p class="source">来源：Reddit r/Xpeng（2026-12 上旬）、Reddit r/SelfDrivingCars（方程豹豹 8 华为 ADS 4.1 实测帖）。</p>
+
+            <h3>主题四：电动化基本盘与制造规模震撼，为智能化输出铺路</h3>
+            <ul>
+                <li>YouTube 频道 Living in China《China's New EVs Are Shocking The World: Here Is Why》（11/18）累计播放 289.3 万、评论 447 条，仰望 U8 应急浮水与 U9 极速实测引发热议。热评第一 @TexasGweilo（272 赞）：「Tesla = guy telling you he is awesome. BYD = doing something and you realize he is awesome.（特斯拉靠嘴说强，比亚迪靠实力让你服气。）」</li>
+                <li>Hacker News 近 30 天关注中国 EV 的欧洲渗透与制造规模：SCMP《China's EV adoption rate tops 70%》（12/2）、NYT《Why China's Electric Cars Are So Popular in Europe》（12/9，聚焦零跑与 Stellantis 合作）、WSJ《A Third of Everything Is Now Made in China》（12/7）与《经济学人》（12/5）关于中国制造业逆势扩张的报道。英文社区普遍将 70%+ 的电动化渗透率与完整供应链视为中国高阶智驾快速迭代的底层土壤。</li>
+            </ul>
+            <p class="source">来源：YouTube @Living in China（11-18，last30days 采集）、Hacker News / SCMP（12-02）、HN / NYT（12-09）、HN / WSJ（12-07）。</p>
+        </div>
+
+        <div class="section">
+            <h2>政策法规与标准动态</h2>
+            <h3>国家层面：L2/L3 强标倒计时与准入试点常态化</h3>
+            <ul>
+                <li><span class="tag red">立法</span>道路交通安全法修订草案「自动驾驶汽车特别规定」专章进入全国人大常委会审议阶段，按自动化等级分级划分事故责任、建立自动驾驶专项强制保险与事件数据记录制度成为审议焦点。</li>
+                <li><span class="tag blue">准入</span>首批 L3 准入车型（长安深蓝 SL03 重庆 50km/h 拥堵场景、北汽极狐阿尔法 S6 北京指定高速 80km/h 单车道）运行满一年，第二批产品准入试点持续推进。长安计划 2027 年推出面向个人用户的限定场景 L3 量产车；比亚迪则判断 L3 大规模落地或在 2028 年。工信部数据显示，今年以来 L2 级组合驾驶辅助乘用车渗透率达 70.5%，NOA 渗透率达 34.2%。</li>
+            </ul>
+            <table>
+                <tr><th>标准/政策</th><th>对象</th><th>时间节点</th><th>核心要求与产业影响</th></tr>
+                <tr><td>GB 47955-2026《智能网联汽车 组合驾驶辅助系统安全要求》</td><td>L2 组合驾驶辅助</td><td>已发布，2027-01-01 实施</td><td>强制手/眼脱离双检测、脱手 5 秒提示与超时禁用、防篡改数据记录；直接解释特斯拉中国版为何坚持「hands on wheel」，同时抬高 DMS 与数据记录硬件门槛</td></tr>
+                <tr><td>GB 44721-2026《智能网联汽车 自动驾驶系统安全要求》</td><td>L3/L4 自动驾驶系统</td><td>已发布，2027-07-01 实施</td><td>我国首部 L3/L4 强制性国标，明确运行设计域、接管请求与最小风险策略；车企正围绕 L3 冗余架构（转向/制动/电源/感知）前置卡位</td></tr>
+            </table>
+
+            <h3>地方新政：广东立法听证，鲁浙渝同步加码 L3/L4</h3>
+            <ul>
+                <li><span class="tag green">广东</span>《广东省智能网联汽车发展促进条例（征求意见稿）》12/8 召开听证会，小马智行、文远知行、小鹏、广汽集团出席；此前广东已发文支持整车企业争取 L3 准入与上路通行试点，并推动车规级芯片、智能传感器与车路云一体化突破。</li>
+                <li><span class="tag green">山东</span>《智能网联新能源汽车产业高质量发展行动计划（2026—2030年）》：提升 L2 整车规模化供给，加快 L3/L4 研发布局并争取全新车型省内排产。</li>
+                <li><span class="tag green">浙江/杭州</span>《新能源汽车产业集群发展三年行动计划（2026—2028年）》：推动 L3 及以上车型产业化；杭州拟单独出台三年行动方案，目标到 2028 年云控平台赋能 L3 及以上车辆超 3,000 辆、L3 及以上渗透率达 45%。</li>
+                <li><span class="tag green">重庆</span>《支持智能网联新能源汽车产业发展政策措施（征求意见稿）》：支持准入与上路通行试点，依托首批 L3 专用号牌先发优势深化商业化运营。</li>
+            </ul>
+
+            <h3>道路测试许可：120km/h 高速 L3 阵营成形</h3>
+            <p>比亚迪 12/2 获 120km/h L3 公开道路测试牌照（腾势 N9 批量实测），与此前获批的广汽昊铂 A800、北汽享界 G9 共同构成 120km/h 高速测试第一梯队；小鹏、理想、小米、极氪、大众中国等也在北京、广州、杭州、合肥等地开展城市快速路与高阶辅助驾驶实测。</p>
+        </div>
+
+        <div class="section">
+            <h2>重点企业/车型智能驾驶进展</h2>
+            <h3>华为系（乾崑 ADS 5 / 星驰 / 问界 / 智界 / 享界）</h3>
+            <ul>
+                <li>国际咨询公司 P3《2026 P3 中国智能驾驶测评报告》中，享界 S9T 搭载乾崑 ADS V4.1 以 4.46 分位列第一；享界 G9、智界 RX 搭载 L3 级硬件架构（896 线激光雷达 + WEWA 2.0），享界 G9 已获 120km/h L3 测试牌照。</li>
+                <li>商业化双轨运行：ADS Max 标准买断 3.6 万元（部分车型补贴后 1.2–1.5 万元）、连续包月 499 元/年卡 4,999 元；ADS Pro 1.2 万元、ADS SE 5,000 元。11/26 发布的 L2 子品牌「星驰」将于 2027 年落地超 10 款 10–20 万车型（五菱、传祺、深蓝、奕派、极狐）。</li>
+            </ul>
+            <h3>特斯拉</h3>
+            <ul>
+                <li>12/4 晚向国内 HW4 车型分批推送 FSD V14.3.8（版本号 2026.26.300.12 / 2026.14.300.5），官网下架 3.2 万元 EAP，仅留 6.4 万元买断，且仍标注「待推出」与部分配置限制；12 月上旬全国门店开放试驾体验。</li>
+                <li>北美已于 11/21 起推送 V15（V15.0.1，以 HW4 Model Y 为主）。马斯克在 12/4 股东大会上披露全球 FSD 付费用户达 174 万（Q3 订阅与买断各占 50%），预计 2027 年全球实现无监督 FSD，并期待中国本月获批、欧盟 12/15 投票。</li>
+            </ul>
+            <h3>小鹏</h3>
+            <ul>
+                <li>第二代 VLA 已覆盖 337 城无图领航，取消语言转译环节后车端时延降至 80ms 以内，推送首月辅助驾驶里程占比突破 50%；大众集团成为图灵芯片 + 第二代 VLA 首发客户。何小鹏宣布 2027 年二季度起面向全球新购车用户推出图灵 AI 智驾付费订阅（老车主权益终身不变）。</li>
+            </ul>
+            <h3>理想</h3>
+            <ul>
+                <li>马赫 VLA 2.0 通过编译器与云端蒸馏覆盖近百万 AD Max 老车主（含早期双 Orin-X 车型），Q4 目标对齐 FSD V14；AD Pro 依托地平线征程 6M 实现城市 NOA 量产，全系坚持高阶智驾免费。</li>
+                <li>CTO 谢炎 12/9 披露：自研马赫 M100（车规 5nm、单颗 1,280 TOPS）累计装车超 25 万颗、年底预计破 30 万颗，下一代 M200 已获美国 BIS 体系 CCATS 分类认证；芯片子公司马赫心科技完成 16.25 亿元首轮股权融资（投后估值 171 亿元）。</li>
+            </ul>
+            <h3>小米、比亚迪、蔚来/乐道/萤火虫</h3>
+            <ul>
+                <li><strong>小米：</strong>HAD 新版本引入「因果链」（20 秒历史记忆理解场景）与车端世界模型（实时向后预测未来 6 秒），随 OTA 免费推送，持续坚守免费标配策略。</li>
+                <li><strong>比亚迪：</strong>12/2 获 120km/h L3 路测牌照，依托璇玑架构与自研芯片构建十重冗余；天神之眼 C 免费标配、B 级激光版 1.2 万元买断（含硬件加装）、A 级计入车价，以「事故兜底」拉动日活增长 50%。</li>
+                <li><strong>蔚来/乐道/萤火虫：</strong>11/25 NIO IN 发布世界模型 NWM 3.0（端侧算力降 36 倍、整车控制时延降 54%、复杂场景介入率降 40.38%）与 NOMI Intelligence 4.0；NWM 3.0 自 12 月起向 Banyan、Cedar、Cedar S、Coconut+ 四平台备案推送，乐道与萤火虫共享同一智驾底座。NIO Day 2026 定于 12/19 在武汉举行，全新 ET5T 将正式发布。</li>
+            </ul>
+            <figure>
+                <img src="assets/china-auto-intelligent-driving/nio-nwm30.png" alt="蔚来萤火虫车型，搭载 Coconut+ 智能系统并纳入 NWM 3.0 推送计划">
+                <figcaption>图 3：蔚来萤火虫车型。作为 Coconut+ 平台车型，萤火虫与乐道共同纳入蔚来世界模型 NWM 3.0 的 12 月推送序列（来源：太平洋汽车 12/9 报道配图）。</figcaption>
+            </figure>
+        </div>
+
+        <div class="section">
+            <h2>对汽车零部件行业的启示</h2>
+            <h3>定价分化与 BOM 下沉：硬件价值锚点从「选配溢价」转向「规模摊薄 + 合规刚需」</h3>
+            <p>智驾收费与免费阵营对立，本质上反映车企对软件毛利（头部方案商超 70%）的渴求与用户付费率不足 10% 的矛盾。无论软件是否单独收费，L2/L3 硬件都在向 10–20 万元主流价格带快速下沉——星驰、小鹏 VLA、地平线征程 6M 城市 NOA 正在把「激光雷达/4D 毫米波 + 中算力域控」变成走量车型标配，零部件企业应以出货基数而非单车软件分成来评估订单弹性。</p>
+
+            <h3>智驾芯片：国产替代进入「认证与生态」深水区</h3>
+            <ul>
+                <li>2026 年上半年自主品牌乘用车智驾芯片市场，地平线以 31.94% 份额居首，英伟达 29.38% 居次，华为 8.74% 列第四。理想 M100/M200 取得 CCATS 认证，直接回应了美国 BIS 11/16 新规引发的晶圆厂合规排查风险；软硬一体（征程 6P/HSD、图灵 + VLA、璇玑 A3）与舱驾融合成为 2027 年定点竞争的核心。</li>
+            </ul>
+            <h3>激光雷达与域控：L3 冗余是 2026–2028 年最确定的硬件增量</h3>
+            <ul>
+                <li>准 L3 豪华车型普遍采用「1 颗主雷达 + 3 颗补盲雷达」共 4 颗配置，Robotaxi 单车用量可达 8 颗以上；比亚迪海鸥等 10 万级车型申报激光雷达，进一步打开下沉空间。盖世汽车研究院统计，2026 年 1–9 月禾赛在国内乘用车激光雷达装机份额达 33.5%，Q3 ADAS 出货 63.81 万台（同比 +67.6%）。同时，120km/h L3 对转向、制动、电源、通信的双冗余要求，将同步拉动线控底盘、冗余域控与高速连接器（以太网/FAKRA）的单车价值量。</li>
+            </ul>
+            <div class="highlight-box">
+                <p><strong>供应链风险与出海提示：</strong>本周美联储加息 25bp 至 4.00%–4.25%，TEL（泰科电子）与 APH（安费诺）股价单周分别回调 8.06% 与 10.75%，高估值汽车电子资产短期承压；基本面上，2027 年 4 月新能源整车出口退税率拟由 13% 降至 9%，零部件企业需提前区分「整车直接出口」与「CKD 散件出口」订单，布局海外车规认证与本地交付。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>总结与下周关注重点</h2>
+            <div class="highlight-box">
+                <p><strong>本周判断：</strong>中国智能驾驶产业在 2026 年收官阶段完成了三重切换：技术上，从「堆算力拼参数」转向「世界模型降时延、大模型蒸馏盘活老车」；商业上，特斯拉 FSD 入华以 6.4 万元买断落地，既验证了本土交规数据的壁垒，也把「智驾收费 vs 免费兜底」的路线之争推向公众视野；法规上，比亚迪 120km/h L3 公测与广东立法听证，叠加 2027 年两项强标倒计时，标志行业从「宣传驱动」进入「合规与冗余驱动」。对零部件行业，机会集中在国产算力合规化、L3 多传感器冗余套件与 10–20 万主流价格带的硬件标配。</p>
+            </div>
+            <h3>下周关注</h3>
+            <ul>
+                <li><strong>欧盟 FSD 审批投票（12/15）：</strong>投票结果与德国立场将影响特斯拉全球「监督转无监督」节奏，并间接影响其中国全量审批谈判。</li>
+                <li><strong>NIO Day 2026（12/19，武汉）：</strong>全新 ET5T 发布，以及 NWM 3.0 首批推送后乐道/萤火虫车主的真实接管率与口碑反馈。</li>
+                <li><strong>GB 47955-2026 实施前合规整改：</strong>2027/1/1 临近，车企 DMS 脱手检测、防篡改数据记录单元的定点招标与测试认证进度。</li>
+                <li><strong>广东立法听证后续与第二批准入试点：</strong>广东省智能网联汽车条例正式稿动向，以及工信部第二批 L3 准入试点联合体名单是否公布。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>参考来源</h2>
+            <ul>
+                <li><a href="https://www.ofweek.com/auto/2026-12/ART-70109-8330-30715781.html" target="_blank">OFweek 智能汽车网：20 家疯狂实测 FSD 的终极结论（12-09）</a>、<a href="https://electrek.co/2026/12/07/tesla-fsd-china-debut-pillars-red-lights-lawyers/" target="_blank">Electrek：Tesla's $9,600 FSD hits pillars, runs red lights in its China debut（12-07）</a>、<a href="https://www.huxiu.com/article/4911379.html" target="_blank">虎嗅：迟到的 FSD，还能搅动中国汽车市场吗？（12-07）</a>、<a href="https://paultan.org/2026/12/06/musk-sees-unsupervised-tesla-fsd-worldwide-in-2027-china-rollout-starts-eu-may-vote-dec-15/" target="_blank">PaulTan：Musk sees unsupervised Tesla FSD worldwide in 2027, China rollout starts（12-06）</a></li>
+                <li><a href="https://finance.sina.com.cn/roll/2026-12-08/doc-inkcmuzz6605399.shtml" target="_blank">第一财经/新浪财经：车企开启 L2 级收费引发质疑，「一辆车相当于卖两遍」（12-08）</a>、<a href="https://finance.sina.com.cn/stock/wbstock/2026-12-08/doc-inkcmkmq2805182.shtml" target="_blank">中新经纬/微博财经：多家车企回应智驾收费（12-08）</a>、<a href="https://auto.youth.cn/xw/202612/t20261210_17007865.htm" target="_blank">中国青年网：IT 圈的玩法搬到汽车圈（12-10）</a></li>
+                <li><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/139815.html" target="_blank">中证金牛座：比亚迪官宣获批时速 120km L3 路测牌照，实车批量上路测试（12-02）</a>、<a href="https://www.cqn.com.cn/auto/content/2026-12/04/content_9183829.htm" target="_blank">中国质量新闻网：高速场景 L3 验证提速（12-04）</a>、<a href="https://www.stcn.com/article/detail/4368387.html" target="_blank">证券时报·人民财讯：多地出台智能网联汽车产业新政，加速布局 L3、L4（12-06）</a>、<a href="http://www.chinasei.com.cn/ad/ad5/202612/t20261204_90708.html" target="_blank">中国战略新兴产业网：站在闸口的 L3 准入（12-04）</a></li>
+                <li><a href="https://m.itbear.com.cn/html/2026-12/1621765.html" target="_blank">ITBear：理想 CTO 谢炎披露马赫 M100 装车超 25 万颗、M200 获 CCATS 认证（12-09）</a>、<a href="https://www.pcauto.com.cn/hj/article/3667355.html" target="_blank">太平洋汽车：蔚来发布 NWM 3.0 与 NOMI 4.0（12-09）</a>、<a href="https://www.ofweek.com/auto/2026-12/ART-70109-8420-30715120.html" target="_blank">OFweek：尘埃落定！特斯拉 FSD 正式入华，中国智驾企业会慌吗？（12-07）</a>、<a href="https://www.pcauto.com.cn/hj/article/3664743.html" target="_blank">太平洋汽车：从马赫 VLA 看理想汽车智能驾驶的真实水平（P3 测评，12-08）</a></li>
+                <li><a href="https://www.reddit.com/r/SelfDrivingCars/comments/1ybauwk/byd_begins_l3_autonomous_120_kmh_public_tests_in/" target="_blank">Reddit r/SelfDrivingCars：BYD begins L3 autonomous 120 km/h public tests in China</a>、<a href="https://www.reddit.com/r/SelfDrivingCars/comments/1tqqhja/byd_offers_smart_driving_with_full_liability/" target="_blank">Reddit r/SelfDrivingCars：BYD offers smart driving with full liability coverage at one-fifth the cost of Tesla's FSD</a>、<a href="https://www.reddit.com/r/Xpeng/comments/1yfhnq4/fsd_in_china_and_vla_discussion/" target="_blank">Reddit r/Xpeng：FSD in China and VLA discussion</a>、<a href="https://www.reddit.com/r/teslamotors/comments/1yhjffm/tesla_says_its_assisted_driving_system_the_china/" target="_blank">Reddit r/teslamotors：Tesla Assisted Driving available at all stores in mainland China</a></li>
+                <li><a href="https://www.youtube.com/watch?v=-ume1GufwTQ" target="_blank">YouTube @AutoMYK：Tesla Just Rolled Out FSD in China for $9,600（12-05）</a>、<a href="https://www.youtube.com/watch?v=4Dnm79G_X34" target="_blank">YouTube @Living in China：China's New EVs Are Shocking The World: Here Is Why（289.3 万播放，11-18）</a>、<a href="https://news.ycombinator.com/item?id=50724969" target="_blank">HN / SCMP：China's EV adoption rate tops 70%（12-02）</a>、<a href="https://news.ycombinator.com/item?id=50822535" target="_blank">HN / NYT：Why China's Electric Cars Are So Popular in Europe（12-09）</a>、<a href="https://sc.stock.cnfol.com/gushijujiao/20261202/32437856.shtml" target="_blank">中金在线：智驾概念股梳理——感知、智驾计算与域控（12-02）</a></li>
+                <li>中文平台采集（last30days-cn，2026-12-11）：<a href="https://weibo.com/3317427737/5374881992802601" target="_blank">微博 @楚团长聊聊天：德国车评人试驾理想 L8（12-11）</a>、<a href="https://weibo.com/7888860550/5374720133563164" target="_blank">微博 @股大户牛哥：中国汽车出口首破千万辆（12-10）</a>、<a href="https://www.bilibili.com/video/BV1mjCEzxEGz" target="_blank">B站 @科技探索笔记：多家车企调整智驾收费策略（12-10）</a>、<a href="https://www.bilibili.com/video/BV1u8C7zZEW2" target="_blank">B站 @超级动物总动员：智能驾驶要收费了（12-10）</a>、<a href="https://www.bilibili.com/video/BV1zGC7zgEV1" target="_blank">B站 @行联社：全球出行要闻 12 月 10 日</a></li>
+            </ul>
+            <p class="source">说明：本轮 last30days 引擎直连 Reddit 接口返回 404/429、部分 YouTube 字幕接口返回 429，已通过网页快照与搜索补充真实帖子及视频证据；last30days-cn 百度/知乎有效结果偏少，已用公开报道交叉补全。本报告基于公开信息整理，仅供企业内部研究参考，不构成投资建议。</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>生成日期：2026-12-11 · DuoDuo Research · <a href="https://github.com/hosamzj/sites" target="_blank">GitHub 仓库</a></p>
+    </footer>
+<p style="text-align:center;color:#7a7872;font-size:14px;margin:32px auto 8px;">💬 有不同看法或补充？欢迎在下方留言区交流。</p>
+<!-- Waline 评论区 -->
+<link rel="stylesheet" href="assets/waline/waline.css" />
+<div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>
+<script src="assets/waline/waline.umd.js"></script>
+<script>
+  Waline.init({
+    el: '#waline-comments',
+    serverURL: 'https://comment.hosamzj.cn',
+    path: location.pathname.replace(/^\/sites/, '').replace(/\.html$/, ''),
+    dark: 'body',
+    lang: 'zh-CN',
+    pageview: true
+  });
+</script>
+</body>
+</html>

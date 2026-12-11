@@ -64,6 +64,10 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
 .positive { color: var(--positive); } .negative { color: var(--negative); } .warn { color: var(--warn); } .purple { color: var(--purple); }
 @media (max-width: 768px) { .navbar .nav-container { flex-direction: column; gap: 12px; padding: 16px; } .nav-links a { padding: 6px 10px; font-size: 13px; } .breadcrumb { padding: 16px 16px 0; } .container { padding: 20px 16px 60px; } .report-header h1 { font-size: 1.6rem; } .section { padding: 20px; } .grid-2 { grid-template-columns: 1fr; } }
   
+        .report-header { text-align: left; padding: 12px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+        .report-header h1 { font-size: 2rem; line-height: 1.35; color: var(--heading); margin-bottom: 12px; }
+        .report-header .subtitle { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 12px; }
+        .report-header .meta { font-size: 13.5px; color: var(--text-tertiary); line-height: 1.7; }
         .video-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 28px; }
         .video-card { display: block; background: #232320; border: 1px solid #30302e; border-radius: 14px; padding: 22px; text-decoration: none; color: inherit; transition: border-color 0.2s ease, transform 0.2s ease; }
         .video-card:hover { border-color: #c96442; transform: translateY(-2px); }
@@ -104,6 +108,14 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
   <a href="index.html">研究报告中心</a><span>→</span><a href="index.html#research">专题研究</a><span>→</span>翟东升宏观预判 × 凤凰七人辩论
 </div>
 
+<div class="container">
+  <article class="article">
+    <header class="report-header">
+      <h1>翟东升宏观预判 × 凤凰七人辩论：AI 泡沫、人民币走向与中美科技战</h1>
+      <p class="subtitle">双片约 3 小时全文拆解：宏观预判、七人交锋、中美 AI 双轨生态与事实核验</p>
+      <div class="meta">报告日期：2026-12-11 ｜ 原片：翟东升专访（2026-12-09，1:26:37）× 一虎一席谈（2026-11-30，1:31:17）｜ 多多研究</div>
+    </header>
+
     <!-- Video Cards -->
     <div class="video-cards">
         <a class="video-card" href="https://youtu.be/3AF-PsmM9m0" target="_blank" rel="noopener">
@@ -136,7 +148,7 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
     </nav>
 
     <!-- Section 1 -->
-    <section id="s1">
+    <div class="section" id="s1">
         <h2>一、共同母题：当 AI 估值周期撞上中美战略稳定</h2>
         <p class="lead">这两条相隔 10 天发布的视频，一条是中国高校学者的系统性宏观推演，一条是横跨两岸三地的电视辩论，却在三个问题上高度共振：<b>AI 资本开支是不是吹得太高？中美经贸与科技竞争的主线是什么？中国手里还有哪些反制与突围的牌？</b></p>
         <div class="table-wrap">
@@ -154,10 +166,10 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
         <div class="highlight-box">
             <strong>阅读前提：</strong>两条视频均为谈话节目，嘉宾输出的是<b>分析框架、情景推演与政策主张</b>，不是已发生的事实。本报告严格区分「嘉宾观点」「节目字幕原话」与「公开事实核验」，不把任何时间表当作确定预言。
         </div>
-    </section>
+    </div>
 
     <!-- Section 2 -->
-    <section id="s2">
+    <div class="section" id="s2">
         <h2>二、翟东升：人口春秋比与三大宏观预判</h2>
 
         <h3>2.1 底层方法论：用「人口春秋比」解释利率、汇率与资产</h3>
@@ -195,10 +207,10 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
         <div class="warn-box">
             <strong>审慎提示：</strong>「工艺数字化导致全球通缩」「黄仁勋劝德国是挖坑」属于学者的长周期推演与修辞表达；汇率年均 5%–8% 的区间也是政策建议。本报告未发现其在节目中给出 2027 年美股的精确跌幅目标，标题中的「震撼预言」带有视频发布方的营销色彩。
         </div>
-    </section>
+    </div>
 
     <!-- Section 3 -->
-    <section id="s3">
+    <div class="section" id="s3">
         <h2>三、《一虎一席谈》：七位嘉宾立场全景</h2>
         <p class="lead">本期节目在深圳录制，围绕「深圳 APEC 后的大国关系、黄仁勋风波、AI 股价回调、美国科技管控」展开。七位嘉宾并非简单分阵营，而是在不同议题上交叉换位。</p>
         <div class="table-wrap">
@@ -219,10 +231,10 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
             <img src="assets/report-charts/infographic_ai.webp" alt="中美 AI 双轨生态与第三极短板">
             <figcaption>图 4 · 黄仁勋风波后全球 AI 竞争的三层生态位与现场交锋分歧（报告整理绘制）</figcaption>
         </figure>
-    </section>
+    </div>
 
     <!-- Section 4 -->
-    <section id="s4">
+    <div class="section" id="s4">
         <h2>四、黄仁勋风波之后：中美 AI 双轨生态</h2>
         <h3>4.1 黄仁勋事件：从「个人风波」到「科技政治化」</h3>
         <p>向松祚在节目中透露，10 月 30 日至 11 月 12 日英伟达市值一度跌去约 18.7%（蒸发约 9,200 亿美元）；刘宁荣则指出，黄仁勋因婚外情曝光辞职，背后可能有更深层的地缘政治与董事会权力博弈——他游说了三年希望对华出口 H200，却卡在与特朗普政府的谈判桌上。梅阳的比喻最犀利：黄仁勋像《皇帝的新衣》里那个喊出真相的孩子，却因此得罪了整个靠 AI 预期撑估值的生态。</p>
@@ -236,10 +248,10 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
 
         <h3>4.3 被忽略的第三极：日、韩、台的「咽喉材料与代工」</h3>
         <p>向松祚给出了全场最冷静的反共识提醒：把 AI 竞争简化成「中美两家对决」，很可能是硅谷和华尔街为了争取政府管制与补贴而放大的叙事。实际上，日本在 19 种半导体关键材料中垄断 14 种、半垄断 5 种（高纯度晶圆、光刻胶），台积电掌握 AI 硬件代工节奏，韩国坐拥存储双雄。但他也承认，日本、韩国缺少中国这样的互联网数据飞轮。</p>
-    </section>
+    </div>
 
     <!-- Section 5 -->
-    <section id="s5">
+    <div class="section" id="s5">
         <h2>五、四个核心交锋点：他们到底在争什么</h2>
         <h3>5.1 美国科技管控能否「倒逼」中国自主创新？</h3>
         <p>这是全场火药味最浓的辩题。向松祚与熊辉强调，伟大创新从来不是被逼出来的，要靠车库创新、资本市场的风险共担与自由探索；梅阳、张斌和雷倩则以历史经验反驳：在两弹一星、半导体国产化等特定阶段，外部封锁确实成为国产替代与技术突围的催化剂。梅阳的折中总结是：短期靠「被逼」，长期想从跟随者变成引领者，仍需回到开放与场景。</p>
@@ -260,10 +272,10 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
 
         <h3>5.4 人民币应该主动升值，还是优先保出口竞争力？</h3>
         <p>翟东升主张年均 5%–8% 的渐进升值以化解外部失衡；雷倩在节目中则强调，人民币不是自由兑换货币，汇率更多体现政府政策目标——在美国高利率与外部施压下，中国需要在出口竞争力、资本外流压力与资产价格之间做平衡，不宜被外部节奏牵着走。两种视角看似相反，实则指向同一个结论：<b>中国不会接受一次性大幅升值，汇率政策仍以稳为主。</b></p>
-    </section>
+    </div>
 
     <!-- Section 6 -->
-    <section id="s6">
+    <div class="section" id="s6">
         <h2>六、关键断言事实核验表</h2>
         <div class="table-wrap">
             <table>
@@ -316,10 +328,10 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
             <img src="assets/report-charts/yhx-studio-us-china-line.webp" alt="一虎一席谈现场：美国科技管控能否倒逼中国自主创新">
             <figcaption>图 7 · 《一虎一席谈》议题现场（1:22:47）：刘宁荣（左）与向松祚（右）交锋科技管控与自主创新</figcaption>
         </figure>
-    </section>
+    </div>
 
     <!-- Section 7 -->
-    <section id="s7">
+    <div class="section" id="s7">
         <h2>七、跨片综合判断与后续观察指标</h2>
         <p class="lead">把两条视频放在一起看，比单独看任何一条都更有价值：翟东升提供了「为什么中国资产与美国 AI 周期可能不同步」的宏观底层逻辑，而《一虎一席谈》则展示了这套逻辑在地缘政治与产业层面的现实阻力。</p>
         <ul class="takeaway-list">
@@ -348,14 +360,26 @@ a:hover { color: var(--accent-light); text-decoration: underline; }
                 <li><a href="luxshare-deep-dive-report-2026-11-07.html">立讯精密专题：从富士康流水线到泰科家门口，威胁有多大？</a>（2026-11-07，337 调查涉及企业）</li>
             </ul>
         </div>
-    </section>
+    </div>
 
     <!-- Section 8 -->
-    <section id="s8">
+    <div class="section" id="s8">
         <h2>八、素材与方法说明</h2>
         <p>两条原片均无官方字幕或自动字幕。本报告先通过 <code>yt-dlp</code> 获取元数据，用 16 线程分段下载 720p 原片与音频，再以本地 <code>mlx-whisper</code>（large-v3-turbo）完成中文全文转写（第一条 2,813 段、第二条 2,619 段，共 5,432 段、约 11.2 万字符），逐字通读并结合原片字幕卡截图核对关键数字与表述。</p>
         <p>转写中的同音字（如「春秋比」「NDF」「黄仁勋」「寒武纪」等）已按上下文与原片画面校订；涉及政策与事件的公开事实，另以官方公告与主流媒体报道交叉核验。报告共含 8 张配图（6 张原片字幕卡与现场交锋截图 + 2 张结构化信息图），全部转为 WebP 优化加载。</p>
-    </section>
+    </div>
+
+    <div class="section">
+      <h2>参考来源与免责声明</h2>
+      <p style="color: var(--text-tertiary); font-size: 0.88rem;">本报告基于上述两条公开视频的全文转写与原片画面整理，嘉宾预测、汇率区间与地缘判断均不构成投资建议。视频截图版权归原节目方所有，仅作观点引述与评论用途。</p>
+      <ul class="source-list">
+        <li><a href="https://youtu.be/3AF-PsmM9m0" target="_blank" rel="noopener">视频一：翟东升专访《翟東升震撼預言美股大調整！揭兩兆美元套利危機，點破中國房市「迴光返照」時間表》（時代觀察者，2026-12-09）</a></li>
+        <li><a href="https://youtu.be/8tElmaEImb4" target="_blank" rel="noopener">视频二：《格力一虎一席談｜黃仁勳回歸後 全球AI競爭格局會變嗎？中美科技戰究竟拼什麼？》（鳳凰衛視 PhoenixTV，2026-11-30）</a></li>
+        <li>事实核验：中国商务部 / 外交部中美经贸磋商公告、深圳 APEC 中俄美元首会晤公开报道、英伟达 SEC 8-K、USITC 337-TA-1526 与美国商务部 BIS 2026-11-16 远程算力新规</li>
+      </ul>
+    </div>
+  </article>
+</div>
 <!-- Waline 评论区 -->
 <link rel="stylesheet" href="assets/waline/waline.css" />
 <div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>

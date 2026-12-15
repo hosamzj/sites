@@ -402,9 +402,25 @@ def generate_report(videos):
 
 
 def update_index_html():
-    """Ensure index.html links to the report."""
+    """Ensure index.html links to the report and sync card date."""
+    import re
+    today = datetime.now().strftime('%Y-%m-%d')
+    date_re = re.compile(
+        r'(<a href="wang-yuquan-ai-2024-2026\.html" class="report-card">.*?<div class="meta">\s*<span>)\d{4}-\d{2}-\d{2}(</span>)',
+        re.DOTALL,
+    )
+
     content = INDEX_FILE.read_text(encoding='utf-8')
     if 'wang-yuquan-ai-2024-2026.html' in content:
+        updated, n = date_re.subn(r'\g<1>' + today + r'\g<2>', content)
+        if n and updated != content:
+            INDEX_FILE.write_text(updated, encoding='utf-8')
+        archive_file = REPO_DIR / "ai-tech.html"
+        if archive_file.exists():
+            arch = archive_file.read_text(encoding='utf-8')
+            arch_updated, _ = date_re.subn(r'\g<1>' + today + r'\g<2>', arch)
+            if arch_updated != arch:
+                archive_file.write_text(arch_updated, encoding='utf-8')
         return
     # Add card to AI section if not present
     if 'wang-yuquan-ai-' not in content:

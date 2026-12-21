@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI Skydive 深度研究报告：当 AI 以实时视频流接管你的电脑 | DuoDuo Research</title>
+    <meta name="description" content="拆解 OpenAI Skydive 的实时视频流+音频流架构、语音操控与屏幕标注能力、OSWorld 2.1 基准表现、成本配额、安全边界与行业冲击，附官方演示视频与实测截图。">
+    <!-- 更新时间: 2026-12-21 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #141413;
+            --bg-elevated: #1c1c1a;
+            --bg-card: #232320;
+            --bg-hover: #2a2a26;
+            --text-primary: #faf9f5;
+            --text-secondary: #b0aea5;
+            --text-tertiary: #87867f;
+            --accent: #c96442;
+            --accent-light: #d97757;
+            --accent-dark: #a65032;
+            --border: #30302e;
+            --border-light: #3d3d3a;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --danger: #f87171;
+            --info: #60a5fa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.75;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+        h2 { font-size: 2rem; margin: 3.2rem 0 1.4rem 0; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+        h3 { font-size: 1.35rem; margin: 2.2rem 0 1rem 0; color: var(--accent-light); }
+        h4 { font-size: 1.1rem; margin: 1.4rem 0 0.6rem 0; color: var(--text-primary); }
+        p { margin-bottom: 1.1rem; color: var(--text-secondary); }
+        ul, ol { margin: 0 0 1.2rem 1.4rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.5rem; }
+        li strong, p strong { color: var(--text-primary); font-weight: 600; }
+        a { color: var(--accent-light); text-decoration: none; transition: all 0.2s ease; }
+        a:hover { color: var(--accent); text-decoration: underline; }
+        code { font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: var(--text-primary); }
+        sup.cite { font-size: 0.72em; line-height: 0; margin-left: 2px; }
+        sup.cite a { color: var(--accent-light); text-decoration: none; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        /* Navbar */
+        .navbar { background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 200; }
+        .navbar .nav-container { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .nav-brand { display: flex; align-items: center; gap: 10px; color: var(--text-primary); text-decoration: none; font-weight: 700; font-size: 16px; }
+        .nav-brand:hover { text-decoration: none; }
+        .nav-brand-icon { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,255,255,0.1); }
+        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; padding: 7px 12px; border-radius: 20px; }
+        .nav-links a:hover { color: var(--text-primary); background: rgba(201,100,66,0.1); }
+        .nav-links a.active { color: var(--accent-light); background: rgba(201,100,66,0.15); }
+        .breadcrumb { max-width: 1000px; margin: 0 auto; padding: 18px 24px 0; font-size: 13px; color: var(--text-tertiary); }
+        .breadcrumb a { color: var(--text-secondary); }
+        .breadcrumb span { margin: 0 8px; }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, var(--bg) 0%, var(--bg-elevated) 100%); padding: 56px 0 40px 0; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -40%; right: -10%; width: 560px; height: 560px; background: radial-gradient(circle, rgba(201,100,66,0.1) 0%, transparent 70%); pointer-events: none; }
+        .hero-content { position: relative; z-index: 1; }
+        .eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; padding: 5px 12px; border: 1px solid var(--accent-dark); border-radius: 20px; background: rgba(201,100,66,0.08); }
+        .hero h1 { font-size: 2.8rem; max-width: 860px; margin-bottom: 1.2rem; background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero .subtitle { font-size: 1.15rem; color: var(--text-secondary); max-width: 780px; line-height: 1.7; margin-bottom: 1.6rem; }
+        .hero .meta { display: flex; gap: 22px; flex-wrap: wrap; color: var(--text-tertiary); font-size: 0.9rem; margin-bottom: 1.8rem; }
+        .meta-item { display: flex; align-items: center; gap: 8px; }
+        .meta-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+        .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+        .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--accent-light); font-family: 'JetBrains Mono', monospace; line-height: 1.2; }
+        .stat-label { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
+
+        /* TOC */
+        .toc { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin: 32px 0 8px; }
+        .toc h3 { margin: 0 0 12px 0; font-size: 1.05rem; color: var(--text-primary); }
+        .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4px 24px; list-style: none; margin: 0; }
+        .toc li { margin: 0; font-size: 0.92rem; }
+
+        .section { padding: 8px 0 12px; }
+        .section-intro { font-size: 1.02rem; color: var(--text-secondary); }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 26px; margin: 18px 0; }
+        .callout { border-left: 3px solid var(--accent); background: rgba(201,100,66,0.06); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 18px 0; }
+        .callout.warning { border-left-color: var(--warning); background: rgba(245,158,11,0.06); }
+        .callout.info { border-left-color: var(--info); background: rgba(96,165,250,0.06); }
+        .callout.success { border-left-color: var(--success); background: rgba(74,222,128,0.05); }
+        .callout p:last-child { margin-bottom: 0; }
+        .tag { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; font-weight: 600; vertical-align: middle; margin-right: 4px; }
+        .tag.official { background: rgba(74,222,128,0.12); color: var(--success); border: 1px solid rgba(74,222,128,0.25); }
+        .tag.third { background: rgba(245,158,11,0.12); color: var(--warning); border: 1px solid rgba(245,158,11,0.25); }
+        .tag.analysis { background: rgba(96,165,250,0.12); color: var(--info); border: 1px solid rgba(96,165,250,0.25); }
+
+        .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 20px 0; }
+        .takeaway { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
+        .takeaway h4 { margin: 0 0 8px 0; color: var(--accent-light); font-size: 1.05rem; }
+        .takeaway p { margin: 0; font-size: 0.93rem; }
+
+        .table-wrapper { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--border); border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th { background: var(--bg-hover); color: var(--text-primary); text-align: left; padding: 12px 14px; font-weight: 600; border-bottom: 1px solid var(--border-light); white-space: nowrap; }
+        td { padding: 11px 14px; color: var(--text-secondary); border-bottom: 1px solid var(--border); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.015); }
+
+        figure { margin: 22px 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+        figure img { width: 100%; height: auto; display: block; }
+        figcaption { padding: 12px 18px; font-size: 0.85rem; color: var(--text-tertiary); border-top: 1px solid var(--border); line-height: 1.6; }
+        figcaption a { color: var(--accent-light); }
+        .video-wrap { background: #000; border-radius: 10px 10px 0 0; overflow: hidden; aspect-ratio: 16/9; }
+        .video-wrap video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+        .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        .img-grid figure { margin: 0; }
+        .media-note { font-size: 0.82rem; color: var(--text-tertiary); margin-top: -8px; }
+
+        .footer { border-top: 1px solid var(--border); padding: 32px 0; margin-top: 48px; text-align: center; font-size: 0.88rem; color: var(--text-tertiary); }
+        .footer p { color: var(--text-tertiary); margin-bottom: 6px; }
+        .back-to-top { position: fixed; right: 24px; bottom: 24px; width: 44px; height: 44px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 100; }
+        .back-to-top.visible { opacity: 1; pointer-events: auto; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            h2 { font-size: 1.55rem; }
+            .navbar .nav-container { flex-direction: column; gap: 10px; padding: 12px 16px; }
+            .nav-links a { padding: 5px 9px; font-size: 13px; }
+            .card { padding: 18px; }
+        }
+        @media print {
+            .navbar, .back-to-top, .breadcrumb, .toc { display: none; }
+            body { background: #fff; color: #111; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">
+                <img src="../assets/duoduo-mascot-nav.png" alt="多多" class="nav-brand-icon">
+                <span>DuoDuo Research</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">首页</a>
+                <a href="../index.html#geopolitical">市场与地缘</a>
+                <a href="../index.html#ai-tech" class="active">AI 与科技</a>
+                <a href="../index.html#auto">中国汽车</a>
+                <a href="../index.html#research">专题研究</a>
+            </div>
+        </div>
+    </nav>
+    <div class="breadcrumb">
+        <a href="../index.html">研究报告中心</a><span>→</span><a href="../index.html#ai-tech">AI 与科技</a><span>→</span>OpenAI Skydive 深度研究报告
+    </div>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="eyebrow">Product &amp; Industry Deep Dive</div>
+            <h1>OpenAI Skydive 深度研究报告：当 AI 以实时视频流接管你的电脑</h1>
+            <p class="subtitle">从「截图轮询」到「视听流同步」，拆解 Skydive 的交互革命、真实能力边界、成本账单与安全风险，并评估它对软件行业、外包服务与个人工作方式的实际冲击。</p>
+            <div class="meta">
+                <div class="meta-item"><div class="meta-dot"></div>报告日期：2026-12-21</div>
+                <div class="meta-item"><div class="meta-dot"></div>DuoDuo Research</div>
+                <div class="meta-item"><div class="meta-dot"></div>16 个来源交叉核验 · 3 段官方视频自托管</div>
+            </div>
+            <div class="stat-strip">
+                <div class="stat-box"><div class="stat-num">17× / 26×</div><div class="stat-label">Default / Fastest 档响应速度提升（对比前代电脑操控）<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
+                <div class="stat-box"><div class="stat-num">~2 分钟</div><div class="stat-label">OSWorld 2.1 单任务平均耗时（前代约 11 分钟，人类中位 1.6 小时）<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
+                <div class="stat-box"><div class="stat-num">12/14 → 12/18</div><div class="stat-label">macOS 首发（北京时间 12/15）→ Windows 版上线<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a></sup></div></div>
+                <div class="stat-box"><div class="stat-num">2.7 小时</div><div class="stat-label">Pro 500 开 Fastest 档的每周全额度可用时长<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="toc">
+            <h3>目录</h3>
+            <ul class="toc-grid">
+                <li><a href="#summary">一、核心结论速览（去滤镜版）</a></li>
+                <li><a href="#profile">二、产品档案：开放时间、门槛与隐私</a></li>
+                <li><a href="#demos">三、能力演示：视频、截图与四大交互</a></li>
+                <li><a href="#tech">四、技术拆解：为什么快了一个数量级？</a></li>
+                <li><a href="#limits">五、成本账单、安全机制与真实体验边界</a></li>
+                <li><a href="#impact">六、生态冲击：开源复刻、竞品与岗位重排</a></li>
+                <li><a href="#advice">七、行动建议：个人与企业怎么落地</a></li>
+                <li><a href="#sources">八、参考来源与研究方法</a></li>
+            </ul>
+        </div>
+
+        <section class="section" id="summary">
+            <h2>一、核心结论速览（去滤镜版）</h2>
+            <div class="takeaway-grid">
+                <div class="takeaway">
+                    <h4>1. 交互范式确实换代了</h4>
+                    <p>传统电脑操控是「请求截图 → 上传 → 推理 → 点击 → 再截图」的串行循环；Skydive 把整屏实时视频流和音频 Token 流持续送入模型，AI 在点击的同时就能看见画面变化，也能在你话说一半时提前动手。<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+                </div>
+                <div class="takeaway">
+                    <h4>2. 快是真的，但「准确率」没质变</h4>
+                    <p>OpenAI 官方承认，Skydive 在 OSWorld 2.1 上的准确率与使用同款 GPT-6.1 Terra 的旧版电脑操控「相近」，核心提升在速度而非智商。网页加载慢、软件渲染慢依然是物理瓶颈。<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+                </div>
+                <div class="takeaway">
+                    <h4>3. 被低估的能力是「反向教学」</h4>
+                    <p>Skydive 能在屏幕上叠加圆圈、箭头、手绘图形和文字批注。它不只替你操作 Photoshop，还能边画圈边教你图层蒙版在哪——这对降低专业软件的学习门槛，比单纯代劳更有长期价值。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a></sup></p>
+                </div>
+                <div class="takeaway">
+                    <h4>4. 成本与额度是最大硬约束</h4>
+                    <p>它与 ChatGPT Work、Codex 共享额度，后台挂着听不说话也在计费。$500/月的 Pro 500 开 Fastest 档每周仅约 2.7 小时；超额后 Fastest 按 500 积分/分钟扣费，是 Default（50 积分/分钟）的 10 倍。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a></sup></p>
+                </div>
+                <div class="takeaway">
+                    <h4>5. 行业冲击是结构性的，不是均匀的</h4>
+                    <p>受冲击最大的不是所有白领，而是靠「复杂软件操作门槛」变现的环节：软件操作培训、基础修图/剪辑外包、机械式跨系统录入。真正稀缺的能力转向定义需求、拆解任务和验收结果。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="profile">
+            <h2>二、产品档案：开放时间、门槛与隐私</h2>
+            <p class="section-intro">Skydive 是 OpenAI 于 2026 年 12 月 14 日（美西时间，北京时间 12 月 15 日凌晨）发布的新一代电脑操控界面，口号是「Use your computer at the speed of thought」。12 月 18 日，官方将支持范围从 macOS 扩展至 Windows。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-14">[14]</a></sup></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th style="width:22%;">维度</th><th>关键信息（截至 2026-12-21）</th><th style="width:14%;">来源</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>底层模型</strong></td><td>GPT-6.1 Terra；模型推理栈、系统连接器与实时安全审查栈均为 Skydive 重新优化</td><td><a href="#ref-1">[1]</a> <a href="#ref-13">[13]</a></td></tr>
+                        <tr><td><strong>运行载体</strong></td><td>ChatGPT 桌面端（需新版 ChatGPT，非 Classic）。Mac 要求 <strong>macOS 26 或更高</strong>；Windows 版于 12 月 18 日上线</td><td><a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></td></tr>
+                        <tr><td><strong>付费开放范围</strong></td><td><strong>Pro 100 / 200 / 500</strong>：不含欧洲经济区（EEA）、英国、瑞士；<br><strong>ChatGPT Business Premium</strong>：全球可用（含 EEA、英国、瑞士），Standard 席位需升级</td><td><a href="#ref-2">[2]</a></td></tr>
+                        <tr><td><strong>限时免费体验</strong></td><td>假日活动：符合条件的 <strong>Plus</strong>（EEA/英/瑞除外）与 <strong>Business Standard</strong> 席位，可每周免费使用 60 分钟 Default 档；2027 年 1 月 2 日 10:00 PT 截止</td><td><a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></td></tr>
+                        <tr><td><strong>呼出与控制</strong></td><td>侧边栏 Skydive 图标 / Dock 图标 / 快捷键（Mac 默认 <code>Control + Space</code>）；Mac 上按 <code>Cmd + D</code> 在语音与打字间切换</td><td><a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></td></tr>
+                        <tr><td><strong>停止与接管</strong></td><td>点 Stop 按钮、1 秒内连按两次 <code>Esc</code>，或移动鼠标/打字暂停；发送消息、永久删除文件前会暂停数秒等待确认</td><td><a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></td></tr>
+                        <tr><td><strong>数据与隐私</strong></td><td>官方承诺不保存屏幕图像/视频及麦克风音频，也不用于训练；若触发安全检查，可能保留提示词转录、屏幕文字摘要和操作日志；在 Skydive 内打开的 ChatGPT/Codex 对话仍按普通对话的训练设置处理</td><td><a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="img-grid">
+                <figure>
+                    <img src="media/hero.png" alt="OpenAI Skydive 官方主视觉" loading="lazy">
+                    <figcaption>OpenAI 官方主视觉：Skydive 定位为「把语言直接变成电脑操作」的新界面。来源：<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI 官方博客</a><sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+                </figure>
+                <figure>
+                    <img src="media/entry-point.png" alt="ChatGPT 侧边栏 Skydive 入口" loading="lazy">
+                    <figcaption>ChatGPT 桌面端侧边栏底部的 Skydive 入口（头像右侧的窗口图标）。来源：<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI 官方博客</a><sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+                </figure>
+            </div>
+
+            <div class="callout info">
+                <p><strong>企业合规提示：</strong>虽然屏幕音视频不落地保存，但屏幕内容（包括未公开图纸、客户资料、财务数据）会实时上传至 OpenAI 云端模型进行推理。企业部署前仍需按数据出境与商业秘密流程评估，并善用工作区权限限制谁可以使用该功能。<sup class="cite"><a href="#ref-2">[2]</a><a href="#ref-13">[13]</a></sup></p>
+            </div>
+        </section>
+
+        <section class="section" id="demos">
+            <h2>三、能力演示：视频、截图与四大交互</h2>
+            <p class="section-intro">以下三段视频均取自 OpenAI 官方页面，已压缩为 720p MP4 并自托管于本站，国内网络可直接在线播放。</p>
+
+            <h3>3.1 官方产品演示：跨应用日程、消息与创意软件</h3>
+            <figure>
+                <div class="video-wrap">
+                    <video controls preload="metadata" playsinline poster="media/hero.png">
+                        <source src="media/skydive-demo.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+                <figcaption>视频 1：Skydive 官方产品演示（时长 2:19，720p）。展示语音下达任务、跨日历/邮件/文档读取上下文、生成行程与摘要、以及操作专业创意软件。来源：OpenAI 官网 Vimeo 原片<sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+            </figure>
+
+            <div class="img-grid" style="margin-top:16px;">
+                <figure>
+                    <img src="media/calendar-email.jpg" alt="Skydive 跨日历与邮件应用操作" loading="lazy">
+                    <figcaption>演示截图：Skydive 在日历与邮件之间读取「Creative review」等日程与往来消息，跨应用整合上下文。来源：官方演示视频截帧<sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+                </figure>
+                <figure>
+                    <img src="media/notes-summary.jpg" alt="Skydive 生成结构化摘要卡片" loading="lazy">
+                    <figcaption>演示截图：把来自 Leah（俄勒冈徒步）和 Kate（演出视觉修改）的零散信息整理为清晰的待办摘要卡片。来源：官方演示视频截帧<sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+                </figure>
+            </div>
+
+            <h3>3.2 屏幕标注与实时纠偏：以 Photoshop 为例</h3>
+            <figure>
+                <div class="video-wrap">
+                    <video controls preload="metadata" playsinline loop poster="media/ps-selection.jpg">
+                        <source src="media/skydive-photoshop.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+                <figcaption>视频 2：Photoshop 快速编辑演示（15 秒）。展示模型一边监听语音，一边在工具栏旁实时给出步骤提示并操作选区。来源：OpenAI 官网 Vimeo 原片<sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+            </figure>
+            <figure>
+                <img src="media/ps-guidance.jpg" alt="Skydive 在 Photoshop 中语音交互与屏幕步骤标注" loading="lazy">
+                <figcaption>关键细节：顶部是语音输入条（Control computer），画面左下角弹出步骤说明——「1. Quick Selection (W) 已在左侧工具栏高亮，我将用它选取清晰的花朵。」这就是 Skydive 的「边做边教」。来源：官方演示视频截帧<sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+            </figure>
+
+            <h3>3.3 四大核心交互能力</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th style="width:20%;">能力</th><th>它解决了什么问题</th><th>实际价值与边界</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>① 语音/文字双模驱动</strong></td><td>不必先组织好完整指令，说到一半模型即可开始执行第一步；支持中途插话修改（如「保留柱状图，把图例移到右边」）。</td><td>适合「下指令」和快速试错；对需要严密逻辑推演的深度思考，打字往往仍比说话更清晰。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-16">[16]</a></sup></td></tr>
+                        <tr><td><strong>② 跨应用连续执行</strong></td><td>像人一样直接读写屏幕上的软件，不依赖每个软件开放 API 或插件。</td><td>对没有 API 的老旧 Web 系统（如传统 ERP/MES 网页端）是新的自动化路径；但遇到验证码、弹窗、慢加载仍需人工或等待。<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+                        <tr><td><strong>③ 屏幕标注与教学</strong></td><td>在屏幕上画圈、画箭头、加文字批注，告诉你该点哪里。</td><td>把「人学软件菜单」变成「AI 指着屏幕教」，对 Photoshop、Illustrator、PPT 图表编辑等高频但易忘的操作特别实用。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a></sup></td></tr>
+                        <tr><td><strong>④ 人类随时接管</strong></td><td>用户输入优先级高于 Agent，动鼠标或打字即可打断；高危动作前主动暂停。</td><td>让 AI 做「可逆的草稿」，人负责最后的「确认与担责」，是目前最稳妥的人机分工。<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>3.4 无障碍视角：当「动嘴操作电脑」成为刚需</h3>
+            <figure>
+                <div class="video-wrap">
+                    <video controls preload="metadata" playsinline poster="media/steve-danny.png">
+                        <source src="media/skydive-accessibility.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+                <figcaption>视频 3：The Good Bad Things 联合创始人 Steve Way 与 Danny Kurtzman 对谈（4:06）。Steve 探讨了语音+视觉操控如何帮助身体行动不便的创作者更独立地完成电脑工作。来源：OpenAI 官网 Vimeo 原片<sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+            </figure>
+            <p>对健全人来说，语音操控是「效率选项」（而且在开放办公室里未必方便）；但对存在运动障碍或重复性劳损的人群，它可能是从「无法独立操作复杂软件」到「独立创作」的门槛跨越。这是 Skydive 最不应被忽视的社会价值。<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+        </section>
+
+        <section class="section" id="tech">
+            <h2>四、技术拆解：为什么快了一个数量级？</h2>
+            <figure>
+                <img src="media/architecture-filmstrip.png" alt="前代电脑操控与 Skydive 架构对比图" loading="lazy">
+                <figcaption>架构对比：上方为旧版「截图→动作→新截图」串行循环；下方为 Skydive 的「实时视频流 + 实时音频流 + 模型连续动作」并行架构。来源：<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI 官方博客</a><sup class="cite"><a href="#ref-1">[1]</a></sup></figcaption>
+            </figure>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th style="width:22%;">对比项</th><th style="width:36%;">前代 ChatGPT Computer Use</th><th>Skydive</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>视觉输入</strong></td><td>离散截图：动作发出后需重新请求截图才能看到结果</td><td>整屏实时视频流，模型在执行动作的同时持续观察画面</td></tr>
+                        <tr><td><strong>语音输入</strong></td><td>多轮对话或先转写再交互</td><td>语音直接以音频 Token 流进入模型，支持实时打断与低延迟响应</td></tr>
+                        <tr><td><strong>时间感知</strong></td><td>对加载动画、过渡过程存在「视觉盲区」</td><td>理解时间流逝，能看着进度条或动画连续决策</td></tr>
+                        <tr><td><strong>感知到点击延迟</strong></td><td>基线（GPT-6.1 Terra Fast 档）</td><td>Default 档快 <strong>17×</strong>；Pro 500 Fastest 档最高快 <strong>26×</strong><sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+                        <tr><td><strong>OSWorld 2.1 耗时</strong></td><td>平均约 <strong>11 分钟</strong>/任务</td><td>平均约 <strong>2 分钟</strong>/任务（快 5 倍以上）；人类中位数约 1.6 小时<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+                        <tr><td><strong>准确率</strong></td><td>基线</td><td>官方称「相近」——提升主要来自工程与架构，而非模型智力跃迁<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout warning">
+                <p><strong>注意口径差异：</strong>「17× / 26×」衡量的是<strong>模型看到新信息到做出点击的响应延迟</strong>（对比同一模型在旧框架下的表现）；「2 分钟 vs 11 分钟」衡量的是 <strong>OSWorld 2.1 完整任务端到端耗时</strong>（快约 5 倍）。中文媒体流传的「每分钟 300 次点击」属于实测/报道中的峰值操作速率，并非所有场景的稳定承诺；一旦网页或软件响应变慢，整体速度仍会被拖慢。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-4">[4]</a><a href="#ref-14">[14]</a></sup></p>
+            </div>
+        </section>
+
+        <section class="section" id="limits">
+            <h2>五、成本账单、安全机制与真实体验边界</h2>
+
+            <h3>5.1 成本与配额：为什么 Pro 500 开最快档只有 2.7 小时？</h3>
+            <p>Skydive 与 ChatGPT Work、Codex 共享订阅内含额度。以下时长均假设「把全部订阅额度只用于 Skydive」：<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a></sup></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>套餐 / 席位</th><th>Default 档可用时长</th><th>Fastest 档可用时长</th><th>超额积分消耗（按秒计费）</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Pro 100</strong></td><td>5 小时 / 周</td><td>不支持</td><td rowspan="4">Default：<strong>50 积分/分钟</strong><br>Fastest：<strong>500 积分/分钟</strong>（10 倍消耗）<br><span style="color:var(--text-tertiary);font-size:0.85em;">例：5 分钟付费使用 = 250 vs 2,500 积分</span></td></tr>
+                        <tr><td><strong>Pro 200</strong></td><td>10 小时 / 周</td><td>不支持</td></tr>
+                        <tr><td><strong>Pro 500</strong></td><td>25 小时 / 周</td><td><strong>约 2.7 小时 / 周</strong></td></tr>
+                        <tr><td><strong>Business Premium</strong></td><td>5 小时 / 周</td><td>不支持</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul>
+                <li><strong>静默监听也扣费：</strong>从连接开始，只要处于监听模式，即使你没有说话，后台也在持续消耗额度。<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+                <li><strong>50% 自动暂停：</strong>首次用到 5 小时或每周额度的 50% 时，任务会暂停并询问是否继续；达到 100% 后，如果账户有积分或开启了自动充值，任务不会自动停止。<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+                <li><strong>企业防超支：</strong>Business 工作区管理员应设置每月自动购买上限，否则留空即代表不设月度上限。<sup class="cite"><a href="#ref-2">[2]</a><a href="#ref-15">[15]</a></sup></li>
+            </ul>
+
+            <h3>5.2 安全机制 vs 真实风险</h3>
+            <div class="card">
+                <p><span class="tag official">官方机制</span><strong>实时动作审查 + 高危确认：</strong>安全系统实时检查 Skydive 即将说出的内容或执行的动作，发现风险可在动作发生前拦截；发送消息、永久删除文件前会暂停数秒等待用户复核。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-13">[13]</a></sup></p>
+                <p><span class="tag official">官方数据</span><strong>提示注入防护：</strong>在 GPT-6.1 Terra 系统卡的 12,500 次模拟提示注入攻击测试中，模型拦截率达 99.6%（Terra 与 Sol 一致，含 11 个真阳性与 3 个假阳性）。<sup class="cite"><a href="#ref-13">[13]</a></sup></p>
+                <p style="margin-bottom:0;"><span class="tag third">第三方实测</span><strong>基准高分 ≠ 真实世界免疫：</strong>第三方创作者长测与评测汇总（如 Chris Rawlings 的 17 分钟实测、Damex 对 32 位独立创作者的统计）指出，恶意网页、邮件或 PDF 中嵌入的隐藏文本提示注入，仍可能诱导电脑操控 Agent 执行非预期操作。在 AI 拥有鼠标和键盘权限时，一旦「看错+点快」，破坏速度也会同步放大。<sup class="cite"><a href="#ref-6">[6]</a><a href="#ref-10">[10]</a></sup></p>
+            </div>
+
+            <h3>5.3 停止机制的细节坑（来自官方帮助文档）</h3>
+            <ul>
+                <li>移动鼠标或打字只是<strong>暂停</strong>：停止操作鼠标后，Skydive 可能重新接管指针，部分已下发的动作也可能继续执行。<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+                <li>连按两次 <code>Esc</code>（1 秒内）可停止任务；但如果光标正在文本输入框内闪烁，按 <code>Esc</code> 会变成清空草稿，此时应直接点 <strong>Stop</strong>。<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+                <li>Mac 上点窗口右上角的 <code>X</code> 只是最小化，并未退出；要彻底关闭需在 Dock 栏右键 Skydive 图标选择 <strong>Quit</strong>。<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+            </ul>
+
+            <h3>5.4 社区讨论中的真实顾虑</h3>
+            <p>在小红书相关讨论（如「哈佛老徐抓AI趋势」的 Skydive 体验帖及评论区）与海外评测中，高频顾虑集中在三点：<sup class="cite"><a href="#ref-5">[5]</a><a href="#ref-16">[16]</a></sup></p>
+            <ol>
+                <li><strong>动嘴 ≠ 思考：</strong>不少人习惯用打字梳理和修正思路，纯语音反而容易打断深度思考；在开放式办公室或公共场合，一直对电脑说话既不现实也不礼貌。</li>
+                <li><strong>验收成本转移：</strong>AI 点击越快，人盯着屏幕检查的负担越重。如果核对结果比自己动手还累，提效就是伪命题。</li>
+                <li><strong>能力退化焦虑：</strong>过度依赖代劳可能削弱人对专业软件底层逻辑的掌握——这也是为什么「屏幕标注教学模式」比「全自动黑箱代劳」更值得鼓励。</li>
+            </ol>
+        </section>
+
+        <section class="section" id="impact">
+            <h2>六、生态冲击：开源复刻、竞品与岗位重排</h2>
+
+            <h3>6.1 开源闪电战：架构已无秘密</h3>
+            <p>Skydive 发布后数日内，开源社区迅速复刻出同类交互范式。截至 2026-12-21 通过 GitHub API 核实的数据：<sup class="cite"><a href="#ref-11">[11]</a><a href="#ref-12">[12]</a></sup></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>项目</th><th>平台与架构</th><th>模型支持</th><th>Stars / 协议</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">Freefall</a></strong></td><td>macOS（Swift 原生）；本地语音循环 + 云端规划/决策分离</td><td>OpenAI / Claude / Gemini / Ollama / LM Studio</td><td>37,840 ★ · MIT</td></tr>
+                        <tr><td><strong><a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">Opensky</a></strong></td><td>macOS / Windows / Linux 跨平台</td><td>ChatGPT / Gemini Live，或 Ollama + Whisper 纯离线运行</td><td>6,917 ★ · MIT</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>与此同时，Google 于 12 月 15 日在美国、印度、日本、韩国个人账号的 Mac 端免费开放 Gemini Computer Use，DeepSeek 也发布了 MIT 开源的 V4.1-Flash-1214 强化并行工具调用与电脑操控。这说明：<strong>「实时语音+屏幕流操控」的交互层正在快速商品化，长期护城河在底层模型可靠性、推理成本与安全对齐。</strong><sup class="cite"><a href="#ref-4">[4]</a><a href="#ref-6">[6]</a></sup></p>
+
+            <h3>6.2 行业与岗位影响矩阵（分析观点）</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th style="width:20%;">受影响方向</th><th style="width:16%;">冲击程度</th><th>逻辑与判断</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>软件操作培训 / 教程</strong></td><td><span style="color:var(--danger);font-weight:600;">高冲击</span></td><td>当 AI 能在屏幕上画圈告诉你「点这里、选这个工具」，背菜单和快捷键的入门培训价值大幅缩水；培训将转向审美、行业 know-how 与项目实战。</td></tr>
+                        <tr><td><strong>基础外包 / 数据录入</strong></td><td><span style="color:var(--danger);font-weight:600;">高冲击</span></td><td>跨表格填系统、格式转换、简单修图套版等「规则明确、可逆」的工时型外包，面临算力成本与人工成本重新比价。</td></tr>
+                        <tr><td><strong>复杂 UI 型 SaaS</strong></td><td><span style="color:var(--warning);font-weight:600;">结构性重塑</span></td><td>拥有数据、权限、合规和生态壁垒的系统（ERP/CRM/核心数据库）更稳；仅靠「界面复杂、学习成本高」留住用户的薄工具层最危险。定价也可能从「按席位」转向「按结果/算力」。</td></tr>
+                        <tr><td><strong>创意与专业岗</strong></td><td><span style="color:var(--info);font-weight:600;">人机重构</span></td><td>AI 接管重复点击与软件操作，人负责方向、审美取舍和最终验收。不会用 AI 的人会被会用 AI 的人拉开效率差距。</td></tr>
+                        <tr><td><strong>高责任 / 物理世界岗</strong></td><td><span style="color:var(--success);font-weight:600;">短期稳健</span></td><td>涉及法律/财务签字担责、复杂人际博弈、线下设备维护与工艺调试的工作，短期内仍高度依赖人。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" id="advice">
+            <h2>七、行动建议：个人与企业怎么落地</h2>
+            <div class="card">
+                <h4 style="margin-top:0;">给个人用户：先让它干「可逆的脏活」</h4>
+                <ul>
+                    <li><strong>首选任务：</strong>跨系统的机械同步与草稿生成——例如「把这份表格里的数据按规则填进后台，先别提交，生成草稿等我确认」；或「在 Photoshop 里用蒙版把背景调暗，顺便告诉我下次怎么手动调」。</li>
+                    <li><strong>避开任务：</strong>直接对外发送未审阅的消息/邮件、涉及付款转账的操作、打开来路不明的 PDF/链接让 AI 全权处理。</li>
+                    <li><strong>控制成本：</strong>没有 Pro 500 就不必强上 Fastest；Default 档对大多数任务已足够快。不用时记得静音麦克风或彻底退出。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4 style="margin-top:0;">给企业（尤其制造业 IT / 数字化负责人）：算账、合规、小步验证</h4>
+                <ul>
+                    <li><strong>适用场景：</strong>无 API 的老旧 Web 系统（如早期 ERP、MES 网页端、供应商门户）的数据采集与表单填报，可作为传统 RPA 的补充，无需为每个页面维护脆弱的选择器脚本。</li>
+                    <li><strong>成本红线：</strong>Fastest 档每分钟消耗 500 积分（约为 Default 的 10 倍），若一个任务需要 10 分钟人工复核，自动化收益会被算力与复核成本吃掉。优先跑「夜间无人值守+白天抽检」的批处理。</li>
+                    <li><strong>安全基线：</strong>在隔离账号/测试环境中先行验证；工作区关闭自动充值或设置严格月度上限；涉密图纸与客户数据上传前完成合规审批；对外发送动作必须保留人工确认节点。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="sources">
+            <h2>八、参考来源与研究方法</h2>
+            <p>本报告严格区分三类信息：<span class="tag official">官方</span>OpenAI 博客、帮助中心、系统卡与费率表；<span class="tag third">第三方</span>独立实测、媒体转述与社区讨论；<span class="tag analysis">分析</span>多多研究基于事实的行业推演。</p>
+            <ol>
+                <li id="ref-1"><strong>[1] 官方公告：</strong><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Meet Skydive | OpenAI</a>（2026-12-14，含 12-18 Windows 更新；架构、OSWorld 2.1、安全与配额说明，及 3 段 Vimeo 演示视频来源）</li>
+                <li id="ref-2"><strong>[2] 官方帮助文档：</strong><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" target="_blank" rel="noopener">Using Skydive on Mac and Windows | OpenAI Help Center</a>（2026-12-20 更新；开放范围、macOS 26 要求、操作控制、隐私与按秒积分费率）</li>
+                <li id="ref-3"><strong>[3] 假日体验活动：</strong><a href="https://help.openai.com/en/articles/20001753" target="_blank" rel="noopener">Skydive holiday promotion FAQ | OpenAI Help Center</a>（Plus / Business Standard 每周 60 分钟 Default 体验，2027-01-02 截止）</li>
+                <li id="ref-4"><strong>[4] 中文上手实测：</strong><a href="https://www.wesleychong.com/articles/openai-skydive?lang=en" target="_blank" rel="noopener">OpenAI Skydive Hands-On: Talk to Your Mac and Control It, but Keep Your Hand on the Mouse</a>（Midlife Slashie）</li>
+                <li id="ref-5"><strong>[5] 海外实测：</strong><a href="https://www.zdnet.com/innovation/openai-skydive-computer-use-agent-hands-on/" target="_blank" rel="noopener">OpenAI Skydive computer use agent hands-on | ZDNET</a></li>
+                <li id="ref-6"><strong>[6] 第三方评测汇总：</strong><a href="https://damex.digital/blog/openai-skydive-review/" target="_blank" rel="noopener">OpenAI Skydive Review | Damex Digital</a>（AI 编辑团队对 32 位独立创作者测试的统计与提示注入风险讨论，样本与结论仅供参考）</li>
+                <li id="ref-7"><strong>[7] 官方视频：</strong><a href="https://www.youtube.com/watch?v=OA4coY6IbQ4" target="_blank" rel="noopener">Introducing Skydive | OpenAI YouTube</a></li>
+                <li id="ref-8"><strong>[8] 官方发布会：</strong><a href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener">Introducing Skydive in ChatGPT: Use your computer at the speed of thought</a></li>
+                <li id="ref-9"><strong>[9] 中文实测视频：</strong><a href="https://www.youtube.com/watch?v=9qDcLgXUzlI" target="_blank" rel="noopener">李厂长来了：OpenAI Skydive 六大真实场景实测</a></li>
+                <li id="ref-10"><strong>[10] 独立长测视频：</strong><a href="https://www.youtube.com/watch?v=3piIePQhCgU" target="_blank" rel="noopener">Chris Rawlings: OpenAI Skydive Hands-On Review</a></li>
+                <li id="ref-11"><strong>[11] 开源复刻：</strong><a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">walidboulanouar/freefall</a>（GitHub API 于 2026-12-21 核实：37,840 stars，MIT）</li>
+                <li id="ref-12"><strong>[12] 开源复刻：</strong><a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">saadkamal/opensky</a>（GitHub API 于 2026-12-21 核实：6,917 stars，MIT）</li>
+                <li id="ref-13"><strong>[13] 官方安全报告：</strong><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive" target="_blank" rel="noopener">GPT-6.1 Terra Deployment Safety — Skydive Appendix</a>（防护栈、12,500 次提示注入测试与无障碍影响评估）</li>
+                <li id="ref-14"><strong>[14] 中文行业报道：</strong><a href="https://finance.sina.com.cn/tech/roll/2026-12-15/doc-inkeeevt2709072.shtml" target="_blank" rel="noopener">DeepTech / 新浪财经：OpenAI Skydive 发布报道</a>（2026-12-15）</li>
+                <li id="ref-15"><strong>[15] 官方费率表：</strong><a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans" target="_blank" rel="noopener">ChatGPT rate card for Plus, Pro, and Business | OpenAI Help Center</a></li>
+                <li id="ref-16"><strong>[16] 中文社区讨论：</strong><a href="https://www.rednote.com/discovery/item/6b24ab8c000000002a00f34a" target="_blank" rel="noopener">小红书：试完 OpenAI 的 Skydive，我意识到…（哈佛老徐抓AI趋势）</a>（视频帖，本报告仅引用其公开文案与高赞评论中的用户观点）</li>
+            </ol>
+            <div class="callout">
+                <p><strong>研究局限性：</strong>本报告未在受控环境中对 Skydive 进行同任务盲测，性能数据以 OpenAI 官方基准与公开实测为主；视频素材版权归 OpenAI 所有，仅作研究说明之用。小红书原帖为视频内容，未包含完整口播转录，相关引用已限定在可见文案与评论区范围内。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>由 DuoDuo Research 整理生成 · 2026年12月21日</p>
+            <p>GitHub 仓库：<a href="https://github.com/hosamzj/sites" target="_blank" rel="noopener">github.com/hosamzj/sites</a> · 返回 <a href="../index.html#ai-tech">AI 与科技板块</a></p>
+        </div>
+    </footer>
+    <a href="#" class="back-to-top" id="backToTop" title="回到顶部">↑</a>
+    <script>
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) { backToTop.classList.add('visible'); } else { backToTop.classList.remove('visible'); }
+        });
+    </script>
+
+<!-- Waline comments -->
+<div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>
+<link rel="stylesheet" href="../assets/waline/waline.css" />
+<script src="../assets/waline/waline.umd.js"></script>
+<script>
+  Waline.init({
+    el: "#waline-comments",
+    serverURL: "https://comment.hosamzj.cn",
+    path: location.pathname.replace(/^\/sites/, '').replace(/\.html$/, ''),
+    dark: 'body',
+    lang: 'zh-CN',
+    pageview: true,
+  });
+</script>
+</body>
+</html>

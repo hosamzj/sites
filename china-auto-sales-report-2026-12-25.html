@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国汽车销量与产业链简报 #2026-12-25</title>
+    <style>
+        :root {
+            --bg: #141413;
+            --bg-card: #232320;
+            --bg-secondary: #1a1a18;
+            --text: #faf9f5;
+            --text-secondary: #b0aea5;
+            --text-muted: #7a7872;
+            --accent: #c96442;
+            --accent-light: #d97757;
+            --accent-hover: #b55a3c;
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+            --accent-warning: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --border: #30302e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
+        header {
+            background: var(--bg-card);
+            padding: 48px 40px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+        h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+        .subtitle { color: var(--text-secondary); font-size: 1.1rem; }
+        .meta { color: var(--text-muted); font-size: 0.9rem; margin-top: 16px; }
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        h2 { color: var(--accent); font-size: 1.5rem; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--accent); display: inline-block; }
+        h3 { color: var(--text); font-size: 1.2rem; margin: 24px 0 12px; }
+        p { color: var(--text-secondary); margin-bottom: 12px; }
+        ul, ol { margin-left: 20px; color: var(--text-secondary); }
+        li { margin-bottom: 8px; }
+        .highlight { color: var(--accent-light); font-weight: 600; }
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .metric-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+        }
+        .metric-value { font-size: 1.8rem; font-weight: 700; color: var(--text); }
+        .metric-label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; }
+        .note { background: rgba(201, 100, 66, 0.1); border-left: 4px solid var(--accent-warning); padding: 16px; border-radius: 8px; margin: 16px 0; }
+        .note p { margin: 0; color: var(--accent-warning); }
+        .disclaimer { background: rgba(16, 185, 129, 0.08); border-left: 4px solid var(--accent-success); padding: 16px; border-radius: 8px; margin: 24px 0; }
+        .disclaimer p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--accent); font-weight: 600; }
+        td { color: var(--text-secondary); }
+        tr:hover td { background: rgba(255,255,255,0.03); }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 6px; }
+        .tag-green { background: rgba(16, 185, 129, 0.15); color: var(--accent-success); }
+        .tag-red { background: rgba(239, 68, 68, 0.15); color: var(--accent-danger); }
+        .tag-blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .tag-purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+        footer { text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 40px; }
+        a { color: var(--accent-light); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(20, 20, 19, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+        .nav-brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a.active { color: var(--accent); }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .breadcrumb {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+        .breadcrumb-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .breadcrumb-container a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .breadcrumb-container a:hover { color: var(--accent); }
+        .breadcrumb-container span:last-child { color: var(--text); }
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0;
+        }
+        .chart-bar-label { width: 120px; font-size: 0.85rem; color: var(--text-secondary); flex-shrink: 0; }
+        .chart-bar-track { flex: 1; height: 24px; background: var(--bg-secondary); border-radius: 4px; overflow: hidden; }
+        .chart-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 4px; }
+        .chart-bar-value { width: 80px; text-align: right; font-size: 0.85rem; color: var(--text); font-weight: 600; }
+        .data-source { color: var(--text-muted); font-size: 0.8rem; margin-top: 8px; font-style: italic; }
+        @media (max-width: 768px) {
+            .container { padding: 20px 16px; }
+            h1 { font-size: 1.8rem; }
+            .two-col { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <span class="nav-brand-icon">多</span>
+                <span>DuoDuo Research</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#geopolitical">市场与地缘</a>
+                <a href="index.html#ai-tech">AI 与科技</a>
+                <a href="index.html#auto" class="active">中国汽车</a>
+                <a href="index.html#research">专题研究</a>
+            </div>
+        </div>
+    </nav>
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="index.html">研究报告中心</a>
+            <span>→</span>
+            <a href="index.html#auto">中国汽车</a>
+            <span>→</span>
+            <span>中国汽车销量与产业链简报 #2026-12-25</span>
+        </div>
+    </div>
+    <div class="container">
+        <header>
+            <h1>中国汽车销量与产业链简报 #2026-12-25</h1>
+            <div class="subtitle">11月官方数据 + 12月前三周周度数据 · 全国汽车市场 · 新能源渗透率 · 新势力竞争 · TEL/APH 行情对比</div>
+            <div class="meta">生成时间：2026-12-25 &nbsp;|&nbsp; 数据周期：2026年11月官方数据、12月1-20日周度数据 &nbsp;|&nbsp; 下次更新：2027年1月1日（周五）</div>
+        </header>
+
+        <div class="section">
+            <h2>核心摘要</h2>
+            <ul>
+                <li><span class="highlight">11月中汽协口径汽车产销317.2万辆/309万辆</span>，同比分别-10.2%/-9.9%；新能源产销210.9万辆/205万辆，同比+12.2%/+12.5%，结构性分化加剧。</li>
+                <li><span class="highlight">11月新能源零售渗透率72.6%</span>，单月首度突破70%；燃油车终端零售仅47.1万辆，同比降幅扩大至约48%，出清进入深水区。</li>
+                <li><span class="highlight">12月1-20日乘用车零售103.5万辆，同比-15%</span>、较上月同期+18%，连续三周环比改善；新能源零售渗透率68.8%，乘联分会预计全月零售约182万辆。</li>
+                <li><span class="highlight">出口年度累计突破1000万辆</span>：11月汽车出口103.2万辆，同比+41.8%，连续6个月站上100万辆；1-11月累计1030.3万辆，同比+62.4%，新能源出口占比连续6个月超50%。</li>
+                <li><span class="highlight">TEL vs APH</span>（2026-12-24收盘，腾讯行情）：TEL报220.36美元，近一周+5.21%、近六月+10.98%；APH报78.47美元，近一周+1.58%、近六月-4.64%。TEL FY26四季度订单+29%、book-to-bill 1.14，APH Q3营收创纪录102亿美元（+65%），AI数据中心连接需求仍是APH核心叙事。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>1. 中国乘用车/新能源/燃油车销量数据</h2>
+            <h3>1.1 11月官方销量（中汽协口径）</h3>
+            <div class="metric-grid">
+                <div class="metric-card"><div class="metric-value">317.2万</div><div class="metric-label">11月汽车产量</div></div>
+                <div class="metric-card"><div class="metric-value">309.0万</div><div class="metric-label">11月汽车销量</div></div>
+                <div class="metric-card"><div class="metric-value">205.0万</div><div class="metric-label">11月新能源车销量</div></div>
+                <div class="metric-card"><div class="metric-value">+12.5%</div><div class="metric-label">新能源车销量同比</div></div>
+                <div class="metric-card"><div class="metric-value">103.2万</div><div class="metric-label">11月汽车出口</div></div>
+                <div class="metric-card"><div class="metric-value">+41.8%</div><div class="metric-label">出口同比</div></div>
+            </div>
+            <p>中汽协口径：11月汽车产销分别完成<span class="highlight">317.2万辆</span>和<span class="highlight">309万辆</span>，同比分别下降10.2%和9.9%。其中新能源汽车产销分别完成<span class="highlight">210.9万辆</span>和<span class="highlight">205万辆</span>，同比分别增长12.2%和12.5%，新能源占比已升至66%以上。</p>
+
+            <h3>1.2 12月1-20日周度数据（乘联分会）</h3>
+            <table>
+                <tr><th>指标</th><th>12月1-20日</th><th>同比</th><th>环比上月同期</th><th>备注</th></tr>
+                <tr><td>乘用车零售</td><td>103.5万辆</td><td>-15%</td><td>+18%</td><td>终端上险口径</td></tr>
+                <tr><td>乘用车批发</td><td>116.1万辆</td><td>-5%</td><td>+5%</td><td>厂商出货口径</td></tr>
+                <tr><td>新能源零售</td><td>71.2万辆</td><td>-4%</td><td>+13%</td><td>累计1083.2万辆，同比-12%</td></tr>
+                <tr><td>新能源批发</td><td>89.2万辆</td><td>+21%</td><td>+4%</td><td>累计1601.6万辆，同比+10%</td></tr>
+                <tr><td>新能源零售渗透率</td><td>68.8%</td><td>—</td><td>—</td><td>11月全月为72.6%</td></tr>
+                <tr><td>新能源批发渗透率</td><td>76.8%</td><td>—</td><td>—</td><td>—</td></tr>
+            </table>
+            <p class="data-source">数据来源：乘联分会《车市扫描（20261214-1220）》、盖世汽车</p>
+            <p>分周看零售走势：第一周日均<span class="highlight">3.9万辆</span>（同比-9%）、第二周日均<span class="highlight">5.2万辆</span>（同比-18%）、第三周日均<span class="highlight">6.2万辆</span>（同比-17%），周环比连续改善。乘联分会判断12月开局呈「同比承压、环比企稳」的弱修复特征，高基数压制仍在，但底部震荡中透出企稳信号。</p>
+
+            <h3>1.3 12月全月展望</h3>
+            <p>乘联分会预计12月狭义乘用车零售约<span class="highlight">182.0万辆</span>，环比增长6.0%，同比下降约19.5%；其中新能源零售预计约124万辆，渗透率小幅回落至68.1%。分会明确指出，渗透率回落主要源于年末燃油车冲量与渠道压库，并非新能源需求走弱。</p>
+
+            <h3>1.4 燃油 vs 新能源结构</h3>
+            <p>11月燃油车终端零售仅<span class="highlight">47.1万辆</span>，同比降幅扩大至约48%；新能源零售124.6万辆，渗透率达72.6%，单月首度突破70%。12月前20天燃油产量仍在深度收缩（纯燃料轻型车产量同比约-58%），新能源批发同比+21%维持正增长，「油退电进」结构切换不可逆。</p>
+        </div>
+
+        <div class="section">
+            <h2>2. 传统车企与新势力销量排名与结构变化</h2>
+            <h3>2.1 11月车企销量排行（乘联分会批发口径）</h3>
+            <table>
+                <tr><th>排名</th><th>车企/品牌</th><th>11月销量</th><th>同比</th><th>核心看点</th></tr>
+                <tr><td>1</td><td>比亚迪</td><td>49.3万辆</td><td>+3.7%</td><td>集团口径50.0万辆创年内新高；出口17.3万辆</td></tr>
+                <tr><td>2</td><td>吉利汽车</td><td>31.2万辆</td><td>-2.5%</td><td>单月新高；出口10.7万辆，同比+155%</td></tr>
+                <tr><td>3</td><td>奇瑞汽车</td><td>22.8万辆</td><td>-7.0%</td><td>集团口径27.5万辆；出口18.4万辆，同比+34%</td></tr>
+                <tr><td>4</td><td>长安汽车</td><td>14.4万辆</td><td>-19.9%</td><td>集团口径24.2万辆；新能源14.5万辆，+14.8%</td></tr>
+                <tr><td>5</td><td>长城汽车</td><td>13.6万辆（集团）</td><td>+2.2%</td><td>出口7.1万辆；新能源5.4万辆</td></tr>
+                <tr><td>8</td><td>零跑汽车</td><td>11.1万辆</td><td>+57.6%</td><td>连续5个月超10万，累计交付超200万辆</td></tr>
+                <tr><td>9</td><td>特斯拉中国</td><td>8.6万辆</td><td>-1.1%</td><td>环比+26.4%，年末冲量</td></tr>
+                <tr><td>11</td><td>上汽大众</td><td>6.2万辆</td><td>-31.7%</td><td>合资承压代表</td></tr>
+                <tr><td>12</td><td>小鹏汽车</td><td>6.0万辆</td><td>+63.5%</td><td>首破6万，环比+19.5%</td></tr>
+                <tr><td>14</td><td>小米汽车</td><td>5.1万辆</td><td>+10.8%</td><td>月销稳态5万+</td></tr>
+                <tr><td>16</td><td>理想汽车</td><td>4.5万辆</td><td>+36.4%</td><td>理想i6首个完整交付月超2万</td></tr>
+            </table>
+            <p class="data-source">数据来源：乘联分会、盖世汽车、各车企公告</p>
+
+            <h3>2.2 11月新能源零售头部格局</h3>
+            <p>11月新能源零售突破2万辆的品牌共17家：<span class="highlight">比亚迪27.4万辆</span>遥遥领先，吉利13.6万辆、零跑8.3万辆、上汽通用五菱6.9万辆、长安6.6万辆、特斯拉5.5万辆、小米5.1万辆、上汽乘用车4.9万辆、小鹏4.7万辆、奇瑞4.4万辆、理想4.4万辆、长城4.0万辆、鸿蒙智行3.8万辆、极狐3.5万辆、蔚来3.4万辆、广汽埃安2.9万辆。新势力零售份额23.9%，同比+1.8pct，其中纯电动占新势力销量73.6%。</p>
+            <div class="chart-bar"><span class="chart-bar-label">比亚迪</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width: 100%"></div></div><span class="chart-bar-value">27.4万</span></div>
+            <div class="chart-bar"><span class="chart-bar-label">吉利</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width: 50%"></div></div><span class="chart-bar-value">13.6万</span></div>
+            <div class="chart-bar"><span class="chart-bar-label">零跑</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width: 30%"></div></div><span class="chart-bar-value">8.3万</span></div>
+            <div class="chart-bar"><span class="chart-bar-label">五菱</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width: 25%; background: var(--accent-blue)"></div></div><span class="chart-bar-value">6.9万</span></div>
+            <div class="chart-bar"><span class="chart-bar-label">长安</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width: 24%; background: var(--accent-blue)"></div></div><span class="chart-bar-value">6.6万</span></div>
+            <div class="chart-bar"><span class="chart-bar-label">特斯拉</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width: 20%; background: var(--accent-purple)"></div></div><span class="chart-bar-value">5.5万</span></div>
+            <p class="data-source">注：11月新能源零售口径（辆），比亚迪273,821 / 吉利135,620 / 零跑83,018 / 五菱69,489 / 长安66,452 / 特斯拉54,591</p>
+        </div>
+
+        <div class="section">
+            <h2>3. 价格带、车型排行、新能源渗透率趋势</h2>
+            <h3>3.1 11月车型排行看点</h3>
+            <p>11月终端零售榜单中，<span class="highlight">吉利星愿以5.85万辆</span>领跑全市场，比亚迪元UP 3.58万辆、特斯拉Model Y 3.53万辆、五菱宏光MINI EV 2.87万辆、零跑A10 2.40万辆、理想i6 2.19万辆（首个完整交付月）、小米澎程N90 2.00万辆、特斯拉Model 3 1.93万辆。榜单前十中仅卡罗拉锐放一款燃油车（1.88万辆），新能源已实现对头部榜单的绝对统治。</p>
+            <ul>
+                <li><span class="highlight">10万元级入门市场</span>：星愿、宏光MINI EV、元UP构成走量铁三角，A00/A0级纯电仍是基本盘。</li>
+                <li><span class="highlight">10-20万元主流市场</span>：零跑A10、启源Q05等插混/纯电车型放量，插混在低价带对燃油形成直接替代。</li>
+                <li><span class="highlight">20-30万元中高端市场</span>：Model Y/3、小米N90、理想i6竞争白热化，智驾配置成为核心卖点。</li>
+            </ul>
+
+            <h3>3.2 新能源渗透率趋势</h3>
+            <p>2026年渗透率走势持续抬升：11月全月零售渗透率<span class="highlight">72.6%</span>创月度历史新高并首破70%；12月1-13日一度达73.4%，1-20日因燃油车年末冲量回落至68.8%，乘联分会预计12月全月约68.1%。短期波动不改变渗透率中枢上移趋势，全年新能源零售预计约1,280万辆（渗透率约66%）。</p>
+
+            <h3>3.3 年末价格与渠道动态</h3>
+            <p>12月进入厂商年底冲刺期，渠道压库与燃油车冲量特征明显：纯燃料轻型车12月前两周产量同比-58%、环比-23%，混/插混产量同比-36%，生产端大幅收缩与零售端冲量并存，提示年末数据存在透支次年1月需求的可能，需关注1月开门红成色。</p>
+        </div>
+
+        <div class="section">
+            <h2>4. 出口与汽车产业链关键数据</h2>
+            <h3>4.1 出口：年度累计突破1000万辆</h3>
+            <div class="metric-grid">
+                <div class="metric-card"><div class="metric-value">103.2万</div><div class="metric-label">11月汽车出口</div></div>
+                <div class="metric-card"><div class="metric-value">1030.3万</div><div class="metric-label">1-11月累计出口</div></div>
+                <div class="metric-card"><div class="metric-value">+62.4%</div><div class="metric-label">累计出口同比</div></div>
+                <div class="metric-card"><div class="metric-value">56.2万</div><div class="metric-label">11月新能源出口</div></div>
+                <div class="metric-card"><div class="metric-value">+86.9%</div><div class="metric-label">新能源出口同比</div></div>
+                <div class="metric-card"><div class="metric-value">&gt;50%</div><div class="metric-label">新能源出口占比（连续6个月）</div></div>
+            </div>
+            <p>中汽协数据：11月汽车出口103.2万辆，环比下降3.2%，同比增长41.8%，连续6个月保持在100万辆以上；<span class="highlight">1-11月累计出口1030.3万辆，同比增长62.4%，年度累计突破1000万辆</span>。其中乘用车出口898.5万辆（+66.5%），新能源出口517.4万辆（+1.2倍）。「国内存量博弈、海外增量突围」已成为头部自主车企的共同打法，出口占部分车企销量比重已达三分之一。</p>
+
+            <h3>4.2 汽车连接器/线束：电动化+智能化双轮驱动</h3>
+            <p>汽车电子电气架构向域集中、中央计算演进，单车连接器/线束价值量持续提升：800V平台与超充渗透推动高压大电流连接器放量，ADAS传感器与域控制器推动FAKRA/Mini-FAKRA/车载以太网高速连接器需求。对连接器龙头而言，中国新能源车渗透率站稳70%意味着汽车端「量稳价升」，而AI数据中心则打开第二增长曲线。</p>
+
+            <h3>4.3 智驾芯片与传感器</h3>
+            <p>城区NOA进入规模化落地期，高阶智驾芯片呈「一超多强」：英伟达DRIVE Thor（2000 TOPS）旗舰下沉、地平线J6P（560 TOPS）上量、华为MDC生态扩张，车企自研芯片（蔚来神玑、小鹏图灵）陆续上车。传感器侧，激光雷达向15万元级车型下探，带动高速连接器与线束单车价值继续提升。</p>
+        </div>
+
+        <div class="section">
+            <h2>5. TEL（泰科电子）与 APH（安费诺）行情与基本面对比</h2>
+            <h3>5.1 最新行情（2026-12-24收盘）</h3>
+            <table>
+                <tr><th>指标</th><th>TE Connectivity (TEL)</th><th>Amphenol (APH)</th></tr>
+                <tr><td>最新收盘价（12月24日）</td><td>220.36美元</td><td>78.47美元</td></tr>
+                <tr><td>近一周涨跌幅</td><td><span class="tag tag-green">+5.21%</span></td><td><span class="tag tag-green">+1.58%</span></td></tr>
+                <tr><td>近六月涨跌幅</td><td><span class="tag tag-green">+10.98%</span></td><td><span class="tag tag-red">-4.64%</span></td></tr>
+                <tr><td>行情来源</td><td colspan="2">腾讯行情（quote_snapshot.py 脚本抓取，Yahoo/yfinance 本机不可用）</td></tr>
+            </table>
+            <p class="data-source">行情数据日期：2026-12-24，来源：腾讯财经</p>
+            <p>近一周TEL明显强于APH（+5.21% vs +1.58%），近六月TEL累计上涨10.98%而APH回撤4.64%，连接器双雄走势分化：市场当前更青睐TEL「汽车/工业基本盘+订单强劲+股东回报」的确定性组合，而对APH高估值AI叙事的持续性趋于谨慎。</p>
+
+            <h3>5.2 基本面近况</h3>
+            <p><span class="highlight">TEL（FY2026 Q4，截至2026年9月25日，10月28日发布）</span>：净销售额创纪录53亿美元，同比+12%（自然增长+13%）；订单61亿美元，同比+29%，book-to-bill 1.14，期末积压订单约80亿美元；调整后EPS 3.14美元，+21%；自由现金流12亿美元，其中约8亿美元返还股东。全年订单222亿美元（+27%），公司预期FY2027再实现双位数销售增长。汽车业务收入19.33亿美元，自然增长+6%，跑赢全球车市（靠亚洲内容与欧洲改善实现「 content outperformance」）。</p>
+            <p><span class="highlight">APH（2026 Q3，截至9月30日，10月28日发布）</span>：销售额创纪录102亿美元，同比+65%（自然增长+37%），超预期；订单122亿美元，book-to-bill 1.19；调整后EPS 0.80美元，+74%；经营利润率29.7%。IT数通占营收48%，同比+117%，其中约四分之三 tied to AI；季度股息上调20%至0.15美元并启动新回购。全年营收指引上调至同比+60%~70%。</p>
+
+            <h3>5.3 对汽车产业链的双重含义</h3>
+            <ul>
+                <li><span class="highlight">汽车端</span>：TEL汽车业务在自然增长口径下跑赢整车产量（Q4 +6% vs 全球车市收缩），验证「单车价值量提升」逻辑——中国新能源渗透率站稳70%、800V与智驾传感器放量直接利好高压/高速连接器；APH汽车占比相对较小，弹性弱于TEL。</li>
+                <li><span class="highlight">AI数据中心端</span>：APH约75%的IT数通销售 tied to AI，高速铜缆/背板/电源互连直接受益算力资本开支，但估值已高度依赖AI叙事；TEL的DDN（数据中心网络）业务FY26订单约+70%，是FY27双位数增长预期的第二引擎，估值性价比更优。</li>
+                <li><span class="highlight">风险观察</span>：TEL FY27指引若兑现将强化「汽车+AI双轮」重估；APH需持续兑现AI订单（book-to-bill 1.19）以支撑溢价，任何AI资本开支放缓信号都可能放大其波动。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>6. 总结与下周关注重点</h2>
+            <h3>6.1 本周核心结论</h3>
+            <ul>
+                <li>车市总量同比仍承压（11月-9.9%、12月前20日-15%），但<span class="highlight">环比连续三周改善</span>，年末弱修复确立；高基数与燃油车出清是同比降幅的主因。</li>
+                <li>新能源渗透率月度首破70%后高位波动，全年零售预计约1,280万辆；燃油车零售同比-48%，结构切换进入收官阶段。</li>
+                <li>出口成为最大亮点：年度累计突破1000万辆、新能源占比过半，头部自主「国内存量博弈、海外增量突围」格局成型。</li>
+                <li>连接器龙头分化：TEL近一周+5.21%、订单book-to-bill 1.14，汽车+AI双轮被重估；APH Q3创纪录但近六月-4.64%，AI高估值进入验证期。</li>
+            </ul>
+
+            <h3>6.2 下周关注重点</h3>
+            <ul>
+                <li><span class="highlight">12月最后两周周度销量（12月28日-1月3日）</span>：验证乘联分会全月182万辆预测与年末冲量成色。</li>
+                <li><span class="highlight">12月31日中汽协年度数据</span>：全年产销、新能源总量与出口终值，年度新能源渗透率定格。</li>
+                <li><span class="highlight">1月开门红</span>：年末压库是否透支1月需求，购置税政策与以旧换新接续情况。</li>
+                <li><span class="highlight">TEL/APH跨年行情</span>：AI板块估值再平衡下双雄相对表现，关注APH Q4指引与TEL FY27开局订单。</li>
+                <li><span class="highlight">碳酸锂与电池价格</span>：年末储能抢装与锂盐排产对产业链成本的传导。</li>
+            </ul>
+        </div>
+
+        <div class="disclaimer">
+            <p>免责声明：本报告数据来源于公开渠道（中汽协、乘联分会、车企公告、腾讯行情、公司财报等），仅供内部研究参考，不构成投资建议。报告观点仅代表作者基于公开信息的整理分析，不对任何投资决策负责。</p>
+        </div>
+
+        <footer>
+            <p>© 2026 多多研究报告中心 · 数据来源于公开渠道，仅供参考</p>
+            <p>生成日期：2026-12-25 · GitHub: <a href="https://github.com/hosamzj/sites">github.com/hosamzj/sites</a></p>
+        </footer>
+    </div>
+
+<p style="text-align:center;color:#7a7872;font-size:14px;margin:32px auto 8px;">💬 有不同看法或补充？欢迎在下方留言区交流。</p>
+
+<!-- Waline 评论区 -->
+<link rel="stylesheet" href="assets/waline/waline.css" />
+<div id="waline-comments" style="max-width: 860px; margin: 40px auto; padding: 0 24px;"></div>
+<script src="assets/waline/waline.umd.js"></script>
+<script>
+  Waline.init({
+    el: '#waline-comments',
+    serverURL: 'https://comment.hosamzj.cn',
+    path: location.pathname.replace(/^\/sites/, '').replace(/\.html$/, ''),
+    dark: 'body',
+    lang: 'zh-CN',
+    pageview: true
+  });
+</script>
+</body>
+</html>
